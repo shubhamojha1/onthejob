@@ -536,7 +536,7 @@
     "discovered_title": "GitHub availability report: November 2026",
     "source_feed": "github-engineering",
     "date_found": "2026-12-10",
-    "status": "new"
+    "status": "done"
   },
   {
     "url": "https://github.com/swarmproof/agent-postmortems",
