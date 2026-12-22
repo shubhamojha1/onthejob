@@ -172,6 +172,7 @@ html[data-theme=light] .oj-icon-theme .in-moon,html[data-theme=dark] .oj-icon-th
 .oj-facts{grid-template-columns:200px repeat(3,minmax(0,1fr)); padding:24px 0 28px}
 .oj-facts dt,.oj-section h3{margin-bottom:4px; color:var(--muted); font-size:14px; font-weight:400}
 .oj-facts dd{font-size:20px; line-height:1.35; overflow-wrap:anywhere}
+.oj-facts-wide{grid-column:1/-1}
 .oj-root .oj-facts time,.oj-facts dd.oj-data{font-size:18px}
 .oj-section{padding:26px 0 32px; border-top:1px solid var(--rule)}
 .oj-section h2{font-size:17px; line-height:1.6; font-weight:600}

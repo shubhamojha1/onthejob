@@ -113,6 +113,34 @@
           "text": "evaluating routing changes for endpoints used by both signed-out users and automated workflows"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "approximately 17% of unauthenticated requests to the affected GitHub.com endpoints returned gateway timeout errors, peaking at roughly 34% of requests"
+        },
+        {
+          "source": "main",
+          "text": "Some GitHub Actions workflows were also affected"
+        },
+        {
+          "source": "main",
+          "text": "signed-in users were not affected"
+        },
+        {
+          "source": "main",
+          "text": "signed-out users experienced sustained elevated HTTP 504 errors when accessing Pull Requests, Issues, releases, patch diffs, and other related GitHub.com pages"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We mitigated the incident by identifying the anomalous traffic pattern and applying targeted blocks at the load balancer and application layers."
+        }
+      ]
     }
   }
 }

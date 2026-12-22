@@ -14,10 +14,14 @@ patterns:
   - no-staged-config-rollout
   - slow-manual-rollback
   - routing-layer-over-trust
+summary: "Every GitHub.com service was unavailable to all users for 36 minutes in August 2024. A faulty configuration change had stopped GitHub's databases from answering health checks."
+affected:
+  - "all GitHub.com services"
 impact: "Every GitHub service on GitHub.com was unavailable to all users for 36 minutes. No data was lost or corrupted."
 cause: "Bad configuration change stopped databases answering health checks"
 trigger: "A faulty configuration change went out to GitHub's databases."
 mechanism: "The change affected how databases answered health checks from the routing service. The hosts were marked unhealthy, and the address the application uses to read data stopped working. Without that data, every service failed. Engineers fixed it by undoing the change."
+fix: "GitHub undid the configuration change and confirmed that it could reach its databases again. All services then recovered."
 lesson: "Release database configuration in stages, and make undoing it fast. One bad change can make every healthy database look dead."
 timeline:
   - at: "2024-08-14 22:59"

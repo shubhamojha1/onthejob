@@ -156,6 +156,34 @@
           "text": "filesevers became so exhausted"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "our customers experienced 42 minutes of downtime of services along with an additional 1 hour and 35 minutes of downtime within a subset of repositories"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our caching and authoritative name servers were reloaded at 13:49 PST, resolving DNS query timeouts."
+        },
+        {
+          "source": "main",
+          "text": "The missing DNS records were restored by performing the API call manually"
+        },
+        {
+          "source": "main",
+          "text": "Our team began manually removing all misbehaving fileservers from the routing layer"
+        },
+        {
+          "source": "main",
+          "text": "start forcefully killing hung processes to restore service"
+        }
+      ]
     }
   }
 }

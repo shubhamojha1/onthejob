@@ -193,6 +193,38 @@
           "text": "caused our internal load balancing system Multimog"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "this swiftly took these 19 locations offline"
+        },
+        {
+          "source": "main",
+          "text": "Over the last 18 months, Cloudflare has been working to convert all of our busiest locations"
+        },
+        {
+          "source": "main",
+          "text": "Even though these locations are only 4% of our total network, the outage impacted 50% of total requests."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We have backup procedures for handling such an event and used them to take control of the affected locations."
+        },
+        {
+          "source": "main",
+          "text": "The last of the reverts has been completed."
+        },
+        {
+          "source": "main",
+          "text": "This was delayed as network engineers walked over each other's changes, reverting the previous reverts"
+        }
+      ]
     }
   }
 }

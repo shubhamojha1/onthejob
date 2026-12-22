@@ -16,10 +16,17 @@ patterns:
   - cascading-latency-to-adjacent-services
   - insufficient-expiry-alerting
   - missing-retry-circuit-breaker
+summary: "GitHub's self-hosted and larger Actions runners could not connect for 4 hours 50 minutes in July 2026, so jobs were delayed or failed. An internal security certificate had expired."
+affected:
+  - "Actions"
+  - "API requests"
+  - "Issues"
+  - "Pages"
 impact: "Self-hosted and larger GitHub Actions runners could not connect, so jobs were delayed or failed. The API, Issues and Pages also had problems, and API requests took 3-4 seconds longer on average."
 cause: "Internal security certificate for runner connections expired"
 trigger: "A certificate used by some internal services expired because of a failure in how certificates were managed."
 mechanism: "Without a valid certificate, the affected runners could not connect to GitHub. Their reconnection traffic then put extra load on GitHub's APIs, which slowed down and returned more errors. Replacing the certificate restored connections, and the waiting jobs were worked through."
+fix: "GitHub replaced the expired certificate, then worked through the backlog of queued workflows."
 lesson: "Renew certificates automatically, and have a separate alert for when that fails. Limit reconnection attempts so they cannot overload shared systems."
 timeline:
   - at: "2026-07-19 23:05"

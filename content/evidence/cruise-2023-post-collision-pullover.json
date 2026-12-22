@@ -152,6 +152,54 @@
       "derived": {
         "2023-11-07": "NOV 07, 2023 in the quote"
       }
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "still made contact with the pedestrian"
+        },
+        {
+          "source": "main",
+          "text": "commanded the AV to attempt to pull over out of traffic, pulling the individual forward"
+        },
+        {
+          "source": "main",
+          "text": "Cruise proactively paused operation of its driverless fleet"
+        },
+        {
+          "source": "main",
+          "text": "This totaled 950 ADS units"
+        },
+        {
+          "source": "main",
+          "text": "Part 573 Safety Recall Report 23E-086"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Cruise proactively paused operation of its driverless fleet"
+        },
+        {
+          "source": "main",
+          "text": "Cruise has developed a software update that remedies the issue described in this notice."
+        },
+        {
+          "source": "main",
+          "text": "With the new update, the Cruise AV would have remained stationary during the October 2 incident."
+        },
+        {
+          "source": "main",
+          "text": "Cruise has deployed the remedy to its supervised test fleet"
+        },
+        {
+          "source": "main",
+          "text": "Cruise will deploy the remedy to its driverless fleet prior to resuming driverless operations."
+        }
+      ]
     }
   }
 }

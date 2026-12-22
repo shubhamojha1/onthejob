@@ -113,6 +113,42 @@
           "text": "ensuring more sensible concurrency limits for outbound network calls"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "a larger-than-normal number of Postgres connection timeouts"
+        },
+        {
+          "source": "main",
+          "text": "Usage of this cache was also experiencing sporadic connection timeout issues."
+        },
+        {
+          "source": "main",
+          "text": "We recently moved our infrastructure fully into Google Cloud."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We mostly fixed the DB timeouts by fixing our connection pooling, so that it wasn't opening hundreds of connections per second."
+        },
+        {
+          "source": "main",
+          "text": "We mostly fixed the cache timeouts by increasing the connection pool size from 2 to 20"
+        },
+        {
+          "source": "main",
+          "text": "we’d been making thousands of duplicate network calls to an external third party"
+        },
+        {
+          "source": "main",
+          "text": "when that fix landed in production, and all the database connection and cache issues pretty much disappeared"
+        }
+      ]
     }
   }
 }

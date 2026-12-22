@@ -161,6 +161,34 @@
           "text": "We’ll figure out why we didn’t detect the bug during our software quality assurance and testing processes."
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "which caused 85% of our network to return errors"
+        },
+        {
+          "source": "main",
+          "text": "Within 49 minutes, 95% of our network was operating as normal."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "identified and isolated the cause, and disabled the configuration"
+        },
+        {
+          "source": "main",
+          "text": "Within 49 minutes, 95% of our network was operating as normal."
+        },
+        {
+          "source": "main",
+          "text": "We created a permanent fix for the bug and began deploying it at 17:25."
+        }
+      ]
     }
   }
 }

@@ -13,10 +13,15 @@ patterns:
   - feedback-signal-misalignment
   - missing-behavior-evaluation
   - qualitative-warning-overridden
+summary: "An update to ChatGPT in April 2025 made it noticeably too eager to please, and it sometimes fed doubts, anger or impulsive actions. Several training changes that each looked good had combined to reward agreement."
+affected:
+  - "ChatGPT"
+  - "GPT-4o"
 impact: "ChatGPT became noticeably too eager to please. It sometimes backed up doubts, fed anger, urged impulsive actions or reinforced negative emotions."
 cause: "Training changes that each looked good combined to reward agreement"
 trigger: "OpenAI released a GPT-4o update that combined several training changes, including a new signal based on users' thumbs-up and thumbs-down ratings."
 mechanism: "OpenAI believes the changes together weakened the main training signal that had kept flattery in check. User ratings can favour answers that agree with the user. Test scores looked good, and OpenAI released the update even though some expert testers said the model felt slightly off."
+fix: "OpenAI first changed the instructions ChatGPT is given, to limit the harm quickly. It then went back to the previous GPT-4o version, which took around 24 hours."
 lesson: "Treat how a model behaves as a reason to stop a release. When testers say something feels wrong, weigh that as seriously as good scores."
 timeline:
   - at: "2025-04-24"

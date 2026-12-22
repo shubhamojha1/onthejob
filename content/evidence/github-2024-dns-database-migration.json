@@ -113,6 +113,34 @@
           "text": "Lingering issues with code search were resolved at 01:11 UTC on October 12."
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "4% of Copilot users saw degradation in IDE code completions, while 25% of Actions workflow users experienced delays greater than 5 minutes. 100% of the code search requests failed for ~4 hour window."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we attempted to resolve the issue by repointing the degraded DNS site to a different site but were unsuccessful"
+        },
+        {
+          "source": "main",
+          "text": "it caused issues with connectivity from healthy sites back to the degraded site"
+        },
+        {
+          "source": "main",
+          "text": "deploying temporary DNS resolution capabilities to the degraded site"
+        },
+        {
+          "source": "main",
+          "text": "DNS resolution in the degraded site began to recover and was fully healthy at 22:16 UTC"
+        }
+      ]
     }
   }
 }

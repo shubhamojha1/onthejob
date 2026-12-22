@@ -22,6 +22,9 @@ fences, no explanation — the response must be parseable by `JSON.parse()` with
   "kind": <"incident" if nothing was down or slow, such as wrong answers or an accident; omit for an outage>,
   "classes":     ["<class>"],
   "patterns":    ["<pattern>"],
+  "summary":     "<2-3 sentences: what broke and when, then why>",
+  "affected":    ["<product or feature people could not use normally>"],
+  "fix":         "<What ended the incident; omit if the source does not say>",
   "impact":      "<What broke, who was affected, rough scale>",
   "cause":       "<One line for the incident table>",
   "trigger":     "<The immediate event that initiated the incident>",
@@ -68,9 +71,16 @@ the whole incident.
 **Limits** — title 60 characters; cause 90, one line, no final full stop; impact 200 and at
 most two sentences; trigger 200; mechanism 400; lesson 250; interview 200; detection 250; each
 timeline event at most two sentences; each contributing factor one sentence of at most 120.
+summary 350; fix 300; each affected item 50.
 Plain words and past tense. No dramatic phrasing.
 
-**claims** — evidence for `date`, `duration_minutes`, `impact`, `cause`, `trigger`, `mechanism`,
+**summary** — restates your other fields and adds nothing new. Give the month and year only.
+
+**affected** — 1 to 8 names people know, such as `Facebook`. Write general features in lower case.
+
+**fix** — only what ended the incident. Leave out later prevention work and plans.
+
+**claims** — evidence for `affected`, `fix`, `date`, `duration_minutes`, `impact`, `cause`, `trigger`, `mechanism`,
 `detection`, and every `timeline.0`, `timeline.1`, `contributing_factors.0` and so on. Each has
 one or more quotes copied word for word, of at most two sentences each. Every number, clock
 time, product and company name in the value must appear in its quotes. If you worked one out,

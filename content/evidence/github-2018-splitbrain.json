@@ -289,6 +289,42 @@
           "text": "Due to increased write load on our database clusters as users woke up and began their workday in Europe and the US, the recovery process took longer than originally estimated."
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "degraded service for 24 hours and 11 minutes"
+        },
+        {
+          "source": "main",
+          "text": "displaying of information that was out of date and inconsistent"
+        },
+        {
+          "source": "main",
+          "text": "For the majority of the incident, GitHub was also unable to serve webhook events or build and publish GitHub Pages sites."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "pausing webhook delivery and GitHub Pages builds instead of jeopardizing data we had already received from users"
+        },
+        {
+          "source": "main",
+          "text": "Several clusters had completed restoration from backups in our US East Coast data center and begun replicating new data from the West Coast."
+        },
+        {
+          "source": "main",
+          "text": "Once the replicas were in sync, we conducted a failover to the original topology"
+        },
+        {
+          "source": "main",
+          "text": "we began processing the backlog of data we had accumulated"
+        }
+      ]
     }
   }
 }

@@ -13,10 +13,14 @@ patterns:
   - partial-deploy
   - missing-config-validation
   - global-blast-radius
+summary: "Most GitHub Copilot features were degraded for 25 minutes in September 2025. A partly released feature flag put a global rate limiter into an invalid state, and it refused every request with a 403 error."
+affected:
+  - "GitHub Copilot"
 impact: "Most Copilot features were degraded for 25 minutes, as a rate limiter answered requests with 403 errors."
 cause: "Partly released flag put the global rate limiter in an invalid state"
 trigger: "A feature flag meant to loosen limits for some users was partly released to a global rate limiter."
 mechanism: "The flag hit a case nobody had noticed in the rate limiting logic and left its configuration invalid. Instead of loosening limits for some users, the limiter blocked 100% of requests. Undoing the flag fixed it immediately."
+fix: "GitHub undid the feature flag change, and Copilot recovered immediately."
 lesson: "Test every state a feature flag can put a system in, including partly released ones. Try changes to shared controls on a small share of traffic first."
 timeline:
   - at: "2025-09-15 17:55"

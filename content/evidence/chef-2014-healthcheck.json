@@ -166,6 +166,50 @@
           "text": "Discussion around the worker from the community site sync causing a fair amount of traffic because it was connecting to itself"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Approximately two hours after Supermarket became the official community site it started to experience increased latency and intermittent unresponsiveness."
+        },
+        {
+          "source": "main",
+          "text": "An inability to browse cookbooks"
+        },
+        {
+          "source": "main",
+          "text": "Uploading and downloading of cookbooks either broken or extremely latent"
+        },
+        {
+          "source": "main",
+          "text": "This made downloading cookbooks problematic and effected various sites including supermarket.getchef.com, community.opscode.com, cookbooks.opscode.com, and api.berkshelf.com."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We added new instances and changed the instance type we were using in production."
+        },
+        {
+          "source": "second",
+          "text": "Resized three existing instances to m3.xlarge"
+        },
+        {
+          "source": "second",
+          "text": "Added two additional nodes"
+        },
+        {
+          "source": "second",
+          "text": "Background job that syncs to the old site was disabled"
+        },
+        {
+          "source": "second",
+          "text": "causing a fair amount of traffic because it was connecting to itself"
+        }
+      ]
     }
   }
 }

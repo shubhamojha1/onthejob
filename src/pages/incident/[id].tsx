@@ -39,6 +39,7 @@ export function Component() {
   const missing = [
     !i.timeline && 'timeline',
     !i.detection && 'detection',
+    !i.fix && 'how it was fixed',
     !i.contributing_factors && 'contributing factors',
   ].filter(Boolean)
 
@@ -85,10 +86,13 @@ export function Component() {
                 <dd key={key}><Link to={`/class/${key}`} className="oj-failure">{FAILURE_CLASSES[key].label}</Link></dd>
               ))}
             </div>
+            {i.affected && <div className="oj-facts-wide"><dt>Affected</dt><dd>{i.affected.join(', ')}</dd></div>}
           </dl>
 
-          <Section title="Summary">
-            <p className="oj-lead">
+          <Section title="Summary"><p className="oj-lead">{i.summary}</p></Section>
+
+          <Section title="Impact">
+            <p>
               {splitMetrics(i.impact).map((part, index) => part.metric
                 ? <strong key={index} className="oj-failure">{part.text}</strong>
                 : part.text)}
@@ -124,6 +128,8 @@ export function Component() {
               </ul>
             </Section>
           )}
+
+          {i.fix && <Section title="How was it fixed?"><p>{i.fix}</p></Section>}
 
           <Section title="Lessons"><p>{i.lesson}</p></Section>
 

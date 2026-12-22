@@ -74,6 +74,12 @@ export const IncidentSchema = z.object({
   trigger:     z.string().min(1),
   mechanism:   z.string().min(1),
   lesson:      z.string().min(1),
+  // The page's opening answer. Restates the other fields and adds nothing new.
+  summary:     z.string().min(1).optional(),
+  // Products or features that people could not use normally, by the names they know.
+  affected:    uniqueValues(z.string().min(1).max(50), 'affected', 8).optional(),
+  // What ended the incident. Left out when the source does not say.
+  fix:         z.string().min(1).optional(),
   // Postmortem fields: filled only from the source, never inferred.
   cause:                z.string().max(90).regex(/^[^\r\n]+$/, 'cause must be one non-empty line').optional(),
   duration_minutes:     z.number().positive().optional(),

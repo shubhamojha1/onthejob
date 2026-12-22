@@ -35,12 +35,13 @@ const EXTRA_FIELDS: Record<string, (incident: Incident) => string> = {
   // The id holds plain names the title may leave out, such as "gke" or "splitbrain".
   names: incident => incident.id,
   when: incident => `${month(incident.date)} ${incident.date}`,
+  affected: incident => (incident.affected ?? []).join(' '),
   classes: incident => incident.classes.map(key => `${FAILURE_CLASSES[key].label} ${FAILURE_CLASSES[key].desc}`).join(' '),
 }
 
 export const SEARCH_OPTIONS: Options<Incident> = {
   idField: 'id',
-  fields: ['title', 'company', 'names', 'when', 'cause', 'classes', 'patterns', 'impact', 'trigger', 'mechanism', 'lesson', 'interview'],
+  fields: ['title', 'company', 'names', 'when', 'affected', 'cause', 'classes', 'patterns', 'impact', 'trigger', 'mechanism', 'lesson', 'interview'],
   extractField: (incident, field) => {
     const extra = Object.hasOwn(EXTRA_FIELDS, field) ? EXTRA_FIELDS[field] : undefined
     return extra ? extra(incident) : String(incident[field as keyof Incident] ?? '')

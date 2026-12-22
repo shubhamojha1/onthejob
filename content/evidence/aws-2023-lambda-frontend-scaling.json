@@ -156,6 +156,30 @@
           "text": "ensure that all cells are bounded to a well-tested size to avoid future unexpected scaling issues"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "within the Northern Virginia (US-EAST-1) Region"
+        },
+        {
+          "source": "main",
+          "text": "Some other AWS services – including Amazon STS, AWS Management Console, Amazon EKS, Amazon Connect, and Amazon EventBridge – also experienced increased error rates and latencies as a result of the degraded Lambda function invocations."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "engineers were able to confirm that traffic levels had subsided, and initiated a scale down of the Lambda Frontend fleet to a level that no longer triggered the latent software defect"
+        },
+        {
+          "source": "main",
+          "text": "this bug has since been resolved and deployed to all Regions"
+        }
+      ]
     }
   }
 }

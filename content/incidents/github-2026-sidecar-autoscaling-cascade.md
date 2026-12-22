@@ -13,10 +13,19 @@ classes:
 patterns:
   - slow-autoscaling
   - retry-amplification
+summary: "GitHub had errors and delays across Issues, Pull Requests, Actions and Copilot for 7 hours 47 minutes in August 2026. A traffic peak filled a helper process that automatic scaling was not watching, and the failure spread."
+affected:
+  - "Issues"
+  - "Pull Requests"
+  - "APIs"
+  - "Actions"
+  - "Copilot"
+  - "SAML and OIDC sign-in"
 impact: "GitHub had errors and delays across Issues, Pull Requests, APIs, Actions and Copilot. At the peak, about 20% of web and API requests failed, as did about 50% of archive and raw file downloads."
 cause: "A traffic peak filled a helper process that automatic scaling did not watch"
 trigger: "Traffic reached a new peak in the Central US datacenter. A helper process, called a sidecar, hit its limit and did not scale up."
 mechanism: "The scaling rule watched the main service but not its sidecar. The failure spread until four load balancer nodes had no capacity left, which slowed sign-in checks across GitHub. Automatic retries added load. A retry bug in VS Code multiplied traffic to one Copilot service by about ten and delayed its recovery."
+fix: "Pausing the overloaded load balancers brought back most services, and some traffic was moved to another datacenter. For Copilot, GitHub cut retries and blocked sign-in token requests, then let them back gradually."
 lesson: "Automatic scaling must watch every part that can fill up, including helper processes. Limit retries so that recovery traffic does not cause more failures."
 timeline:
   - at: "2026-08-17 13:28"

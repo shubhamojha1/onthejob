@@ -252,6 +252,45 @@
           "text": "SREs had lost access to some systems because their credentials had been timed out for security reasons."
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "seeing a 502 error page when visiting any Cloudflare domain"
+        },
+        {
+          "source": "main",
+          "text": "a leader in our Solutions Engineering group told me we had lost 80% of our traffic"
+        },
+        {
+          "source": "main",
+          "text": "Our customers were unable to access the Cloudflare Dashboard or API because they pass through the Cloudflare edge."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "a team member executed the global WAF termination at 14:07 and by 14:09 traffic levels and CPU were back to expected levels worldwide"
+        },
+        {
+          "source": "main",
+          "text": "in a single city using a subset of traffic after removing our paying customers’ traffic from that location"
+        },
+        {
+          "source": "main",
+          "text": "we were 100% satisfied that we understood the cause and had a fix in place and the WAF was re-enabled globally"
+        },
+        {
+          "source": "main",
+          "text": "a mechanism built into Cloudflare to disable a single component worldwide"
+        }
+      ],
+      "derived": {
+        "2": "14:07 to 14:09"
+      }
     }
   }
 }

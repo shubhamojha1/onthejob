@@ -12,10 +12,14 @@ patterns:
   - shared-failure-domain
   - quorum-loss
   - hidden-topology-assumption
+summary: "PagerDuty sent no alerts at all for 18 minutes in April 2013, after 17 minutes of slow and failed ones. A failing network link was shared by two of the three sites it used, so both went offline."
+affected:
+  - "alert notifications"
 impact: "PagerDuty sent no alerts at all for 18 minutes. For 17 minutes before that, alerts were slow and some failed."
 cause: "A network link shared by two AWS regions failed, taking both offline"
 trigger: "A network link in Northern California began to fail. Two of the three sites PagerDuty used both depended on it."
 mechanism: "PagerDuty was built to survive losing one of its three sites, not two. With two cut off, the servers that send alerts could not agree with each other over the slow network, so they stopped. A configuration mistake then slowed the recovery."
+fix: "Alerts started again once enough of PagerDuty's servers could agree with each other, and the queued ones were then sent. During the outage, engineers restarted most of the failed processes by hand."
 lesson: "Check that your sites really are independent, including their network links. Different region names do not prove it."
 timeline:
   - at: "2013-04-13 14:57"

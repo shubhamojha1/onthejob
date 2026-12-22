@@ -13,10 +13,16 @@ patterns:
   - bgp-withdrawal
   - circular-dependency
   - internal-tools-down
+summary: "Facebook, WhatsApp and Instagram went offline worldwide for about 5 hours 30 minutes in October 2021. A routine maintenance command had accidentally cut every connection between Meta's data centers."
+affected:
+  - "Facebook"
+  - "WhatsApp"
+  - "Instagram"
 impact: "Facebook, WhatsApp and Instagram went offline worldwide. Many internal tools failed too, and engineers had to travel to the data centers to fix it."
 cause: "Maintenance command cut all backbone connections between data centers"
 trigger: "A routine backbone-maintenance command, meant to assess capacity, accidentally severed all backbone connections between data centers."
 mechanism: "Meta's DNS servers withdrew their BGP routes when they lost backbone reachability — a designed safety reflex. With DNS unreachable, every property vanished, and the very tools needed to fix it were on the network that was down."
+fix: "Remote access was down, so engineers went to the data centers in person and brought the backbone network back. They then raised the load carefully, because a sudden surge of traffic could have caused new crashes."
 lesson: "A safety mechanism reacting to a bigger failure can amplify it. Watch for circular dependencies where the tools to fix an outage are taken out by it."
 timeline:
   - at: "2021-10-04 15:40"

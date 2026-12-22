@@ -15,10 +15,19 @@ patterns:
   - hidden-coupling-through-migration
   - no-break-glass-automation
   - quorum-loss-from-overload
+summary: "Datadog's US region was degraded for 12 hours 33 minutes in September 2020, and 60-90% of requests to its website failed. A flood of DNS requests broke the system its services use to find each other."
+affected:
+  - "Datadog website and API"
+  - "logs"
+  - "alerts"
+  - "APM"
+  - "infrastructure monitoring"
+  - "network monitoring"
 impact: "Datadog's US region was degraded, and 60-90% of requests to its website failed. Dashboards, alerts, logs and monitoring were at times slow, unreliable or switched off."
 cause: "A flood of DNS requests broke the system services use to find each other"
 trigger: "Engineers restarted a small cluster that measures delays. While it was gone, a much larger cluster kept asking where it was, raising DNS requests tenfold in ten seconds."
 mechanism: "The flood overwhelmed the cluster that tracks where every service runs. Once saved DNS answers expired, services everywhere asked it at the same time and made things worse. Most services could not find the others they needed or load their settings. Adding servers did not help, because the overloaded ones could not admit new ones."
+fix: "Engineers cut every client off from the overloaded system and let them back in a controlled way. Meanwhile, other teams changed their services to run without it."
 lesson: "When a shared directory of services is overloaded, keep using its last known answers. Failing outright turns one local problem into a problem everywhere."
 timeline:
   - at: "2020-09-24 14:27"

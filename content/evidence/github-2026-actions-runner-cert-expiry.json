@@ -137,6 +137,34 @@
           "text": "improving circuit-breaker protections during runner API disruptions to reduce the risk of cascading impact to other APIs"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Actions self-hosted and larger runners were unable to connect to GitHub. During this period, Actions jobs were delayed or failed when trying to acquire a runner."
+        },
+        {
+          "source": "main",
+          "text": "resulting in 3-4 seconds of additional average request latency"
+        },
+        {
+          "source": "main",
+          "text": "This incident affected: API Requests, Issues, Actions, and Pages."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We restored service by rotating the affected certificate."
+        },
+        {
+          "source": "main",
+          "text": "queued workflow backlog had been processed and workflow delay rates returned to normal"
+        }
+      ]
     }
   }
 }

@@ -16,10 +16,20 @@ patterns:
   - control-plane-overload
   - shared-internal-dependency
   - load-shedding-as-mitigation
+summary: "CloudWatch Logs, S3 events, ECS, Lambda and other AWS services in US-EAST-1 had errors and delays for 6 hours 52 minutes in July 2024. A Kinesis system that shares out work took healthy servers for unhealthy ones and moved their work elsewhere."
+affected:
+  - "CloudWatch Logs"
+  - "S3 events"
+  - "Data Firehose"
+  - "ECS"
+  - "Lambda"
+  - "Redshift"
+  - "Glue"
 impact: "CloudWatch Logs, S3 events, Data Firehose, ECS, Lambda, Redshift and Glue had errors and delays in US-EAST-1. The last delayed S3 events were not delivered until August 1."
 cause: "Kinesis cell manager took healthy hosts for unhealthy and moved their work"
 trigger: "A routine deployment took hosts in and out of service on an internal Kinesis cell with an unusually large number of very quiet shards."
 mechanism: "The cell manager put a very large number of quiet shards on a few hosts. Their status messages grew so big that they arrived late, so the manager took healthy hosts for unhealthy and moved their shards elsewhere. That surge overloaded the component that sets up secure connections."
+fix: "Engineers cut traffic from less urgent internal workloads and added capacity to the part that sets up secure connections. Error rates then fell until the Kinesis cell was back to normal."
 lesson: "Test placement and failover systems with unusual workloads, not only typical ones. Limit how fast they can move work, so a false health signal cannot set off a storm of moves."
 timeline:
   - at: "2024-07-30 16:09"

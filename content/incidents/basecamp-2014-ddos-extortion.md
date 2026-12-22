@@ -13,10 +13,15 @@ patterns:
   - no-ddos-mitigation-vendor
   - slow-incident-communication
   - status-page-shared-fate
+summary: "Attackers flooded Basecamp's network with junk traffic in March 2014 and demanded money to stop. Basecamp and the company's other services were completely down for 45 minutes, and slow or unreliable for the rest of the attack."
+affected:
+  - "Basecamp"
+  - "the company's other services"
 impact: "Basecamp and the company's other services were completely down for 45 minutes. They were slow or unreliable for the rest of the attack, and some users were cut off for almost an hour longer."
 cause: "Attackers flooded the network with more than 20 Gbps of junk traffic"
 trigger: "Criminals launched a denial-of-service attack and demanded money to stop it."
 mechanism: "The attack combined four methods of flooding a network. Basecamp filtered traffic through a single provider and worked with it to remove the junk. Other providers had also put Basecamp in network quarantine, so some users could not get back in until after the attack ended."
+fix: "Basecamp filtered its traffic through a single provider, which helped remove the junk. Some users stayed cut off for longer, because other providers had quarantined its network."
 lesson: "Load-test your status page for the traffic an outage brings, and tell customers within minutes of finding a problem."
 timeline:
   - at: "2014-03-24 13:32"

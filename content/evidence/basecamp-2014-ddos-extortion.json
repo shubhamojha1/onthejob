@@ -138,6 +138,34 @@
           "text": "the site received more traffic than ever in the past, and it too had availability problems"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Basecamp and the other services were completely unavailable for 45 minutes, and intermittently up and down or slow for the rest"
+        },
+        {
+          "source": "main",
+          "text": "ending around 10:12"
+        },
+        {
+          "source": "main",
+          "text": "it wasn’t until 11:08 that access was restored for everyone, everywhere"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our mitigation strategy included filtering through a single provider and working with them to remove bogus traffic."
+        },
+        {
+          "source": "main",
+          "text": "Basecamp got put in network quarantine by other providers, so it wasn’t until 11:08 that access was restored for everyone, everywhere"
+        }
+      ]
     }
   }
 }

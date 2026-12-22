@@ -15,10 +15,19 @@ patterns:
   - cellular-blast-radius-containment
   - downstream-service-cascade
   - async-event-backlog
+summary: "Lambda functions in US-EAST-1 failed more often and ran slowly for 3 hours 48 minutes in June 2023, along with AWS services that depend on them. While scaling up for normal daily traffic, the Lambda Frontend passed a size it had never reached before and hit a hidden bug."
+affected:
+  - "Lambda"
+  - "STS"
+  - "AWS Management Console"
+  - "EKS"
+  - "Amazon Connect"
+  - "EventBridge"
 impact: "Lambda functions in US-EAST-1 failed more often and ran slowly. Other AWS services that use Lambda, including STS, the Management Console, EKS, Connect and EventBridge, were affected too."
 cause: "Frontend scaled past a size never reached before and hit a hidden bug"
 trigger: "While scaling up for normal daily traffic, the Lambda Frontend crossed a capacity threshold that no single cell had reached before."
 mechanism: "Crossing the threshold set off a hidden bug. Lambda set aside environments to run customer code, but the Frontend never fully used them. New requests in that cell failed or slowed down, and events waiting to be processed piled up. Engineers scaled the Frontend back down to a size that avoided the bug."
+fix: "Once traffic had fallen, engineers shrank the Lambda Frontend to a size that no longer set off the bug. AWS later fixed the bug itself in every region."
 lesson: "Automatic scaling can hide bugs that only appear at sizes never reached before. Test well beyond past peaks, and cap each cell at a size you have tested."
 timeline:
   - at: "2023-06-13 17:01"

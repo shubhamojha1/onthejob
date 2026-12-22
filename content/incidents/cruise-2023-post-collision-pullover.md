@@ -13,10 +13,14 @@ patterns:
   - misclassification-to-action
   - unsafe-fallback-action
   - rare-scenario-gap
+summary: "A driverless Cruise car hit a pedestrian in October 2023, then pulled the person forward as it tried to pull over. A car driven by a person had knocked the pedestrian into its path, and the software mistook the crash for a side impact."
+affected:
+  - "driverless Cruise cars"
 impact: "A driverless Cruise car hit a pedestrian and then pulled the person forward as it tried to pull over. Cruise paused its driverless fleet and recalled software on 950 vehicles."
 cause: "Software mistook the crash for a side impact and tried to pull over"
 trigger: "Another car, driven by a person, hit a pedestrian and threw them into the path of the Cruise car."
 mechanism: "The Cruise car braked hard but still hit the pedestrian, then stopped. Its software chooses between staying still and pulling over, based on what it thinks happened. It wrongly judged this to be a side impact, so it tried to pull over while the person was on the ground in its path."
+fix: "Cruise paused its driverless fleet and wrote a software update that would have kept the car still. The recall report says the update was on its supervised test cars, and would reach the driverless fleet before that restarted."
 lesson: "After a collision, a vehicle that is unsure what happened should stay still. Test rare but serious situations in simulation before release."
 timeline:
   - at: "2023-10-02"

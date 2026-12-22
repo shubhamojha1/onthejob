@@ -12,10 +12,14 @@ patterns:
   - integer-overflow
   - known-fix-not-applied-in-time
   - single-hot-table
+summary: "Basecamp 3 was read-only for almost five hours in November 2018, so people could see their work but not add or change anything. A busy database table had run out of ID numbers at 2,147,483,647."
+affected:
+  - "Basecamp 3"
 impact: "Basecamp 3 was read-only for almost five hours. People could see existing messages, to-do lists and files, but could not add or change anything."
 cause: "A busy database table ran out of ID numbers at 2,147,483,647"
 trigger: "The table that records almost every action in Basecamp reached the highest ID number its column could hold."
 mechanism: "Posting a message or updating a to-do list also writes a row to this table. Once it could take no new rows, practically every change in Basecamp failed. The fix was to switch the column to a larger number type, which took hours because the table was very large."
+fix: "The team changed the table's ID column to a type that holds far larger numbers, after testing the change on a staging database. Basecamp came back once all the data had been checked."
 lesson: "Treat a table running out of ID numbers as urgent. Track how fast the remaining numbers are being used, not only whether a fix is in progress."
 timeline:
   - at: "2018-11-08 13:21"

@@ -184,6 +184,42 @@
           "text": "I should have been more vigilant with our own database schema when Rails 5.1 announced the new default"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Basecamp 3 was in read-only mode for almost five hours starting 7:21am CST and ending 12:11pm CST"
+        },
+        {
+          "source": "main",
+          "text": "users could access existing messages, todo lists, and files, but no new information could be entered, and no existing information could be altered"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "we had run out of ID numbers on an important tracking table in the database"
+        },
+        {
+          "source": "second",
+          "text": "change the column type from the regular integer to the big integer type"
+        },
+        {
+          "source": "second",
+          "text": "we had to test this fix on a staging database to make sure it was safe"
+        },
+        {
+          "source": "second",
+          "text": "We need to be absolutely certain that all the data is in proper sync before we can go back online."
+        },
+        {
+          "source": "second",
+          "text": "Basecamp 3 is now back online for reading and writing."
+        }
+      ]
     }
   }
 }

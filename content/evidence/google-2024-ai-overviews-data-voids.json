@@ -152,6 +152,50 @@
           "text": "limit the use of user-generated content in responses that could offer misleading advice"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "some odd, inaccurate or unhelpful AI Overviews certainly did show up"
+        },
+        {
+          "source": "main",
+          "text": "bringing AI Overviews to everyone in the U.S."
+        },
+        {
+          "source": "main",
+          "text": "like using glue to get cheese to stick to pizza"
+        },
+        {
+          "source": "main",
+          "text": "We found a content policy violation on less than one in every 7 million unique queries"
+        },
+        {
+          "source": "main",
+          "text": "As is always the case when we make improvements to Search"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we made more than a dozen technical improvements to our systems"
+        },
+        {
+          "source": "main",
+          "text": "We added triggering restrictions for queries where AI Overviews were not proving to be as helpful."
+        },
+        {
+          "source": "main",
+          "text": "We built better detection mechanisms for nonsensical queries that shouldn’t show an AI Overview, and limited the inclusion of satire and humor content."
+        },
+        {
+          "source": "main",
+          "text": "We updated our systems to limit the use of user-generated content in responses that could offer misleading advice."
+        }
+      ]
     }
   }
 }

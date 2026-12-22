@@ -141,6 +141,34 @@
           "text": "provisioned more slowly due to provider rate limiting"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Customer jobs were blocked in a “not running” state from approximately 18:50 UTC to 19:43 UTC"
+        },
+        {
+          "source": "main",
+          "text": "longer than usual queue times, particularly for machine executors, until 20:19 UTC"
+        },
+        {
+          "source": "main",
+          "text": "This affected all executors, with Docker executors recovering first."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "With the revert, the data written between deploys became unreadable and caused distribution to fail."
+        },
+        {
+          "source": "main",
+          "text": "We quickly wrote, built, and manually deployed a modification that allowed the distribution system to simply ignore that field."
+        }
+      ]
     }
   }
 }

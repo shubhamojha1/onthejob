@@ -13,10 +13,14 @@ patterns:
   - data-void-grounding
   - untrusted-content-grounding
   - workload-profile-blind-spot
+summary: "Some Google searches in the U.S. showed AI answers that were odd, wrong or unhelpful in May 2024, such as advice to use glue on pizza. The answers had relied on joke pages and forum posts when good sources were scarce."
+affected:
+  - "AI Overviews in Google Search"
 impact: "Some Google searches in the U.S. showed AI answers that were odd, wrong or unhelpful, such as advice to use glue on pizza. Answers that broke Google's content rules were rare."
 cause: "AI answers relied on joke pages and forum posts when good sources were scarce"
 trigger: "Google released AI Overviews to everyone in the U.S. Millions of people then tried searches that testing had not covered."
 mechanism: "AI Overviews write answers from the top web results. For an unusual question, one of the only pages could be a joke that another site had republished, and the answer repeated it. Other wrong answers came from sarcastic forum posts or from misreading a page."
+fix: "Google made more than a dozen changes. It limited AI Overviews for nonsense questions, used less satire, and relied less on user-written posts where they could mislead."
 lesson: "An AI answer is only as good as the page behind it. When good sources are scarce, show ordinary search results instead of a written answer."
 timeline:
   - at: "2024-05-14"

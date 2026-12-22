@@ -43,9 +43,10 @@ export type Evidence = z.infer<typeof EvidenceSchema>
 /** Every value that needs a quote, by evidence key. */
 export function claimsOf(incident: Incident): Map<string, string> {
   const claims = new Map<string, string>()
-  for (const field of ['date', 'duration_minutes', 'impact', 'cause', 'trigger', 'mechanism', 'detection'] as const) {
+  for (const field of ['date', 'duration_minutes', 'impact', 'cause', 'trigger', 'mechanism', 'fix', 'detection'] as const) {
     if (incident[field] !== undefined) claims.set(field, String(incident[field]))
   }
+  if (incident.affected) claims.set('affected', incident.affected.join('; '))
   incident.timeline?.forEach((entry, index) => claims.set(`timeline.${index}`, `${entry.at} ${entry.event}`))
   incident.contributing_factors?.forEach((factor, index) => claims.set(`contributing_factors.${index}`, factor))
   return claims
@@ -84,6 +85,11 @@ export function names(text: string): Set<string> {
     })
   }
   return found
+}
+
+/** Every word with a capital letter, wherever it stands. For lists, where any word may open an item. */
+function capitalised(text: string): string[] {
+  return text.split(/[^\p{L}\p{N}]+/u).filter(word => /\p{Lu}/u.test(word))
 }
 
 function sentences(text: string): number {
@@ -132,11 +138,32 @@ export function checkEvidence(incident: Incident, evidence: Evidence): string[] 
     }
     const labels = [incident.company, incident.sourceLabel, incident.second_source?.label ?? '']
     const knownNames = new Set(skeleton([quoted, ...derived, ...labels].join(' ')).split(' '))
-    for (const name of names(rest.replace(/^ \d{2}:\d{2} /, ''))) {
+    const found = key === 'affected' ? capitalised(rest) : names(rest.replace(/^ \d{2}:\d{2} /, ''))
+    for (const name of found) {
       if (!skeleton(name).split(' ').every(part => knownNames.has(part))) problems.push(`${key}: "${name}" is not in its quote`)
     }
   }
-  return problems
+  return [...problems, ...checkSummary(incident, evidence)]
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+  'August', 'September', 'October', 'November', 'December']
+
+/** A summary only restates the page, so its numbers and names must already be proven by another field. */
+function checkSummary(incident: Incident, evidence: Evidence): string[] {
+  if (!incident.summary) return []
+  const proven = [
+    ...Object.values(evidence.claims).flatMap(claim =>
+      [...claim.quotes.map(quote => quote.text), ...Object.keys(claim.derived ?? {})]),
+    incident.company, incident.sourceLabel, incident.duration,
+    `${MONTHS[Number(incident.date.slice(5, 7)) - 1]} ${incident.date.slice(0, 4)}`,
+  ]
+  const knownFigures = new Set(proven.flatMap(text => [...figures(text)]))
+  const knownNames = new Set(skeleton(proven.join(' ')).split(' '))
+  return [
+    ...[...figures(incident.summary)].filter(figure => !knownFigures.has(figure)),
+    ...[...names(incident.summary)].filter(name => !skeleton(name).split(' ').every(part => knownNames.has(part))),
+  ].map(item => `summary: "${item}" is not in any quote on the page`)
 }
 
 // ── Online: the quotes against the sources ────────────────────────────────────
@@ -161,6 +188,7 @@ export function formatDuration(minutes: number): string {
 
 const LIMITS = {
   title: 60, impact: 200, trigger: 200, mechanism: 400, lesson: 250, interview: 200, detection: 250,
+  summary: 350, fix: 300,
 } as const
 const FACTOR_LIMIT = 120
 
@@ -175,6 +203,10 @@ export function checkFormat(incident: Incident): string[] {
     if (value.length > limit) problems.push(`${field}: ${value.length} characters, limit ${limit}`)
   }
   if (sentences(incident.impact) > 2) problems.push('impact: more than two sentences')
+
+  if (incident.affected === undefined) problems.push('affected: missing')
+  if (incident.summary === undefined) problems.push('summary: missing')
+  else if (![2, 3].includes(sentences(incident.summary))) problems.push('summary: needs two or three sentences')
 
   if (incident.cause === undefined) problems.push('cause: missing')
   else {

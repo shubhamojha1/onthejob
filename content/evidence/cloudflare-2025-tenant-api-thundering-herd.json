@@ -177,6 +177,42 @@
           "text": "found it difficult to identify which requests were retries vs new requests"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The Cloudflare dashboard was severely impacted throughout the full duration of the incident."
+        },
+        {
+          "source": "main",
+          "text": "The Cloudflare API was severely impacted for two periods during the incident when the Tenant API Service was down."
+        },
+        {
+          "source": "main",
+          "text": "the outage did not affect services on Cloudflare’s network"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We installed a global rate limit on the Tenant Service to help regulate the load."
+        },
+        {
+          "source": "main",
+          "text": "We increased the number of pods available as well to help improve throughput."
+        },
+        {
+          "source": "main",
+          "text": "After providing more resources to the Tenant API Service, the Cloudflare API climbs to 98% availability, but the dashboard does not recover."
+        },
+        {
+          "source": "main",
+          "text": "The problematic changes to the Tenant API Service are reverted, and Dashboard Availability returns to 100%."
+        }
+      ]
     }
   }
 }

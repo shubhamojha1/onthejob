@@ -150,6 +150,38 @@
           "text": "We are also adding throttling to ensure that only a limited amount of healthy host capacity can be removed from service each hour."
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Between 8:19 AM and 9:43 AM KST, EC2 instances experienced DNS resolution issues in the AP-NORTHEAST-2 region."
+        },
+        {
+          "source": "main",
+          "text": "the service disruption that occurred in the Seoul (AP-NORTHEAST-2) Region on November 22, 2018"
+        },
+        {
+          "source": "main",
+          "text": "EC2 network connectivity and DNS resolution outside of EC2 instances were not affected by this event."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The root cause of DNS resolution issues was a configuration update"
+        },
+        {
+          "source": "main",
+          "text": "we first ensured that there was no further impact by preventing additional healthy hosts from being removed from service"
+        },
+        {
+          "source": "main",
+          "text": "We then started restoring capacity to previous levels which took the bulk of the recovery time."
+        }
+      ]
     }
   }
 }

@@ -193,6 +193,46 @@
           "text": "dropped the ball on updating our status for three hours"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We're seeing a backlog of linux builds and currently investigating."
+        },
+        {
+          "source": "main",
+          "text": "the outage that prevented builds from running late Wednesday and early Thursday"
+        },
+        {
+          "source": "main",
+          "text": "We’ve canceled all builds and aren’t currently running any."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we failed over to a different primary to kill off those operations"
+        },
+        {
+          "source": "main",
+          "text": "Initially this created a bit of headroom for operations, but queued operations returned relatively quickly"
+        },
+        {
+          "source": "main",
+          "text": "quickly built some tools to automate pushing the existing builds through in batches"
+        },
+        {
+          "source": "main",
+          "text": "We worked to bring up excess capacity to handle the backlog"
+        },
+        {
+          "source": "main",
+          "text": "Then we had to update the throttling code to improve the behavior."
+        }
+      ]
     }
   }
 }

@@ -169,6 +169,58 @@
           "text": "With service discovery and dynamic configuration down, a lot of the tools we have to mitigate failures became unavailable."
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the US region of Datadog"
+        },
+        {
+          "source": "main",
+          "text": "with error rates in the 60-90% range throughout"
+        },
+        {
+          "source": "main",
+          "text": "Affected services were at times disabled, degraded, or only intermittently available."
+        },
+        {
+          "source": "main",
+          "text": "Alerts (fully recovered at 01:00 UTC)"
+        },
+        {
+          "source": "main",
+          "text": "Infrastructure monitoring (fully recovered at 01:25 UTC)"
+        },
+        {
+          "source": "main",
+          "text": "dashboards successfully refreshed only 10% to 40% of the time"
+        },
+        {
+          "source": "main",
+          "text": "The web tier and its API endpoints (fully recovered at 20:18 UTC)"
+        },
+        {
+          "source": "main",
+          "text": "Logs (fully recovered at 20:22 UTC)"
+        },
+        {
+          "source": "main",
+          "text": "APM (fully recovered at 03:00 UTC)"
+        },
+        {
+          "source": "main",
+          "text": "Network performance monitoring (fully recovered at 21:40 UTC)"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "working to stabilize the cluster by cutting it off from all its clients and controlling re-admission, all other teams temporarily eliminated the dependency on service discovery and dynamic configuration"
+        }
+      ]
     }
   }
 }

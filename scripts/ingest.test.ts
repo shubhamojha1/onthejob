@@ -10,6 +10,7 @@ const quote = (text: string) => ({ quotes: [{ source: 'main', text }] })
 const good = {
   id: 'acme-2026-test-only', company: 'Acme', title: 'A queue filled up', year: 2026, date: '2026-02-03',
   duration_minutes: 75, duration_approximate: true, classes: ['cascade'], patterns: ['queue-limit'],
+  summary: 'Requests failed in February 2026. The queue limit was too low.', affected: ['requests'],
   impact: 'About 80% of requests failed.', cause: 'Queue limit was too low',
   trigger: 'A deploy doubled the traffic.', mechanism: 'The queue filled and callers timed out.',
   lesson: 'Set limits from measured load.', interview: 'Measure before setting limits.',
@@ -18,6 +19,7 @@ const good = {
     date: quote('On February 3 our service failed.'),
     duration_minutes: { ...quote('It failed from 10:00 to 11:15 UTC.'), derived: { 75: '10:00 to 11:15 UTC' } },
     impact: quote('We failed 80 percent of all requests.'),
+    affected: quote('We failed 80 percent of all requests.'),
     cause: quote('The queue limit was far too low.'),
     trigger: quote('A deploy doubled the incoming traffic.'),
     mechanism: quote('Once the queue filled, callers timed out.'),
@@ -35,7 +37,7 @@ test('a supported incident passes, with its duration written for it', async () =
   const { incident, evidence, confidence } = await extractIncident(url, page, llm.ask)
   assert.equal(incident.duration, '~1 h 15 min')
   assert.equal(incident.verified, false)
-  assert.equal(Object.keys(evidence.claims).length, 6)
+  assert.equal(Object.keys(evidence.claims).length, 7)
   assert.equal(confidence, 'high')
   assert.equal(llm.prompts.length, 1)
 })
