@@ -25,6 +25,8 @@ export function splitMetrics(text: string): Segment[] {
     const value = m[0]
     // Bare years read as dates, not damage — leave them plain
     if (/^(19|20)\d{2}$/.test(value)) continue
+    // Digits inside a name are not figures: us-east-1, GPT-4o, SEC-20
+    if (/[a-z]-$/i.test(text.slice(0, m.index))) continue
     if (m.index > last) out.push({ text: text.slice(last, m.index), metric: false })
     out.push({ text: value, metric: true })
     last = m.index + value.length

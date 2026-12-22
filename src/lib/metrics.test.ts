@@ -10,6 +10,11 @@ test('metrics keep their units, and years stay plain', () => {
   assert.deepEqual(metrics('Lost $460M across 8 servers.'), ['$460M', '8'])
 })
 
+test('digits inside names stay plain', () => {
+  assert.deepEqual(metrics('S3 in us-east-1 failed for 4 hours; GPT-4o rolled back, INC-20 filed.'), ['4 hours'])
+  assert.deepEqual(metrics('Down 30-40 minutes.'), ['30', '40 minutes'])
+})
+
 test('splitting never loses text', () => {
   const text = 'Down 24 h; 0.8% of requests, 1,073,741,824 to 65,536.'
   assert.equal(splitMetrics(text).map(part => part.text).join(''), text)
