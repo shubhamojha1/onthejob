@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ThemeIcon } from './BlockIcon'
 
 type Theme = 'light' | 'dark'
 
@@ -23,6 +24,7 @@ export function ThemeToggle() {
 
   return (
     <button type="button" onClick={toggle}>
+      <ThemeIcon />
       {theme === null ? 'Theme' : theme === 'dark' ? 'Light theme' : 'Dark theme'}
     </button>
   )

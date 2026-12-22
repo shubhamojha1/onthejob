@@ -1,14 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    .tile{fill:#FFFFFF}.edge{stroke:#CDD4DB}.ok{fill:#8FBC9F}
-    @media (prefers-color-scheme:dark){
-      .tile{fill:#1B222B}.edge{stroke:#36414E}.ok{fill:#2E4A39}
-    }
-  </style>
-  <rect class="tile edge" x=".5" y=".5" width="31" height="31" rx="7" stroke-width="1"/>
-  <rect class="ok" x="5.5" y="10" width="3" height="12" rx="1"/>
-  <rect class="ok" x="10" y="10" width="3" height="12" rx="1"/>
-  <rect class="ok" x="14.5" y="10" width="3" height="12" rx="1"/>
-  <rect x="19" y="7" width="3" height="18" rx="1" fill="#E0343F"/>
-  <rect class="ok" x="23.5" y="10" width="3" height="12" rx="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- Same grid as "mark" in src/components/BlockIcon.tsx -->
+  <style>@media (prefers-color-scheme:dark){.band{fill:#2a45e0}.loose{fill:#8294ff}}</style>
+  <rect class="band" width="16" height="16" fill="#e8412a"/>
+  <path fill="#fff" d="M1 1h2v2h-2zM4 1h2v2h-2zM1 4h2v2h-2zM4 4h2v2h-2zM7 4h2v2h-2zM1 7h2v2h-2zM4 7h2v2h-2zM7 7h2v2h-2zM1 10h2v2h-2zM4 10h2v2h-2zM7 10h2v2h-2zM10 10h2v2h-2zM1 13h2v2h-2zM4 13h2v2h-2zM7 13h2v2h-2zM10 13h2v2h-2zM13 13h2v2h-2z"/>
+  <path class="loose" fill="#ffb5a3" d="M13 1h2v2h-2z"/>
 </svg>

@@ -79,6 +79,32 @@ body{background:var(--paper)}
 .oj-root .oj-mast nav a:hover,.oj-root .oj-mast nav a[aria-current],.oj-mast button:hover{text-decoration:underline; text-underline-offset:4px}
 .oj-root .oj-wordmark{font-weight:600}
 .oj-mast nav{display:flex; flex-wrap:wrap; gap:0 28px}
+.oj-mast a,.oj-mast button{display:inline-flex; align-items:center; gap:8px}
+
+/* Header icons: small versions of the block graphics. They move once, on load or hover. */
+.oj-icon{flex:none; fill:currentColor; overflow:visible}
+.oj-icon rect{transform-box:fill-box; transform-origin:center}
+.oj-icon-mark{fill:var(--cell-solid)}
+.oj-icon-mark .is-loose{fill:var(--cell-light)}
+.oj-icon-interview .is-loose{opacity:.35}
+.oj-icon-theme rect{transform:scale(0)}
+html[data-theme=light] .oj-icon-theme .in-moon,html[data-theme=dark] .oj-icon-theme .in-sun{transform:none}
+.oj-slip{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  .oj-icon-mark .is-loose{animation:oj-break .7s cubic-bezier(.3,0,.5,1) both}
+  :is(a:hover,a:focus-visible) > .oj-icon-mark rect{animation:oj-tumble .9s calc((4 - var(--row)) * 45ms + var(--column) * 25ms) ease-in-out}
+  :is(a:hover,a:focus-visible) .oj-slip{animation:oj-slip .9s calc(var(--i) * 45ms) ease-in-out}
+  :is(a:hover,a:focus-visible) > .oj-icon-archive rect{animation:oj-sort .6s calc(var(--column) * 30ms) ease-in-out}
+  :is(a:hover,a:focus-visible) > .oj-icon-interview .is-loose{animation:oj-type .9s calc(var(--column) * 130ms) ease-in-out}
+  .oj-icon-theme rect{transition:transform .35s calc((var(--column) + var(--row)) * 30ms) cubic-bezier(.3,1.4,.5,1)}
+  :is(button:hover,button:focus-visible) > .oj-icon-theme{animation:oj-turn .5s ease-in-out}
+}
+@keyframes oj-break{from{transform:translate(-4px,0)} 60%{transform:translate(1px,1px)} to{transform:none}}
+@keyframes oj-tumble{35%,55%{transform:translate(calc(var(--column) * 1px),calc((4 - var(--row)) * 2px)) rotate(calc(var(--column) * 12deg))}}
+@keyframes oj-slip{35%,55%{transform:translateY(calc(2px + var(--i) * .6px)) rotate(calc(var(--i) * 2deg - 3deg))}}
+@keyframes oj-sort{40%{transform:translateY(calc((2 - var(--row)) * 3px))}}
+@keyframes oj-type{40%{opacity:1; transform:translateY(-1px)}}
+@keyframes oj-turn{50%{transform:rotate(45deg)}}
 .oj-display{font-size:clamp(38px,5.2vw,70px); line-height:1; font-weight:400; letter-spacing:-.03em; text-wrap:balance; padding-top:14px}
 .oj-display-short{font-size:clamp(40px,6.6vw,88px); line-height:1}
 .oj-band-note{max-width:68ch; margin-top:14px}
@@ -192,7 +218,7 @@ body{background:var(--paper)}
   .oj-filters{grid-template-columns:1fr 1fr; gap:12px 16px}
   .oj-root input,.oj-root select{height:44px}
   .oj-mast{padding:12px 0}
-  .oj-mast nav a,.oj-mast nav button{padding:8px 0}
+  .oj-mast a,.oj-mast button{padding:8px 0}
   .oj-sort-select{display:block; margin-bottom:12px}
   .oj-table,.oj-table tbody{display:block}
   .oj-table thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
@@ -212,6 +238,8 @@ body{background:var(--paper)}
   .oj-section{grid-template-columns:minmax(0,1fr); row-gap:8px; padding:20px 0 24px}
 }
 @media (max-width:640px){
+  .oj-mast nav{gap:0 16px; font-size:14px}
+  .oj-mast nav a,.oj-mast nav button{gap:5px}
   .oj-timeline li{grid-template-columns:minmax(0,1fr)}
   .oj-columns{grid-auto-flow:row}
   .oj-inline-list li{padding:4px 0}
