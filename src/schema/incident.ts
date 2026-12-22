@@ -80,6 +80,12 @@ export const IncidentSchema = z.object({
   interview:   z.string().min(1),
   source:      z.string().url(),
   sourceLabel: z.string().min(1),
+  // An authentic second source, for facts the main one leaves out. The note says what it is.
+  second_source: z.object({
+    url:   z.string().url(),
+    label: z.string().min(1),
+    note:  z.string().min(1),
+  }).strict().optional(),
   // Provenance — populated by scripts/archive.ts or on human review
   source_quote:  z.string().optional(),
   archive_url:   z.union([z.string().url(), z.literal('')]).optional(),

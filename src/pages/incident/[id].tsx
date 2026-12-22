@@ -142,6 +142,11 @@ export function Component() {
           <Section title="Sources">
             <ul className="oj-inline-list">
               <li><a href={i.source} target="_blank" rel="noreferrer">{i.sourceLabel}</a> (original postmortem)</li>
+              {i.second_source && (
+                <li>
+                  <a href={i.second_source.url} target="_blank" rel="noreferrer">{i.second_source.label}</a> ({i.second_source.note})
+                </li>
+              )}
               {i.archive_url && (
                 <li><a href={i.archive_url} target="_blank" rel="noreferrer">Archived copy</a></li>
               )}

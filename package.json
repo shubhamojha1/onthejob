@@ -21,6 +21,7 @@
     "discover:backfill:dry": "tsx scripts/discovery.ts --backfill --dry-run",
     "queue": "tsx scripts/queue.ts",
     "ingest": "tsx scripts/ingest.ts",
+    "evidence": "tsx scripts/evidence.ts",
     "ground": "tsx scripts/grounding.ts",
     "statuspage-worker": "tsx scripts/statuspage-worker.ts",
     "ingest-prep": "tsx scripts/ingest-prep.ts",
