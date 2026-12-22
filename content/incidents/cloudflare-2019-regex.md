@@ -13,7 +13,7 @@ patterns:
   - no-staged-rollout
   - removed-safeguard
   - global-blast-radius
-impact: "Global 502s across ~10% of the web — Discord, Shopify, and Cloudflare's own dashboard went dark."
+impact: "Sites behind Cloudflare returned 502s worldwide and traffic fell by 80%. Customers could not reach Cloudflare's own dashboard or API."
 cause: "WAF rule with a backtracking-prone regex was pushed to every edge server at once"
 trigger: "A new WAF managed rule for XSS detection was pushed to every edge server worldwide in a single deploy."
 mechanism: "The rule contained a regex with catastrophic backtracking. On every HTTP request it drove CPU to 100% across all edge cores at once. A CPU guard that would have caught it had been removed in an earlier refactor."
