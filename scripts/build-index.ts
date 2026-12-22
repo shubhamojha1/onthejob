@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 import MiniSearch from 'minisearch'
 import { FAILURE_CLASSES, FAILURE_CLASS_KEYS } from '../content/taxonomy.js'
 import { SITE_URL as SITE } from '../src/lib/site.js'
-import { SEARCH_FIELDS, SEARCH_STORE_FIELDS } from '../src/lib/search-config.js'
+import { SEARCH_OPTIONS } from '../src/lib/search-config.js'
 import { classUrl, incidentUrl, searchLine } from '../src/lib/seo.js'
 import { buildRssFeed } from '../src/lib/rss.js'
 import { readEvidence, readIncidentCorpus } from './lib/incidents.js'
@@ -88,11 +88,7 @@ writeFileSync(
 )
 
 // Pre-built MiniSearch index for instant client-side search
-const ms = new MiniSearch<Incident>({
-  idField: 'id',
-  fields: [...SEARCH_FIELDS],
-  storeFields: [...SEARCH_STORE_FIELDS],
-})
+const ms = new MiniSearch<Incident>(SEARCH_OPTIONS)
 
 ms.addAll(incidents)
 

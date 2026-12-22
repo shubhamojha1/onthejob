@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FAILURE_CLASSES } from '../../content/taxonomy'
 import { durationLevel } from '../lib/cells'
@@ -31,8 +31,12 @@ const SORT_OPTIONS: { value: `${SortKey}:${SortDirection}`; label: string }[] = 
   { value: 'title:desc', label: 'Title, Z to A' },
 ]
 
+interface Sort { key: SortKey; direction: SortDirection }
+
 interface Props {
   rows: IncidentRow[]
+  /** The rows are search results, best match first. They keep that order until a column is chosen. */
+  ranked?: boolean
   /** Longest duration in the whole archive, so filtering never rescales the bars. */
   longest: number
   /** Called with the incident under the pointer, or null. */
@@ -51,13 +55,19 @@ function Meter({ level }: { level: number }) {
   )
 }
 
-export function IncidentTable({ rows, longest, onPoint }: Props) {
-  const [sort, setSort] = useState<{ key: SortKey; direction: SortDirection }>({ key: 'date', direction: 'desc' })
-  const sorted = useMemo(() => sortRows(rows, sort.key, sort.direction), [rows, sort])
+export function IncidentTable({ rows, ranked = false, longest, onPoint }: Props) {
+  const [browseSort, setBrowseSort] = useState<Sort>({ key: 'date', direction: 'desc' })
+  // Kept apart, so the browsing order returns when the search is cleared.
+  const [searchSort, setSearchSort] = useState<Sort | null>(null)
+  useEffect(() => { if (!ranked) setSearchSort(null) }, [ranked])
+
+  const sort = ranked ? searchSort : browseSort
+  const setSort = ranked ? setSearchSort : setBrowseSort
+  const sorted = useMemo(() => sort ? sortRows(rows, sort.key, sort.direction) : rows, [rows, sort])
 
   function sortBy(key: SortKey) {
-    setSort(current => current.key === key
-      ? { key, direction: current.direction === 'asc' ? 'desc' : 'asc' }
+    setSort(sort?.key === key
+      ? { key, direction: sort.direction === 'asc' ? 'desc' : 'asc' }
       : { key, direction: FIRST_DIRECTION[key] })
   }
 
@@ -70,12 +80,14 @@ export function IncidentTable({ rows, longest, onPoint }: Props) {
       <label className="oj-sort-select">
         <span>Sort</span>
         <select
-          value={`${sort.key}:${sort.direction}`}
+          value={sort ? `${sort.key}:${sort.direction}` : ''}
           onChange={event => {
+            if (!event.target.value) return setSearchSort(null)
             const [key, direction] = event.target.value.split(':') as [SortKey, SortDirection]
             setSort({ key, direction })
           }}
         >
+          {ranked && <option value="">Best match</option>}
           {SORT_OPTIONS.map(option => (
             <option key={option.value} value={option.value}>{option.label}</option>
           ))}
@@ -86,7 +98,7 @@ export function IncidentTable({ rows, longest, onPoint }: Props) {
         <thead role="rowgroup">
           <tr role="row">
             {COLUMNS.map(({ key, label }) => {
-              const active = sort.key === key
+              const active = sort?.key === key
               return (
                 <th
                   key={key}
