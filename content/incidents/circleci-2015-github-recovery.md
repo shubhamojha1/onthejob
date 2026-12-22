@@ -3,7 +3,7 @@ id: circleci-github-recovery
 company: CircleCI
 title: "When GitHub came back, the queue fell over"
 year: 2015
-date: "2015-01-01"
+date: "2015-07-07"
 duration: "hours"
 classes:
   - thundering-herd

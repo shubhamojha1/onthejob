@@ -2,9 +2,9 @@
 id: discord-redis-failover
 company: Discord
 title: "A cloud live-migration tipped over Redis"
-year: 2020
-date: "2020-01-01"
-duration: "~20 min restart"
+year: 2017
+date: "2017-10-13"
+duration: "2 h 51 min"
 classes:
   - cascade
   - automation-misfire
