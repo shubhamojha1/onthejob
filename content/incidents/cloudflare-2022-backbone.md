@@ -1,20 +1,45 @@
 ---
 id: cloudflare-2022-backbone
 company: Cloudflare
-title: "A backbone change crushed 19 data centers"
+title: "A routing change took 19 data centers offline"
 year: 2022
 date: "2022-06-21"
-duration: "~1.5h"
+duration: "1 h 15 min"
+duration_minutes: 75
 classes:
   - config-change
   - bad-deploy
+  - dns-bgp
 patterns:
   - routing-change
-  - no-staged-rollout
-impact: "19 of Cloudflare's busiest data centers dropped offline at once, hitting a large share of global traffic."
-trigger: "A routing-policy change made during a long-running project to increase backbone resilience."
-mechanism: "An incorrect change to how traffic was routed withdrew routes and concentrated load, taking the busiest sites down together — ironically, during resilience work."
-lesson: "Network and routing changes deserve the same staged rollout and review as application code. The \"resilience project\" is itself a risk window."
+impact: "19 of Cloudflare's busiest data centers went offline. They are only 4% of its network, but the outage affected 50% of all requests."
+cause: "Routing-policy change withdrew routes at the busiest data centers"
+trigger: "A change to standardise the BGP information attached to some routes reached Cloudflare's busiest data centers."
+mechanism: "The change reordered a routing policy so that a \"reject\" rule came before the rules for internal routes. Those routes were withdrawn, which cut off direct access to the sites and stopped their servers from reaching customer origins. An internal load balancer failed too, overloading smaller clusters."
+lesson: "A staged rollout only protects you if an early stage includes the riskiest sites. Here the busiest architecture came last, so the first real test was the outage."
+timeline:
+  - at: "2022-06-21 03:56"
+    event: "The change went to its first location without impact, because that site used the older architecture."
+  - at: "2022-06-21 06:17"
+    event: "The change reached the busiest locations, except those on the new architecture."
+  - at: "2022-06-21 06:27"
+    event: "The change reached the new-architecture sites and took 19 data centers offline."
+    failure: true
+  - at: "2022-06-21 06:32"
+    event: "An internal incident was declared."
+  - at: "2022-06-21 06:51"
+    event: "Engineers changed one router to confirm the cause."
+  - at: "2022-06-21 06:58"
+    event: "The cause was understood and work on reverting the change began."
+  - at: "2022-06-21 07:42"
+    event: "The last revert finished, delayed by engineers undoing each other's changes."
+  - at: "2022-06-21 08:00"
+    event: "The incident was closed."
+contributing_factors:
+  - "The staged rollout did not reach a new-architecture site until its final step."
+  - "The rollout steps were too large to catch the error before it hit every spine."
+  - "The withdrawal made the affected sites harder for engineers to reach."
+  - "Losing the internal load balancer sent smaller compute clusters as much traffic as the largest, overloading them."
 interview: "Network changes need the same safety checks as code. Roll them out gradually and watch for failures."
 source: "https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/"
 sourceLabel: "Cloudflare blog"

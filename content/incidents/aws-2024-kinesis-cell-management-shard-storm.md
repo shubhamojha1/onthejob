@@ -5,6 +5,7 @@ title: Kinesis cell manager mistakes healthy hosts for dead
 year: 2024
 date: '2024-07-30'
 duration: ~7 h
+duration_minutes: 420
 classes:
   - automation-misfire
   - cascade
@@ -20,6 +21,7 @@ impact: >-
   degraded, raising latencies and error rates across CloudWatch Logs, S3 event
   delivery, Data Firehose, ECS, Lambda, Redshift, and Glue, with log backlogs
   taking until the next day to clear.
+cause: "Routine deployment cycled hosts on a cell with many low-throughput shards"
 trigger: >-
   A routine single-AZ deployment cycled hosts in and out of service on a
   recently migrated Kinesis cell whose workload — a huge number of very

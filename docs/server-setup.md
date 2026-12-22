@@ -130,7 +130,7 @@ Optional monthly reboot for kernel updates (root crontab):
 | Add/remove a status page | edit `content/statuspage-sources.json`, push |
 | Raise per-run cap (default 3) | `npm run statuspage-worker -- --max 5` (or edit cron wrapper) |
 | Claude auth expired | log shows exit 2 → SSH in, `claude` → `/login` |
-| Failed grounding | PR is opened anyway, labeled `grounding-failed` — review against source before merge |
+| Failed grounding | Nothing is written and no PR opens; the log lists each problem. Status-page incidents are recorded in `~/.systemsfailed-blocked.json` and not retried; delete the file to try them again |
 | Post the tweet | copy the "Suggested tweet" block from the PR description, post manually — nothing is auto-posted |
 
 Dedup is stateless — derived from merged incident files, open PR bodies, and the

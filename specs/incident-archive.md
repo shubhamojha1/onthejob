@@ -1,0 +1,135 @@
+# Incident archive redesign
+Kind: interface + data-format
+Status: agreed
+
+## Goal
+Turn systemsfailed.dev from a landing page into a technical incident archive:
+engineers scan, sort and filter every incident in one table, then read each one
+as a postmortem.
+
+Items marked [proposed] were Claude's calls, approved by the user with this spec.
+
+## Homepage
+- Colour band: site header, heading, and a chart with one tower of blocks per
+  incident, oldest to newest. Height is duration on a log scale. An unknown
+  duration is one row of hollow blocks, never an invented height.
+- Towers react calmly to the pointer: blocks shift slightly, the tower stretches
+  a little, and both glide back without wobbling. Its incident is named beside the heading, where it stays so the
+  link can be reached. Clicking a tower opens it; on touch, sliding explores and
+  the named link opens.
+- "Start a cascade" knocks every tower down in turn; they rebuild themselves.
+- Pointing at a table row raises its tower. Towers outside the filters fade.
+- The chart is one tab stop with arrow keys. With reduced motion set, nothing
+  moves. The canvas stops drawing when it is at rest.
+- Below: filters, table, plain footer. No CTAs, stats, featured card or intro.
+- Every incident is in the prerendered HTML. No row cap, no virtualizer.
+- Columns: date, incident (title, then cause), failure class, company, duration
+  (with a small bar on the same log scale). The slug is on the incident page.
+- All five columns sort, using buttons in the headers with `aria-sort`.
+  Default: date, newest first.
+- Filters: search, class, company, year. Different filters combine with AND.
+- `?class=`, `?company=` and `?pattern=` links keep working. An active pattern
+  shows as a removable text filter.
+- At 900px and below each row is a stacked entry with a sort dropdown; table
+  semantics are kept for screen readers.
+
+## Incident page
+Colour band: a drawing of the first listed failure class, then a large title.
+Every class has a drawing, also shown on its class page. A new class is not
+complete without its own drawing; the typecheck fails until it has one.
+Drawings react to the pointer, and clicking knocks them down.
+
+A row of facts follows: date, duration, company and classes. Each section then
+puts its heading in a left column and its content beside it, in this order:
+
+| Section              | Source                                  |
+|----------------------|-----------------------------------------|
+| Summary              | `impact`                                |
+| Timeline (UTC)       | `timeline` (new)                        |
+| Detection            | `detection` (new)                       |
+| Root cause           | `trigger`, then `mechanism`             |
+| Contributing factors | `contributing_factors` (new)            |
+| Lessons              | `lesson`                                |
+| Failed the same way  | three most related incidents            |
+| Patterns             | `patterns`                              |
+| Sources              | `source`, `archive_url`, `last_verified`, ID |
+
+`interview` appears only on the Interview prep page: an incident page is about
+the incident. Trigger and mechanism sit side by side. Figures in the summary are red.
+A new section with no data is left out, and one line under Sources names what is
+missing: "Not recorded yet: timeline, detection."
+
+## Data format
+All new fields start optional, so existing files stay valid.
+
+| Field                  | Shape                                             |
+|------------------------|---------------------------------------------------|
+| `cause`                | one line, max 90 characters [proposed]            |
+| `duration_minutes`     | positive number; omitted when the source is vague |
+| `timeline`             | list of `at` (quoted, UTC, `YYYY-MM-DD HH:MM` or `YYYY-MM-DD`), `event`, optional `failure: true` |
+| `detection`            | text                                              |
+| `contributing_factors` | list of text                                      |
+
+- `duration` remains the displayed text; `duration_minutes` only sorts.
+- `cause` becomes required once all 41 are reviewed and ingest emits it.
+  Until then a row without `cause` shows `trigger`.
+
+- A timeline out of time order fails validation. The error names the file, the
+  entry and the entry it conflicts with, so it can be fixed by hand.
+- A day-only entry fits anywhere within its day; equal times are valid.
+  [AI-picked]
+- Sorting by failure class uses the first class listed in the file.
+
+## Visual rules
+- IBM Plex Mono: IDs, dates, durations and timestamps. Public Sans: everything
+  read, at strongly different sizes.
+- Light: vermilion band on cool pale paper. Dark: its opposite, a cobalt band on
+  navy. Switching fades every colour together over half a second.
+- One muted tone for secondary text and one tone for rules.
+- `--failure` red marks failure class labels, duration meters, summary figures
+  and `failure: true` timeline entries. Never focus, hover or ordinary links.
+- Graphics are drawn from data or failure behaviour. No images.
+- No gradients, shadows, rounded corners, icons or logos.
+
+## Invariants
+- Never infer a timeline, detection or contributing factor. Each comes from the
+  original postmortem, or it is listed as not recorded yet.
+- Local times are converted to UTC only when the source states the timezone.
+- Incidents without `duration_minutes` sort last in both directions.
+- Existing URLs, search, RSS and sitemap keep working.
+- Filters from the URL apply after mount, so prerendered HTML hydrates cleanly.
+- Timelines and other detail-only fields stay out of the homepage bundle.
+
+## Targets
+- All 41 incidents present in the built `index.html`.
+- No horizontal page scroll at 360px on home, incident, class and interview.
+- Body text and red labels at least 4.5:1 contrast in both themes.
+- No hydration errors loading a production `/?pattern=` link.
+
+## Non-goals
+- Social card images (`scripts/og-cards.ts`) keep their current look.
+- Taxonomy changes.
+- Backfilling timelines, detection and contributing factors before launch.
+- Removing npm packages; the user runs any uninstall.
+
+## Approaches considered
+- A. Existing data only: fastest, but no timeline, detection or factors.
+- B. Optional fields, filled gradually: full layout now, some empty sections.
+  **Picked by the user.**
+- C. Backfill first: complete pages, but blocked on re-reading 41 sources.
+
+## Steps (one PR each)
+1. [edge] Add `npm run check` and a repo `CLAUDE.md` naming it.
+2. [core] Schema fields and duration sorting, with tests.
+3. [edge] Draft `cause` and `duration_minutes` for all 41; user reviews each.
+4. [edge] New stylesheet, header and homepage table.
+5. [edge] Incident page.
+6. [edge] Class, interview and 404 pages; delete unused components.
+7. [edge] Ingest prompts, scripts and docs emit the new fields.
+8. [edge] Backfill from sources in small batches; user reviews each batch.
+
+## Decisions
+- 2026-12-22: the first build (two neutrals, slug-led table) felt lifeless. The
+  user picked the outage-chart direction from mockups; it replaces those rules.
+- The ID is the existing slug, not a short number such as `SF-0041`: it matches
+  the URL and needs no new permanent field.

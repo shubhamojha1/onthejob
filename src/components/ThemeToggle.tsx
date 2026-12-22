@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ThemeIcon } from './BlockIcon'
 
 type Theme = 'light' | 'dark'
 
@@ -22,14 +23,9 @@ export function ThemeToggle() {
   }
 
   return (
-    <button
-      className="oj-theme"
-      onClick={toggle}
-      aria-label="Toggle dark mode"
-      aria-pressed={theme === 'dark'}
-    >
-      <i aria-hidden />
-      {theme === null ? 'theme' : theme === 'dark' ? 'lights on' : 'lights out'}
+    <button type="button" onClick={toggle}>
+      <ThemeIcon />
+      {theme === null ? 'Theme' : theme === 'dark' ? 'Light theme' : 'Dark theme'}
     </button>
   )
 }

@@ -5,6 +5,7 @@ title: Dual AWS region outage takes down notification dispatch
 year: 2013
 date: '2013-04-13'
 duration: 18 min
+duration_minutes: 18
 classes:
   - dependency
   - split-brain
@@ -16,6 +17,7 @@ impact: >-
   Notification dispatch was completely down for 18 minutes after two of
   PagerDuty's three datacenters failed simultaneously; the events-ingestion API
   stayed up throughout.
+cause: "Peering point shared by two AWS regions degraded, taking both offline"
 trigger: >-
   A peering point shared by two AWS regions PagerDuty treated as independent
   datacenters degraded, taking both regions offline at once.

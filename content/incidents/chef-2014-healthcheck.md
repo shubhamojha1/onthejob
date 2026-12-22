@@ -12,6 +12,7 @@ patterns:
   - health-check-flapping
   - aggressive-timeout
 impact: "The Supermarket community site crashed two hours after launch with intermittent unresponsiveness."
+cause: "Launch-day latency spikes tripped health-check timeouts that were set too low"
 trigger: "Launch-day load caused intermittent latency spikes."
 mechanism: "Health-check timeouts were set so low that a brief latency blip made healthy nodes look dead. They were pulled from rotation, concentrating load on the rest, causing more latency — a self-reinforcing removal spiral."
 lesson: "Aggressive health checks turn a latency blip into an outage. Set timeouts comfortably above your real tail latency."

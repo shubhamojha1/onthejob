@@ -20,10 +20,15 @@ import { IncidentSchema } from '../src/schema/incident.js'
 import type { Incident } from '../src/schema/incident.js'
 import type { Candidate } from './discovery.js'
 import type { GroundingReport } from './grounding.js'
+import {
+  EvidenceSchema, checkEvidence, checkFormat, checkQuotes, claimsOf, formatDuration, type Evidence,
+} from './lib/evidence.js'
+import { EVIDENCE_DIR, evidencePath } from './lib/incidents.js'
 
 export const ROOT          = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const INCIDENTS_DIR = resolve(ROOT, 'content/incidents')
 export const QUEUE_FILE    = resolve(ROOT, 'content/queue/candidates.json')
+export const PENDING_URL_FILE = resolve(ROOT, 'content/queue/.pending-url')
 export const PROMPTS_DIR   = resolve(ROOT, 'prompts')
 
 export class IngestError extends Error {
@@ -34,7 +39,8 @@ export class IngestError extends Error {
 }
 
 export interface ExtractionResult {
-  extracted: Record<string, unknown>
+  incident: Incident
+  evidence: Evidence
   confidence: string
   tweet: string
 }
@@ -107,7 +113,7 @@ async function callSdk(prompt: string): Promise<string> {
   const client = new Anthropic()
   const message = await client.messages.create({
     model,
-    max_tokens: 2048,
+    max_tokens: 8192,
     messages: [{ role: 'user', content: prompt }],
   })
   return message.content[0].type === 'text' ? message.content[0].text.trim() : ''
@@ -120,7 +126,10 @@ function callClaudeCli(prompt: string): string {
   // wandering off-task (reading/rewriting unrelated incident files) instead of
   // returning bare JSON, which is both the direct cause of "invalid JSON"
   // extraction failures and a live prompt-injection surface.
-  const args = ['-p', '--output-format', 'text', '--tools', '']
+  // A bare '' arg gets dropped by cmd.exe when Node spawns via shell:true
+  // (required for the .cmd shim on Windows), leaving --tools with no value.
+  // '""' survives that quoting on Windows and is equivalent on POSIX.
+  const args = ['-p', '--output-format', 'text', '--tools', NEEDS_SHELL ? '""' : '']
   if (process.env.CLAUDE_CLI_MODEL) args.push('--model', process.env.CLAUDE_CLI_MODEL)
   const res = spawnSync('claude', args, {
     input: prompt,
@@ -142,37 +151,77 @@ export async function callLLM(prompt: string, backend: LLMBackend = detectBacken
 
 // ── Extraction ────────────────────────────────────────────────────────────────
 
-export async function extractIncident(
-  url: string,
-  pageText: string,
-  backend: LLMBackend = detectBackend(),
-): Promise<ExtractionResult> {
-  const promptTemplate = readFileSync(resolve(PROMPTS_DIR, 'extract-incident.md'), 'utf-8')
-  const prompt = promptTemplate
-    .replace('{{SOURCE_URL}}', url)
-    .replace('{{TEXT}}', pageText)
+export function buildPrompt(url: string, pageText: string): string {
+  // Replacer functions, because page text may contain "$&", which replace() would expand.
+  return readFileSync(resolve(PROMPTS_DIR, 'extract-incident.md'), 'utf-8')
+    .replace('{{SOURCE_URL}}', () => url)
+    .replace('{{TEXT}}', () => pageText)
+}
 
-  const raw = await callLLM(prompt, backend)
-
+export function parseExtraction(raw: string): Record<string, unknown> {
   // Defensively strip ```json ... ``` if the model wraps it
-  const jsonStr = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim()
-
+  const jsonStr = raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim()
   let extracted: Record<string, unknown>
   try {
     extracted = JSON.parse(jsonStr)
   } catch {
     throw new IngestError('extract', `LLM did not return valid JSON:\n${raw.slice(0, 1000)}`)
   }
+  if ('error' in extracted) throw new IngestError('extract', `Extraction rejected: ${extracted.error}`)
+  return extracted
+}
 
-  if ('error' in extracted) {
-    throw new IngestError('extract', `Extraction rejected: ${extracted.error}`)
+/**
+ * The gate every new incident passes, on every route. Throws with a full list
+ * of problems, so nothing is written unless all of it is right.
+ */
+export function checkExtraction(extracted: Record<string, unknown>, url: string, sourceText: string): ExtractionResult {
+  // These four belong to the pull request or the evidence file, not to the incident.
+  const { claims, confidence, tweet, duration_approximate, ...fields } = extracted
+  const minutes = fields.duration_minutes
+  fields.duration = typeof minutes === 'number'
+    ? `${duration_approximate ? '~' : ''}${formatDuration(minutes)}`
+    : 'Not stated'
+
+  const incident = validateIncident(fields, url)
+  const parsed = EvidenceSchema.safeParse({ checked: { main: incident.last_verified }, claims })
+  if (!parsed.success) {
+    const issues = parsed.error.issues.map(issue => `  ${issue.path.join('.')}: ${issue.message}`).join('\n')
+    throw new IngestError('evidence', `Evidence is malformed:\n${issues}`)
   }
 
-  const confidence = (extracted.confidence as string) ?? 'low'
-  delete extracted.confidence // not in Zod schema
-  const tweet = (extracted.tweet as string) ?? ''
-  delete extracted.tweet // not in Zod schema — PR-only, not persisted with the incident
-  return { extracted, confidence, tweet }
+  const problems = [
+    ...checkQuotes(parsed.data, { main: sourceText }),
+    ...checkEvidence(incident, parsed.data),
+    ...checkFormat(incident),
+  ]
+  if (problems.length > 0) throw new IngestError('evidence', `${problems.length} problem(s):\n  ${problems.join('\n  ')}`)
+  return {
+    incident,
+    evidence: parsed.data,
+    confidence: typeof confidence === 'string' ? confidence : 'low',
+    tweet: typeof tweet === 'string' ? tweet : '',
+  }
+}
+
+/** Extracts and checks an incident. One failed attempt is sent back with its problems listed. */
+export async function extractIncident(
+  url: string,
+  sourceText: string,
+  llm: (prompt: string) => Promise<string> = prompt => callLLM(prompt),
+): Promise<ExtractionResult> {
+  const prompt = buildPrompt(url, sourceText)
+  const first = await llm(prompt)
+  try {
+    return checkExtraction(parseExtraction(first), url, sourceText)
+  } catch (error) {
+    // Not a postmortem, not JSON, or already covered: asking again will not help.
+    if (!(error instanceof IngestError) || !['validate', 'evidence'].includes(error.stage)) throw error
+    const second = await llm(
+      `${prompt}\n\n---\n\nYour previous answer:\n${first}\n\nIt failed these checks:\n${error.message}\n\n` +
+      'Output the whole corrected JSON object. Remove any claim the source does not support.')
+    return checkExtraction(parseExtraction(second), url, sourceText)
+  }
 }
 
 // ── Zod validation ────────────────────────────────────────────────────────────
@@ -186,6 +235,7 @@ export function validateIncident(extracted: Record<string, unknown>, url: string
     last_verified: today,
     verified:      false,
     archive_url:   '',
+    second_source: undefined, // added by a person, never by the model
   }
 
   const validation = IncidentSchema.safeParse(candidate)
@@ -198,7 +248,7 @@ export function validateIncident(extracted: Record<string, unknown>, url: string
 
   const incident = validation.data
   if (existsSync(resolve(INCIDENTS_DIR, `${incident.id}.md`))) {
-    throw new IngestError('validate', `id "${incident.id}" already exists in content/incidents/.`)
+    throw new IngestError('duplicate', `id "${incident.id}" already exists in content/incidents/.`)
   }
   return incident
 }
@@ -222,8 +272,11 @@ export async function saveToArchive(url: string): Promise<string> {
 
 // ── Write incident file ───────────────────────────────────────────────────────
 
-export function writeIncidentFile(incident: Incident, archiveUrl: string): string {
+/** Writes the incident and its evidence file. Returns the incident's path. */
+export function writeIncidentFile(incident: Incident, evidence: Evidence, archiveUrl: string): string {
   mkdirSync(INCIDENTS_DIR, { recursive: true })
+  mkdirSync(EVIDENCE_DIR, { recursive: true })
+  writeFileSync(evidencePath(incident.id), JSON.stringify(evidence, null, 2) + '\n')
   const finalIncident: Incident = { ...incident, archive_url: archiveUrl }
   // gray-matter serialises the data object as YAML frontmatter; content body is empty
   const mdContent = matter.stringify('', finalIncident).trimEnd() + '\n'
@@ -246,11 +299,20 @@ function shellSafe(s: string): string {
 }
 
 export function run(file: string, args: string[], opts: { quiet?: boolean } = {}): string {
-  return execFileSync(file, args, {
+  const useShell = NEEDS_SHELL && (file === 'gh' || file === 'claude') // git.exe is a real exe everywhere
+  // With shell:true, Node hands args to cmd.exe as a plain space-joined
+  // string instead of a real argv — it does no quoting of its own. Any arg
+  // with whitespace (a PR title, a label description) then splits into
+  // several of gh's argv entries. shellSafe() already strips quote chars
+  // from free-form values, so a bare wrap is enough — no escaping needed.
+  const finalArgs = useShell
+    ? args.map(a => (a === '' || /\s/.test(a)) ? `"${a}"` : a)
+    : args
+  return execFileSync(file, finalArgs, {
     cwd: ROOT,
     encoding: 'utf-8',
     stdio: ['ignore', 'pipe', opts.quiet ? 'ignore' : 'inherit'],
-    shell: NEEDS_SHELL && (file === 'gh' || file === 'claude'), // git.exe is a real exe everywhere
+    shell: useShell,
   }).toString().trim()
 }
 
@@ -261,6 +323,7 @@ export function checkGhCli(): boolean {
 
 export function createDraftPr(
   incident: Incident,
+  evidence: Evidence,
   confidence: string,
   url: string,
   grounding?: GroundingReport,
@@ -268,7 +331,7 @@ export function createDraftPr(
 ): string {
   const branch  = `draft/incident-${incident.id}`
   const prTitle = `Draft incident: ${incident.company} ${incident.year} — ${incident.title}`
-  const prBody  = buildPrBody(incident, confidence, url, grounding, tweet)
+  const prBody  = buildPrBody(incident, evidence, confidence, url, grounding, tweet)
 
   // Write PR body to temp file to avoid shell quoting issues on all platforms
   const tmpBody = join(tmpdir(), `systemsfailed-pr-${Date.now()}.md`)
@@ -278,7 +341,7 @@ export function createDraftPr(
   try {
     run('git', ['checkout', '-b', branch])
     branchCreated = true
-    run('git', ['add', `content/incidents/${incident.id}.md`])
+    run('git', ['add', `content/incidents/${incident.id}.md`, `content/evidence/${incident.id}.json`])
     run('git', ['commit', '-m', `Draft incident: ${incident.company} ${incident.year} — ${incident.title} [skip ci]`])
     run('git', ['push', '-u', 'origin', branch])
 
@@ -288,9 +351,6 @@ export function createDraftPr(
     const labels: Array<[string, string, string]> = []
     if (confidence === 'low') {
       labels.push(['needs-review', 'FBCA04', 'Extraction needs manual verification'])
-    }
-    if (grounding && !grounding.pass) {
-      labels.push(['grounding-failed', 'D93F0B', 'Grounding validator found unsupported claims'])
     }
     for (const [name, color, desc] of labels) {
       try {
@@ -342,7 +402,7 @@ export function markQueueRejected(url: string): void {
 
 // ── PR body ───────────────────────────────────────────────────────────────────
 
-function buildPrBody(i: Incident, confidence: string, sourceUrl: string, grounding?: GroundingReport, tweet?: string): string {
+function buildPrBody(i: Incident, evidence: Evidence, confidence: string, sourceUrl: string, grounding?: GroundingReport, tweet?: string): string {
   const badge = confidence === 'high' ? '🟢 high' : confidence === 'medium' ? '🟡 medium' : '🔴 low'
   const warning = confidence === 'low'
     ? '\n> ⚠️ **Low confidence** — verify all fields carefully against the original before merging.\n'
@@ -375,6 +435,13 @@ ${tweet}
 `
     : ''
 
+  const cell = (text: string) => text.replace(/\|/g, '\\|').replace(/\s+/g, ' ')
+  const claimRows = [...claimsOf(i)].map(([key, value]) => {
+    const claim = evidence.claims[key]
+    const derived = Object.entries(claim.derived ?? {}).map(([item, how]) => ` _(${item}: ${how})_`).join('')
+    return `| \`${key}\` | ${cell(value)} | ${cell(claim.quotes.map(quote => `"${quote.text}"`).join(' '))}${cell(derived)} |`
+  }).join('\n')
+
   return `## Draft incident: ${i.company} ${i.year} — ${i.title}
 
 **Source:** [${i.sourceLabel}](${sourceUrl})
@@ -384,14 +451,13 @@ ${tweet}
 ${warning}${groundingSection}
 ---
 
-### Impact
-${i.impact}
+### Facts and the quotes behind them
 
-### Trigger
-${i.trigger}
+The quotes are confirmed word for word. Whether the wording is fair is for you to judge.
 
-### Mechanism
-${i.mechanism}
+| Field | Value | Quote |
+|---|---|---|
+${claimRows}
 
 ### Lesson
 ${i.lesson}
@@ -418,5 +484,5 @@ ${tweetSection}
 </details>
 
 ---
-*All narrative fields are summaries in our own words. \`source_quote\` is the only verbatim excerpt. Confirm against the original postmortem before merging.*`
+*All narrative fields are summaries in our own words. Quotes are short excerpts used as evidence. Confirm against the original postmortem before merging.*`
 }

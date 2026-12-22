@@ -1,5 +1,6 @@
 export const SEARCH_FIELDS = [
   'title',
+  'cause',
   'company',
   'impact',
   'lesson',

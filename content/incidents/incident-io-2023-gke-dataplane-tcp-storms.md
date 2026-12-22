@@ -5,6 +5,7 @@ title: GKE Dataplane V2 CPU starvation from concurrent TCP storms
 year: 2023
 date: '2023-09-19'
 duration: ~1 week
+duration_minutes: 10080
 classes:
   - cascade
   - resource-exhaustion
@@ -18,6 +19,7 @@ impact: >-
   incident.io experienced intermittent Postgres and Memcache connection timeouts
   across production nodes for approximately one week following their migration
   to GKE, affecting API response reliability for all customers.
+cause: "Connection pool opened hundreds of new TCP connections a second after GKE move"
 trigger: >-
   After migrating to GKE, the application's connection pool began opening
   hundreds of new TCP connections per second — a rate high enough to saturate

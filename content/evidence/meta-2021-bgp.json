@@ -1,0 +1,155 @@
+{
+  "checked": {
+    "main": "2026-12-22",
+    "second": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "More details about the October 4 outage"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "It stopped being available at around 15:50 UTC and returned at 21:20 UTC."
+        }
+      ],
+      "derived": {
+        "330": "15:50 to 21:20 UTC"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "Facebook and its affiliated services WhatsApp and Instagram were, in fact, all down."
+        },
+        {
+          "source": "main",
+          "text": "the total loss of DNS broke many of the internal tools we’d normally use to investigate and resolve outages like this"
+        },
+        {
+          "source": "main",
+          "text": "Our primary and out-of-band network access was down, so we sent engineers onsite to the data centers to have them debug the issue and restart the systems."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "a command was issued with the intention to assess the availability of global backbone capacity, which unintentionally took down all the connections in our backbone network"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "During one of these routine maintenance jobs, a command was issued with the intention to assess the availability of global backbone capacity, which unintentionally took down all the connections in our backbone network"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "our DNS servers disable those BGP advertisements if they themselves can not speak to our data centers"
+        },
+        {
+          "source": "main",
+          "text": "it was not possible to access our data centers through our normal means because their networks were down, and second, the total loss of DNS broke many of the internal tools"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "But at around 15:40 UTC we saw a peak of routing changes from Facebook."
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "This chart shows the availability of the DNS name 'facebook.com' on Cloudflare's DNS resolver 1.1.1.1. It stopped being available at around 15:50 UTC and returned at 21:20 UTC."
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "At 15:58 UTC we noticed that Facebook had stopped announcing the routes to their DNS prefixes."
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "At around 21:00 UTC we saw renewed BGP activity from Facebook's network which peaked at 21:17 UTC."
+        }
+      ]
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "It stopped being available at around 15:50 UTC and returned at 21:20 UTC."
+        },
+        {
+          "source": "second",
+          "text": "Undoubtedly Facebook, WhatsApp and Instagram services will take further time to come online"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "a bug in that audit tool prevented it from properly stopping the command"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our primary and out-of-band network access was down, so we sent engineers onsite"
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the total loss of DNS broke many of the internal tools we’d normally use to investigate and resolve outages like this"
+        }
+      ]
+    },
+    "contributing_factors.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "it took extra time to activate the secure access protocols needed to get people onsite"
+        }
+      ]
+    },
+    "contributing_factors.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "flipping our services back on all at once could potentially cause a new round of crashes due to a surge in traffic"
+        }
+      ]
+    }
+  }
+}

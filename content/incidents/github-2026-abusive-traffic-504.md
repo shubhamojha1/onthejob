@@ -5,6 +5,7 @@ title: Public endpoints overwhelmed by abusive traffic
 year: 2026
 date: '2026-06-08'
 duration: ~2 hours
+duration_minutes: 120
 classes:
   - thundering-herd
 patterns:
@@ -16,6 +17,7 @@ impact: >-
   Signed-out users experienced 504 errors (peaking at 34% error rate) for pull
   requests, issues, and releases across GitHub.com for two hours; authenticated
   users were unaffected.
+cause: "Surge of abusive traffic hit endpoints used by signed-out users"
 trigger: >-
   A significant surge in abusive traffic targeting specific GitHub.com endpoints
   used by unauthenticated users.

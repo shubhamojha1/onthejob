@@ -5,6 +5,7 @@ title: Backwards-incompatible schema change stalls all job execution
 year: 2021
 date: '2021-11-08'
 duration: 53 min
+duration_minutes: 53
 classes:
   - bad-deploy
   - cascade
@@ -17,6 +18,7 @@ impact: >-
   All job executors were blocked from running customer jobs for roughly 53
   minutes, with elevated queue times continuing for machine executors for over
   an hour longer, affecting all CircleCI customers.
+cause: "Schema change made work queued before the deploy unreadable to new code"
 trigger: >-
   A deploy changed a field type in the distribution service's database schema,
   and work written before the deploy became unreadable to the new code.

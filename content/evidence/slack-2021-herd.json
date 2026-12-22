@@ -1,0 +1,251 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "January 4th 2021 was the first working day of the year for many around the globe"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "at 6.57am PST 99% of Slack messages were being sent successfully (but our success rate for message sending is usually over 99.999%, so this was not normal)"
+        },
+        {
+          "source": "main",
+          "text": "By 10:40am PST that change had rolled out across all Availability Zones and our network returned to normal, as did our error rates and latency."
+        }
+      ],
+      "derived": {
+        "225": "6:57 to 10:40 AM PST is 223 minutes, rounded to the nearest 5"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the mini-peak at 7am PST — combined with the underlying network problems — led to saturation of our web tier"
+        },
+        {
+          "source": "main",
+          "text": "Slack was slower than normal and error rates were higher, but by around 9:15am PST Slack was degraded, not down."
+        },
+        {
+          "source": "main",
+          "text": "On the first Monday back, client caches are cold"
+        },
+        {
+          "source": "main",
+          "text": "which saturated system resources in our web tier. Slack became unavailable."
+        }
+      ],
+      "derived": {
+        "2": "7:00 to about 9:15 AM PST"
+      }
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We go from our quietest time of the whole year to one of our biggest days quite literally overnight."
+        },
+        {
+          "source": "main",
+          "text": "However, our TGWs did not scale fast enough."
+        },
+        {
+          "source": "main",
+          "text": "We use AWS Transit Gateways (TGWs) as hubs to link our VPCs."
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On January 4th, one of our Transit Gateways became overloaded."
+        },
+        {
+          "source": "main",
+          "text": "However, our TGWs did not scale fast enough."
+        },
+        {
+          "source": "main",
+          "text": "We use AWS Transit Gateways (TGWs) as hubs to link our VPCs."
+        },
+        {
+          "source": "main",
+          "text": "We go from our quietest time of the whole year to one of our biggest days quite literally overnight."
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The increased packet loss led to much higher latency for calls from the web tier to its backends, which saturated system resources in our web tier."
+        },
+        {
+          "source": "main",
+          "text": "We attempted to add 1,200 servers to our web tier between 7:01am PST and 7:15am PST."
+        },
+        {
+          "source": "main",
+          "text": "The spike of load from the simultaneous provisioning of so many instances under suboptimal network conditions meant that provision-service hit two separate resource bottlenecks"
+        },
+        {
+          "source": "main",
+          "text": "most of them were not fully provisioned and were not serving"
+        }
+      ],
+      "derived": {
+        "14": "7:01 to 7:15 AM PST"
+      }
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "at 6.57am PST 99% of Slack messages were being sent successfully"
+        }
+      ],
+      "derived": {
+        "14:57": "06:57 on January 4, PST + 8 h"
+      }
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the mini-peak at 7am PST — combined with the underlying network problems — led to saturation of our web tier"
+        },
+        {
+          "source": "main",
+          "text": "which saturated system resources in our web tier. Slack became unavailable."
+        }
+      ],
+      "derived": {
+        "15:00": "07:00 on January 4, PST + 8 h"
+      }
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We attempted to add 1,200 servers to our web tier between 7:01am PST and 7:15am PST."
+        }
+      ],
+      "derived": {
+        "14": "7:01 to 7:15 AM PST",
+        "15:01": "07:01 on January 4, PST + 8 h"
+      }
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Once provision-service was back in operation (around 8:15am PST) we began to see an improvement"
+        }
+      ],
+      "derived": {
+        "16:15": "08:15 on January 4, PST + 8 h"
+      }
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "by around 9:15am PST Slack was degraded, not down"
+        }
+      ],
+      "derived": {
+        "17:15": "09:15 on January 4, PST + 8 h"
+      }
+    },
+    "timeline.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "By 10:40am PST that change had rolled out across all Availability Zones and our network returned to normal"
+        },
+        {
+          "source": "main",
+          "text": "increased our TGW capacity manually"
+        },
+        {
+          "source": "main",
+          "text": "We use AWS Transit Gateways (TGWs) as hubs to link our VPCs."
+        }
+      ],
+      "derived": {
+        "18:40": "10:40 on January 4, PST + 8 h"
+      }
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we got paged by an external monitoring service: Error rates were creeping up"
+        },
+        {
+          "source": "main",
+          "text": "while we were in the early stages of investigating, our dashboarding and alerting service became unavailable"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "our dashboard and alerting services failed because they were running in a different VPC from their backend databases, creating a dependency on the TGWs"
+        },
+        {
+          "source": "main",
+          "text": "On January 4th, one of our Transit Gateways became overloaded."
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This drop in CPU utilization initially triggered some automated downscaling."
+        },
+        {
+          "source": "main",
+          "text": "the threads were spending more time waiting, which caused CPU utilization to drop"
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the most significant one was the Linux open files limit, but we also exceeded an AWS quota limit"
+        }
+      ]
+    },
+    "contributing_factors.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The large number of broken instances caused us to hit our pre-configured autoscaling-group size limits"
+        }
+      ]
+    },
+    "contributing_factors.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "client caches are cold and clients pull down more data than usual on their first connection to Slack"
+        }
+      ]
+    }
+  }
+}

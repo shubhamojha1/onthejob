@@ -13,6 +13,7 @@ import { SEARCH_FIELDS, SEARCH_STORE_FIELDS } from '../src/lib/search-config.js'
 import { buildRssFeed } from '../src/lib/rss.js'
 import { readIncidentCorpus } from './lib/incidents.js'
 import type { Incident, InterviewIndexEntry } from '../src/schema/incident.js'
+import type { IncidentRow } from '../src/lib/table.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(__dirname, '..')
@@ -40,11 +41,23 @@ writeFileSync(
   JSON.stringify(incidents, null, 2),
 )
 
-// Index — eagerly loaded by homepage + feeds getStaticPaths
-// For Phase 1, includes all fields. Split to summary-only when content > ~50.
+// Table — home, class pages and getStaticPaths. Routes load it on every page, so keep detail text out.
+const tableRows: IncidentRow[] = incidents.map(incident => ({
+  id: incident.id,
+  title: incident.title,
+  company: incident.company,
+  date: incident.date,
+  year: incident.year,
+  duration: incident.duration,
+  duration_minutes: incident.duration_minutes,
+  classes: incident.classes,
+  patterns: incident.patterns,
+  cause: incident.cause,
+  trigger: incident.trigger,
+}))
 writeFileSync(
-  join(GENERATED_DIR, 'incidents-index.json'),
-  JSON.stringify(incidents, null, 2),
+  join(GENERATED_DIR, 'incidents-table.json'),
+  JSON.stringify(tableRows, null, 2),
 )
 
 // Interview guide — only the fields needed by /interview.
@@ -105,7 +118,7 @@ writeFileSync(join(ROOT, 'public', 'feed.xml'), buildRssFeed(incidents, SITE))
 
 console.log(`\n✓ Built index: ${incidents.length} incidents`)
 console.log(`  → src/generated/incidents-all.json`)
-console.log(`  → src/generated/incidents-index.json`)
+console.log(`  → src/generated/incidents-table.json`)
 console.log(`  → src/generated/interview-index.json`)
 console.log(`  → public/data/incidents-index.json`)
 console.log(`  → public/data/search-index.json`)

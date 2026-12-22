@@ -5,6 +5,7 @@ title: Puppet bug corrupted DNS and cascaded into fileserver exhaustion
 year: 2014
 date: '2014-01-08'
 duration: 42 min full outage + 1 h 35 min partial
+duration_minutes: 137
 classes:
   - dns-bgp
   - cascade
@@ -19,6 +20,7 @@ impact: >-
   GitHub.com was fully unavailable for 42 minutes on January 8, 2014, with an
   additional 95 minutes of degraded access for a subset of repositories while
   fileservers were triaged and restored.
+cause: "Puppet bug left the caching name server querying a dead DNS address"
 trigger: >-
   A Puppet manifest bug caused only the authoritative name server to restart
   after a firewall and DNS config change, leaving the caching name server

@@ -26,8 +26,20 @@ The discovery bot runs daily via GitHub Actions and keeps the queue topped up �
 ## Overview
 
 ```
-URL → fetch page text → LLM extraction → Zod validation → archive → draft PR → human review → merge
+URL → fetch page text → LLM extraction with quotes → evidence and format checks → archive → draft PR → human review → merge
 ```
+
+Every route runs the same checks, defined in `scripts/lib/evidence.ts`. A failure writes
+nothing, opens no PR, and lists each field with its problem. The rules, limits and
+accepted sources are in `specs/content-pipeline.md`.
+
+| Command | What it does |
+|---|---|
+| `npm run check` | Checks every incident in the repo against its saved quotes. No network. |
+| `npm run evidence -- <id>` | Confirms one incident's quotes against the live source again. |
+
+If a source blocks downloads, save the page in a browser and pass it with `--main <file>`
+to `ingest-prep`, `ingest-apply` or `evidence`.
 
 There are two paths depending on whether you have an Anthropic API key:
 
@@ -87,9 +99,9 @@ npm run ingest -- <url>
 The script will:
 1. Fetch the postmortem page and extract readable text
 2. Send it to Claude with the prompt in `prompts/extract-incident.md`
-3. Validate the output against the Zod schema — fails loud on any error
+3. Check the output: schema, quotes, figures, names and format. A failed attempt is sent back once, then blocked
 4. Save the source URL to the Internet Archive
-5. Write `content/incidents/<id>.md` with `verified: false`
+5. Write `content/incidents/<id>.md` with `verified: false`, and its quotes in `content/evidence/<id>.json`
 6. Create a git branch, commit, push, and open a **draft PR**
 7. Mark the URL as `done` in the queue
 
@@ -97,7 +109,7 @@ The script will:
 
 Open the PR link printed by the script. The PR body shows:
 - All extracted fields
-- The `source_quote` — one verbatim sentence proving the extraction is faithful
+- Every fact beside the quote that supports it
 - Confidence score (🟢 high / 🟡 medium / 🔴 low)
 
 Low-confidence PRs get a `needs-review` label automatically.
@@ -130,7 +142,7 @@ Claude will extract the JSON and write it directly to `content/queue/.pending-re
 npm run ingest-apply -- content/queue/.pending-result.json
 ```
 
-This does everything from step 3 onward in Path A: Zod validation, Internet Archive, writing the `.md` file, and opening a draft PR.
+This does everything from step 3 onward in Path A: the checks, Internet Archive, writing the `.md` file, and opening a draft PR.
 
 ### 5. Review the draft PR
 
@@ -168,7 +180,11 @@ All fields are defined in `src/schema/incident.ts`. The `classes[]` field must u
 | `title` | ✓ | 4–10 words |
 | `year` | ✓ | Integer |
 | `date` | ✓ | YYYY-MM-DD |
-| `duration` | ✓ | Human string, e.g. `27 min` |
+| `duration` | ✓ | Generated from `duration_minutes`, e.g. `2 h 48 min` |
+| `duration_minutes` | — | Omitted if the source supports none |
+| `cause` | ✓ | One line, up to 90 characters |
+| `timeline`, `detection`, `contributing_factors` | — | Only what the source states |
+| `second_source` | — | Added by hand, from an approved publisher |
 | `classes` | ✓ | 1–3 values from taxonomy |
 | `patterns` | ✓ | 1–5 kebab-case strings |
 | `impact` | ✓ | One sentence |

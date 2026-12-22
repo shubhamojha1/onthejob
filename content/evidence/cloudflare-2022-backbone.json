@@ -1,0 +1,198 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Today, June 21, 2022, Cloudflare suffered an outage that affected traffic in 19 of our data centers."
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "A change to the network configuration in those locations caused an outage which started at 06:27 UTC."
+        },
+        {
+          "source": "main",
+          "text": "by 07:42 UTC all data centers were online and working correctly"
+        }
+      ],
+      "derived": {
+        "75": "06:27 to 07:42 UTC"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "this swiftly took these 19 locations offline"
+        },
+        {
+          "source": "main",
+          "text": "Over the last 18 months, Cloudflare has been working to convert all of our busiest locations"
+        },
+        {
+          "source": "main",
+          "text": "Even though these locations are only 4% of our total network, the outage impacted 50% of total requests."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "While deploying a change to our prefix advertisement policies, a re-ordering of terms caused us to withdraw a critical subset of prefixes."
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we were rolling out a change to standardize the BGP communities we attach to a subset of the prefixes we advertise"
+        },
+        {
+          "source": "main",
+          "text": "The rollout reached the MCP-enabled locations, and the change is deployed to our spines."
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "As this term is now before the site-local terms, we immediately stopped advertising our site-local prefixes, removing our direct access to all the impacted locations, as well as removing the ability of our servers to reach origin servers."
+        },
+        {
+          "source": "main",
+          "text": "this term is an explicit reject"
+        },
+        {
+          "source": "main",
+          "text": "the removal of these site-local prefixes also caused our internal load balancing system Multimog"
+        },
+        {
+          "source": "main",
+          "text": "causing the smaller ones to overload"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "03:56 UTC: We deploy the change to our first location. None of our locations are impacted by the change, as these are using our older architecture."
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "06:17: The change is deployed to our busiest locations, but not the locations with the MCP architecture."
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This is when the incident started, as this swiftly took these 19 locations offline."
+        },
+        {
+          "source": "main",
+          "text": "The rollout reached the MCP-enabled locations, and the change is deployed to our spines."
+        },
+        {
+          "source": "main",
+          "text": "A change to the network configuration in those locations caused an outage which started at 06:27 UTC."
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "06:32: Internal Cloudflare incident declared."
+        }
+      ]
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "06:51: First change made on a router to verify the root cause."
+        }
+      ]
+    },
+    "timeline.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "06:58: Root cause found and understood. Work begins to revert the problematic change."
+        }
+      ]
+    },
+    "timeline.6": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "07:42: The last of the reverts has been completed. This was delayed as network engineers walked over each other's changes"
+        },
+        {
+          "source": "main",
+          "text": "reverting the previous reverts, causing the problem to re-appear sporadically"
+        }
+      ]
+    },
+    "timeline.7": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "08:00: Incident closed."
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the stagger policy did not include an MCP data center until the final step"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the steps weren’t small enough to catch the error before it hit all of our spines"
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Cloudflare engineers experienced added difficulty in reaching the affected locations to revert the problematic change"
+        }
+      ]
+    },
+    "contributing_factors.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "our smaller compute clusters in an MCP received the same amount of traffic as our largest clusters, causing the smaller ones to overload"
+        },
+        {
+          "source": "main",
+          "text": "caused our internal load balancing system Multimog"
+        }
+      ]
+    }
+  }
+}

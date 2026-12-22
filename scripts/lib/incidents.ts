@@ -3,9 +3,19 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import matter from 'gray-matter'
 import { IncidentSchema, type Incident } from '../../src/schema/incident.js'
+import { EvidenceSchema, type Evidence } from './evidence.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 export const DEFAULT_INCIDENTS_DIR = join(ROOT, 'content', 'incidents')
+export const EVIDENCE_DIR = join(ROOT, 'content', 'evidence')
+
+export function evidencePath(id: string): string {
+  return join(EVIDENCE_DIR, `${id}.json`)
+}
+
+export function readEvidence(id: string): Evidence {
+  return EvidenceSchema.parse(JSON.parse(readFileSync(evidencePath(id), 'utf-8')))
+}
 
 export interface IncidentCorpus {
   incidents: Incident[]

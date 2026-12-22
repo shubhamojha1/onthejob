@@ -382,7 +382,7 @@
     "discovered_title": "Cloudflare",
     "source_feed": "danluu/post-mortems",
     "date_found": "2026-08-31",
-    "status": "new"
+    "status": "done"
   },
   {
     "url": "https://blog.cloudflare.com/cloudflare-outage-february-20-2026/",
@@ -424,14 +424,14 @@
     "discovered_title": "Cloudflare",
     "source_feed": "danluu/post-mortems",
     "date_found": "2026-08-31",
-    "status": "new"
+    "status": "done"
   },
   {
     "url": "https://blog.cloudflare.com/major-data-center-power-failure-again-cloudflare-code-orange-tested/",
     "discovered_title": "Cloudflare",
     "source_feed": "danluu/post-mortems",
     "date_found": "2026-08-31",
-    "status": "new"
+    "status": "done"
   },
   {
     "url": "https://blog.cloudflare.com/cloudflare-incident-on-august-21-2025/",

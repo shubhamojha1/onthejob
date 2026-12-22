@@ -59,12 +59,3 @@ export const FAILURE_CLASS_KEYS = Object.keys(FAILURE_CLASSES) as FailureClassKe
 export function isFailureClassKey(value: unknown): value is FailureClassKey {
   return typeof value === "string" && Object.hasOwn(FAILURE_CLASSES, value)
 }
-
-// Reused for company tiles, which have no fixed taxonomy color of their own
-const PALETTE = Object.values(FAILURE_CLASSES).map(c => c.color)
-
-export function colorForCompany(company: string): string {
-  let hash = 0
-  for (let i = 0; i < company.length; i++) hash = (hash * 31 + company.charCodeAt(i)) | 0
-  return PALETTE[Math.abs(hash) % PALETTE.length]
-}

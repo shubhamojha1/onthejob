@@ -24,7 +24,6 @@ import {
   loadExistingSourceUrls,
   markQueueDone,
   saveToArchive,
-  validateIncident,
   writeIncidentFile,
 } from './ingest-core.js'
 import { verifyGrounding } from './grounding.js'
@@ -67,11 +66,8 @@ try {
 
   // ── LLM extraction ────────────────────────────────────────────────────────
   console.log(`\nExtracting via ${backend === 'sdk' ? `SDK (${process.env.ANTHROPIC_MODEL ?? 'claude-sonnet-4-6'})` : 'claude CLI'} ...`)
-  const { extracted, confidence, tweet } = await extractIncident(url, pageText, backend)
-
-  // ── Zod validation ────────────────────────────────────────────────────────
-  const incident = validateIncident(extracted, url)
-  console.log(`  ✓ valid — id: ${incident.id}, confidence: ${confidence}`)
+  const { incident, evidence, confidence, tweet } = await extractIncident(url, pageText)
+  console.log(`  ✓ evidence and format checks passed — id: ${incident.id}, confidence: ${confidence}`)
 
   // ── Grounding validation ──────────────────────────────────────────────────
   console.log('\nGrounding check ...')
@@ -79,9 +75,7 @@ try {
   for (const c of grounding.checks) {
     console.log(`  ${c.pass ? '✓' : '✗'} ${c.name.padEnd(22)} ${c.detail}`)
   }
-  if (!grounding.pass) {
-    console.warn('\n  ⚠ Grounding FAILED — the PR will be flagged grounding-failed for manual review.')
-  }
+  if (!grounding.pass) throw new IngestError('grounding', 'The source does not support this incident. Nothing was written.')
 
   // ── Internet Archive ──────────────────────────────────────────────────────
   console.log('\nSaving to Internet Archive ...')
@@ -89,11 +83,11 @@ try {
   console.log(archiveUrl ? `  → ${archiveUrl}` : '  No archive URL returned — leaving blank')
 
   // ── Write + PR ────────────────────────────────────────────────────────────
-  const mdPath = writeIncidentFile(incident, archiveUrl)
+  const mdPath = writeIncidentFile(incident, evidence, archiveUrl)
   console.log(`\nWrote ${mdPath}`)
 
   console.log('\nCreating draft PR ...')
-  const prUrl = createDraftPr(incident, confidence, url, grounding, tweet)
+  const prUrl = createDraftPr(incident, evidence, confidence, url, grounding, tweet)
   console.log(`  ✓ ${prUrl}`)
 
   markQueueDone(url)

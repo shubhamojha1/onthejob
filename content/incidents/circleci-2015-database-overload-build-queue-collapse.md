@@ -5,6 +5,7 @@ title: Database contention triggers day-long build queue collapse
 year: 2015
 date: '2015-10-14'
 duration: ~17 h
+duration_minutes: 1020
 classes:
   - cascade
   - resource-exhaustion
@@ -17,6 +18,7 @@ impact: >-
   Linux builds were backed up or completely halted for roughly 17 hours across
   two days, affecting nearly all CircleCI customers' CI/CD pipelines during peak
   usage.
+cause: "Peak build demand exposed database contention that blocked dequeuing"
 trigger: >-
   Rising build demand at peak traffic exposed database contention that prevented
   builds from being dequeued, and the standard scaling tools had no effect on

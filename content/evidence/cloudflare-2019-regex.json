@@ -1,0 +1,257 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On July 2, we deployed a new rule in our WAF Managed Rules"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the real story of how the Cloudflare service went down for 27 minutes is much more complex"
+        }
+      ]
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "seeing a 502 error page when visiting any Cloudflare domain"
+        },
+        {
+          "source": "main",
+          "text": "a leader in our Solutions Engineering group told me we had lost 80% of our traffic"
+        },
+        {
+          "source": "main",
+          "text": "Our customers were unable to access the Cloudflare Dashboard or API because they pass through the Cloudflare edge."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The CPU exhaustion was caused by a single WAF rule that contained a poorly written regular expression that ended up creating excessive backtracking."
+        },
+        {
+          "source": "main",
+          "text": "that speed meant that a change to the rules went global in seconds"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we deployed a new rule in our WAF Managed Rules"
+        },
+        {
+          "source": "main",
+          "text": "an engineer working on the firewall team deployed a minor change to the rules for XSS detection"
+        },
+        {
+          "source": "main",
+          "text": "that speed meant that a change to the rules went global in seconds"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "caused CPUs to become exhausted on every CPU core that handles HTTP/HTTPS traffic on the Cloudflare network worldwide"
+        },
+        {
+          "source": "main",
+          "text": "A protection that would have helped prevent excessive CPU use by a regular expression was removed by mistake during a refactoring of the WAF weeks prior"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 13:31 an engineer on the team had merged a Pull Request containing the change after it was approved."
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 13:37 TeamCity built the rules and ran the tests, giving it the green light."
+        },
+        {
+          "source": "main",
+          "text": "What it didn’t do was test for runaway CPU utilization by the WAF"
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "With the tests passing, TeamCity automatically began deploying the change at 13:42."
+        },
+        {
+          "source": "main",
+          "text": "CPUs dedicated to serving HTTP/HTTPS traffic spiking to nearly 100% usage across the servers in our network"
+        },
+        {
+          "source": "main",
+          "text": "caused CPUs to become exhausted on every CPU core that handles HTTP/HTTPS traffic on the Cloudflare network worldwide"
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Three minutes later the first PagerDuty page went out indicating a fault with the WAF."
+        },
+        {
+          "source": "main",
+          "text": "With the tests passing, TeamCity automatically began deploying the change at 13:42."
+        },
+        {
+          "source": "main",
+          "text": "This was a synthetic test that checks the functionality of the WAF"
+        }
+      ],
+      "derived": {
+        "13:45": "13:42 + three minutes"
+      }
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 14:00 the WAF was identified as the component causing the problem and an attack dismissed as a possibility."
+        }
+      ]
+    },
+    "timeline.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 14:02 the entire team looked at me when it was proposed that we use a ‘global terminate’"
+        },
+        {
+          "source": "main",
+          "text": "But getting to the global WAF termination was another story."
+        }
+      ]
+    },
+    "timeline.6": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Eventually, a team member executed the global WAF termination at 14:07"
+        },
+        {
+          "source": "main",
+          "text": "we couldn’t authenticate to our internal control panel"
+        }
+      ]
+    },
+    "timeline.7": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "by 14:09 traffic levels and CPU were back to expected levels worldwide"
+        }
+      ]
+    },
+    "timeline.8": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 14:52 we were 100% satisfied that we understood the cause and had a fix in place and the WAF was re-enabled globally."
+        }
+      ]
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This was a synthetic test that checks the functionality of the WAF (we have hundreds of such tests) from outside Cloudflare"
+        },
+        {
+          "source": "main",
+          "text": "Three minutes later the first PagerDuty page went out indicating a fault with the WAF."
+        },
+        {
+          "source": "main",
+          "text": "many other end-to-end tests of Cloudflare services failing, a global traffic drop alert, widespread 502 errors"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The regular expression engine being used didn’t have complexity guarantees."
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The test suite didn’t have a way of identifying excessive CPU consumption."
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The SOP allowed a non-emergency rule change to go globally into production without a staged rollout."
+        }
+      ]
+    },
+    "contributing_factors.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The rollback plan required running the complete WAF build twice taking too long."
+        }
+      ],
+      "derived": {
+        "2": "\"twice\" in the quote"
+      }
+    },
+    "contributing_factors.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The first alert for the global traffic drop took too long to fire."
+        }
+      ]
+    },
+    "contributing_factors.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We had difficulty accessing our own systems because of the outage and the bypass procedure wasn’t well-trained on."
+        }
+      ]
+    },
+    "contributing_factors.6": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "SREs had lost access to some systems because their credentials had been timed out for security reasons."
+        }
+      ]
+    }
+  }
+}

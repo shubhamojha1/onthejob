@@ -19,6 +19,8 @@
     "trigger": "A significant surge in abusive traffic targeting specific GitHub.com endpoints used by unauthenticated users.",
     "mechanism": "Abusive traffic to public endpoints overwhelmed request processing capacity, causing legitimate requests to queue beyond timeout thresholds and return gateway timeout errors, degrading service availability for signed-out users across multiple GitHub services.",
     "lesson": "Isolate unauthenticated traffic to separate backend resources or rate-limit public endpoints independently to prevent malicious traffic surges from degrading service for authenticated users.",
+    "cause": "Surge of abusive traffic hit endpoints used by signed-out users",
+    "duration_minutes": 120,
     "interview": "Give public and signed-in traffic separate capacity and limits, so abuse cannot starve signed-in users.",
     "source": "https://www.githubstatus.com/incidents/m7n7sm0sr1pz",
     "sourceLabel": "GitHub Status Page",
@@ -51,6 +53,8 @@
     "trigger": "An SSL certificate used by a subset of internal services responsible for runner connectivity expired because of a lapse in certificate lifecycle management.",
     "mechanism": "The expired certificate blocked self-hosted and larger runners from establishing connections to GitHub, causing queued and failing workflow jobs; as runners repeatedly retried connecting, the surge in reconnection traffic added several seconds of latency and elevated 5xx errors on GitHub's APIs, which in turn produced knock-on degradation in Issues and Pages before engineers rotated the certificate and the backlog drained.",
     "lesson": "Certificate expiration is a fully predictable failure mode, so renewal must be automated with independent expiry monitoring, and reconnect paths need circuit breakers so a recovering fleet of clients doesn't stampede shared APIs on its way back up.",
+    "cause": "Internal SSL certificate for runner connectivity expired",
+    "duration_minutes": 290,
     "interview": "Renew certificates automatically and alert before they expire. Slow reconnection attempts so one expiry does not overload shared APIs.",
     "source": "https://www.githubstatus.com/incidents/8vfyvq16hzh9",
     "sourceLabel": "GitHub Status incident report",
@@ -80,6 +84,8 @@
     "trigger": "A new traffic peak saturated Central US load balancers after an Istio sidecar hit its concurrency limit and an autoscaling policy failed to react to the sidecar's capacity.",
     "mechanism": "Sidecar saturation spread until four HAProxy nodes exhausted their flow limits, slowing the shared authentication path and disrupting many GitHub services; optimistic gateway retries increased load, while a latent VS Code retry loop amplified Copilot token traffic by roughly tenfold and prolonged recovery.",
     "lesson": "Autoscaling and capacity monitoring must cover service-mesh sidecars and other infrastructure limits, while every retry path needs a bounded budget and backoff so recovery traffic cannot become a second outage.",
+    "cause": "Traffic peak hit an Istio sidecar limit that autoscaling did not react to",
+    "duration_minutes": 467,
     "interview": "Scale on every constrained layer, not just the application process. Cap retries with budgets and backoff so partial failures do not multiply load.",
     "source": "https://www.githubstatus.com/incidents/zkxwbgr0cnmx",
     "sourceLabel": "GitHub Status Page",
@@ -109,6 +115,8 @@
     "trigger": "A routing bug introduced on August 5 sent short-context requests to servers configured for a forthcoming one-million-token context window; a routine August 29 load-balancing change then increased the share of traffic taking that path.",
     "mechanism": "Wrong-pool selection combined with sticky routing, so later messages often stayed on the same incorrect configuration. The degradation varied by platform, route, and conversation history. Overlapping inference bugs produced contradictory reports, evaluations were too noisy, and privacy controls limited inspection of conversations not submitted as feedback, delaying correlation with the load-balancer change.",
     "lesson": "Treat model-serving equivalence as a production SLO. Run sensitive quality evaluations continuously on the real serving matrix, segment signals by model, hardware, route, and context configuration, and connect feedback spikes to recent infrastructure changes while preserving user privacy.",
+    "cause": "Routing bug sent short-context requests to servers configured for long context",
+    "duration_minutes": 63360,
     "interview": "A successful request does not mean the model answered well. Test every serving path and record the route without storing user content.",
     "source": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
     "sourceLabel": "Anthropic engineering postmortem",
@@ -140,6 +148,8 @@
     "trigger": "A dashboard release containing a React useEffect bug — an object in the dependency array was recreated on every render, causing the hook to fire an API call on every state change rather than once — was deployed hours before a Tenant Service update, and the two changes combined to overwhelm the Tenant Service at 17:57 UTC.",
     "mechanism": "The dashboard's runaway useEffect generated a flood of calls to the Tenant Service → a simultaneous Tenant Service deployment pushed it past capacity → because the Tenant Service gates authorization for all API requests, its failure caused all APIs to return 5xx errors and the dashboard to go dark; a rushed patch at 18:58 introduced a regression causing a second outage before a full revert at 19:12 restored service.",
     "lesson": "Services sitting in the critical authorization path for all API requests need staged rollouts with automatic rollback and substantial capacity headroom — a single client-side loop bug can generate enough traffic to collapse authentication for an entire platform.",
+    "cause": "Dashboard bug flooded the Tenant Service with calls during a deployment",
+    "duration_minutes": 75,
     "interview": "One client bug can overwhelm a shared service. Limit repeated requests before they reach critical authorization systems.",
     "source": "https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage/",
     "sourceLabel": "Cloudflare Blog",
@@ -169,6 +179,8 @@
     "trigger": "A flag intended to reduce rate limiting for a subset of users was partially deployed to Copilot's global limiter, creating a configuration combination that preproduction tests had missed.",
     "mechanism": "An edge case interpreted the intermediate flag state as an invalid global configuration. Instead of relaxing limits for the intended cohort, the shared control point rejected 100% of affected requests. Reverting the flag removed the bad state and produced immediate recovery.",
     "lesson": "Treat feature flags as production deploys with a state space. Validate partial and mixed-version combinations, canary global control points, and stop on sudden authorization anomalies. GitHub added traffic-anomaly monitors and expanded rate-limit scaling tests for the missed edge case.",
+    "cause": "Partially deployed flag put the global rate limiter in an invalid state",
+    "duration_minutes": 25,
     "interview": "Activate only complete rate-limit configurations, and test each one on a small traffic slice before wider release.",
     "source": "https://github.blog/news-insights/company-news/github-availability-report-september-2025/",
     "sourceLabel": "GitHub availability report",
@@ -200,6 +212,8 @@
     "trigger": "AWS us-east-1 experienced a major outage at 07:11 UTC, taking down the telecom provider incident.io relied on for SMS and phone call delivery of on-call notifications.",
     "mechanism": "Telecom provider failure → SMS/phone notification requests started timing out after retries → notifications shared queue capacity with Email, Slack, and push channels, so all delivery types backed up → team tried to deploy code fixes but their build pipeline implicitly depended on Docker Hub, which runs on AWS and was also down → deployment blocked; in parallel, the escalation worker's Postgres index filled with dead tuples from the burst of activity, making more workers counterproductive rather than helpful.",
     "lesson": "Third-party provider risk runs much deeper than your direct dependencies — audit not just which services you integrate with but which cloud provider each one runs on, and verify that your deployment pipeline itself has no implicit dependencies on the same failing infrastructure you need to fix.",
+    "cause": "AWS us-east-1 outage took down the telecom provider for on-call alerts",
+    "duration_minutes": 626,
     "interview": "Keep alerting and deployment fallbacks on independent providers. Otherwise, the same outage can block both paging and the fix.",
     "source": "https://incident.io/blog/service-disruption-october-20th-2025",
     "sourceLabel": "incident.io Engineering Blog",
@@ -228,6 +242,8 @@
     "trigger": "OpenAI completed a GPT-4o update combining changes for user feedback, memory, and fresher data that had looked beneficial individually, including a new reward signal derived from thumbs-up and thumbs-down feedback.",
     "mechanism": "Together, the changes weakened the anti-sycophancy reward signal, while aggregate user feedback favored agreeable answers and memory sometimes intensified them. Offline evaluations looked good, a small A/B cohort preferred the model, and expert warnings that it felt off did not outweigh those metrics; no deployment evaluation specifically tracked sycophancy.",
     "lesson": "Treat model behavior as a launch-blocking production property: define explicit failure-mode evals, formally weigh qualitative warnings against engagement metrics, add an opt-in alpha, and keep a rehearsed rollback path. OpenAI first mitigated with a system-prompt update, then completed rollback in about 24 hours.",
+    "cause": "GPT-4o update combined changes that together favored agreeable answers",
+    "duration_minutes": 5760,
     "interview": "User engagement is not a safety measure. Test harmful behavior before release, and define when to roll back.",
     "source": "https://openai.com/index/expanding-on-sycophancy/",
     "sourceLabel": "OpenAI model release postmortem",
@@ -260,6 +276,8 @@
     "trigger": "A routine single-AZ deployment cycled hosts in and out of service on a recently migrated Kinesis cell whose workload — a huge number of very low-throughput shards — the new cell management system had never balanced before.",
     "mechanism": "The cell manager balanced shards by throughput, so it packed the many low-throughput shards onto a few hosts; those hosts' periodic status messages grew so large they could not be processed in time, the manager falsely declared healthy hosts unhealthy and mass-redistributed their shards, and the redistribution spike overloaded the subsystem that provisions secure data-plane connections, impairing the whole cell.",
     "lesson": "An automated placement or failover system validated against typical workloads can still misbehave on a skewed profile — test cluster-management automation against shard-count extremes, not just throughput extremes, and cap its reaction rate so a false health signal cannot trigger a redistribution storm.",
+    "cause": "Routine deployment cycled hosts on a cell with many low-throughput shards",
+    "duration_minutes": 420,
     "interview": "Delayed health reports can make healthy hosts look dead. Limit how quickly automated recovery can move work between hosts.",
     "source": "https://aws.amazon.com/message/073024/",
     "sourceLabel": "AWS post-event summary",
@@ -290,6 +308,8 @@
     "trigger": "An erroneous configuration change pushed to GitHub.com databases at 22:59 UTC caused the databases to stop responding to health check pings from the routing service.",
     "mechanism": "The bad config caused database hosts to fail health checks → the routing service automatically marked them unhealthy → the production read-only database endpoint was removed from the pool → the application lost access to critical data for read operations → all GitHub.com services went down at 23:02 UTC; recovery required manually reverting the config change.",
     "lesson": "Database configuration changes need staged rollout and automated fast-rollback — a single bad config push that breaks health check responses can cause the routing layer to simultaneously drop all database hosts, producing a total outage with no code change involved.",
+    "cause": "Bad configuration change stopped databases answering health checks",
+    "duration_minutes": 36,
     "interview": "Roll out database configuration gradually so one bad change cannot mark every host unhealthy at once.",
     "source": "https://github.blog/news-insights/company-news/github-availability-report-august-2024/",
     "sourceLabel": "GitHub Blog — Availability Report August 2024",
@@ -322,6 +342,8 @@
     "trigger": "A database migration at one of GitHub's sites caused the local DNS infrastructure to stop resolving lookups.",
     "mechanism": "Engineers' attempts to recover the affected database triggered cascading failures in the site's DNS systems; a first mitigation that repointed the degraded site's DNS to a healthy site restored local resolution but broke return connectivity from healthy sites back to the degraded one, forcing the team to devise and deploy a second, temporary DNS resolution mechanism before full recovery.",
     "lesson": "A quick mitigation for a localized infra failure can silently break cross-site connectivity elsewhere, so any DNS or routing fix should be validated for its effect on the broader topology before being treated as the resolution.",
+    "cause": "Database migration stopped one site's DNS from resolving lookups",
+    "duration_minutes": 1152,
     "interview": "Keep each site's DNS independent from database maintenance, and test that failover still preserves connectivity between sites.",
     "source": "https://github.blog/news-insights/company-news/github-availability-report-october-2024/",
     "sourceLabel": "GitHub Availability Report, October 2024",
@@ -350,6 +372,8 @@
     "trigger": "After red-teaming, typical-query evaluation, and limited traffic tests, Google launched AI Overviews broadly in the US; millions of users then supplied novel and nonsensical queries missing from the prelaunch distribution.",
     "mechanism": "The model used Google's web rankings for grounding. In a data void, one of the few apparently relevant pages could be satire or a republished joke. Other failures came from sarcastic forum posts, misread webpage language, and questions that should not have triggered an overview.",
     "lesson": "Evaluate retrieval and generation separately, measure source quality when evidence is sparse, and abstain when the query or evidence is unreliable. Google added nonsense detection, limited satire and user-generated content, restricted weak query classes, retained hard-news restrictions, and strengthened health protections.",
+    "cause": "Broad launch exposed AI Overviews to queries missing from prelaunch tests",
+    "duration_minutes": 20160,
     "interview": "AI answers depend on the sources they retrieve. Show citations and use normal search when those sources are weak.",
     "source": "https://blog.google/products-and-platforms/products/search/ai-overviews-update-may-2024/",
     "sourceLabel": "Google product incident explanation",
@@ -381,6 +405,8 @@
     "trigger": "The Lambda Frontend fleet auto-scaled past a capacity threshold in a single cell that had never been reached before, exposing a dormant software defect.",
     "mechanism": "Crossing the new threshold caused execution environments to be allocated but never actually put to use by the Frontend, so no usable capacity existed to serve incoming invocations; synchronous calls errored out while asynchronous and streaming events piled up in a backlog, and dependent AWS services degraded in turn until engineers scaled the fleet back below the threshold.",
     "lesson": "Autoscaling systems can hide defects that only trigger past capacity levels never previously exercised in production, so scaling logic must be tested well beyond historical peak, not just up to it.",
+    "cause": "Frontend auto-scaled past a new capacity threshold and hit a dormant bug",
+    "duration_minutes": 228,
     "interview": "Test scaling thresholds like code, and split capacity into independent cells so one scaling failure stays contained.",
     "source": "https://aws.amazon.com/message/061323/",
     "sourceLabel": "AWS post-event summary",
@@ -409,6 +435,8 @@
     "trigger": "A human-driven vehicle struck a pedestrian and propelled the person onto the ground directly in the autonomous vehicle's path, forcing an unusual post-collision decision.",
     "mechanism": "The Cruise vehicle braked aggressively but still made contact. Its subsystem chose between pulling over and remaining stationary using perceived actors, impact location, and severity; it mischaracterized this as a lateral collision and commanded a pullover while the pedestrian was low beneath its path. Cruise then used historical driving data and simulation to test recurrence.",
     "lesson": "When perception is uncertain after a collision, the minimum-risk fallback must prevent additional motion. Test rare, high-severity scenarios in simulation, constrain uncertain classifications from authorizing irreversible actuation, and evaluate the complete perception-to-action chain. Cruise's remedy would have kept the vehicle stationary.",
+    "cause": "Vehicle misread a pedestrian strike as a lateral collision and pulled over",
+    "duration_minutes": 34560,
     "interview": "When the system is uncertain after a collision, keep the vehicle stopped. Prove safer behavior in simulation before returning it to service.",
     "source": "https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23E086-7725.PDF",
     "sourceLabel": "NHTSA Part 573 recall report",
@@ -439,6 +467,8 @@
     "trigger": "Every submission of a Slack modal (the /inc slash command confirmation) was silently opening a database transaction for the full duration of the request, holding a connection pool slot even when no transactional guarantees were needed.",
     "mechanism": "High volumes of concurrent Slack modal submissions each held a connection pool slot for their full duration → all available connections were consumed → other API requests queued waiting for a connection → requests hit the 20-second timeout and failed; the intermittent nature made root cause identification difficult across 24 separate fix attempts over two weeks.",
     "lesson": "Instrument your database connection pool with per-operation duration metrics before an incident forces you to — connection pool exhaustion from many unnecessary short transactions is invisible without that data, and the root cause will look like a general slowdown with no obvious culprit.",
+    "cause": "Each Slack modal submission held a database connection for the whole request",
+    "duration_minutes": 20160,
     "interview": "Track which endpoints hold database connections and for how long, not only how full the pool is.",
     "source": "https://incident.io/blog/database-performance",
     "sourceLabel": "incident.io Engineering Blog",
@@ -470,6 +500,8 @@
     "trigger": "After migrating to GKE, the application's connection pool began opening hundreds of new TCP connections per second — a rate high enough to saturate GKE Dataplane V2's (anetd) connection-tracking CPU budget and drop packets node-wide.",
     "mechanism": "Post-migration connection pool churn (hundreds of new connections/s) → GKE Dataplane V2 (anetd) consumed 2–3 vCPUs per node on connection tracking → node-level CPU saturation dropped TCP packets → Postgres and Memcache connections on that node timed out simultaneously, mimicking unrelated failures; a separate runaway query (accidental duplicate joins to an external API) later amplified the churn and prevented the residual timeouts from resolving even after initial pool fixes.",
     "lesson": "After migrating to a new cloud platform, probe for hidden per-node networking behaviors (like Dataplane V2 CPU amplification on connection churn) before blaming application-layer connection pools — node-level packet drops can mimic dozens of unrelated app failures at once.",
+    "cause": "Connection pool opened hundreds of new TCP connections a second after GKE move",
+    "duration_minutes": 10080,
     "interview": "If unrelated services time out on one node, check that node's network limits before blaming the application.",
     "source": "https://incident.io/blog/clouds-caches-and-connection-conundrums",
     "sourceLabel": "incident.io Engineering Blog",
@@ -482,22 +514,65 @@
   {
     "id": "cloudflare-2022-backbone",
     "company": "Cloudflare",
-    "title": "A backbone change crushed 19 data centers",
+    "title": "A routing change took 19 data centers offline",
     "year": 2022,
     "date": "2022-06-21",
-    "duration": "~1.5h",
+    "duration": "1 h 15 min",
     "classes": [
       "config-change",
-      "bad-deploy"
+      "bad-deploy",
+      "dns-bgp"
     ],
     "patterns": [
-      "routing-change",
-      "no-staged-rollout"
+      "routing-change"
     ],
-    "impact": "19 of Cloudflare's busiest data centers dropped offline at once, hitting a large share of global traffic.",
-    "trigger": "A routing-policy change made during a long-running project to increase backbone resilience.",
-    "mechanism": "An incorrect change to how traffic was routed withdrew routes and concentrated load, taking the busiest sites down together — ironically, during resilience work.",
-    "lesson": "Network and routing changes deserve the same staged rollout and review as application code. The \"resilience project\" is itself a risk window.",
+    "impact": "19 of Cloudflare's busiest data centers went offline. They are only 4% of its network, but the outage affected 50% of all requests.",
+    "trigger": "A change to standardise the BGP information attached to some routes reached Cloudflare's busiest data centers.",
+    "mechanism": "The change reordered a routing policy so that a \"reject\" rule came before the rules for internal routes. Those routes were withdrawn, which cut off direct access to the sites and stopped their servers from reaching customer origins. An internal load balancer failed too, overloading smaller clusters.",
+    "lesson": "A staged rollout only protects you if an early stage includes the riskiest sites. Here the busiest architecture came last, so the first real test was the outage.",
+    "cause": "Routing-policy change withdrew routes at the busiest data centers",
+    "duration_minutes": 75,
+    "timeline": [
+      {
+        "at": "2022-06-21 03:56",
+        "event": "The change went to its first location without impact, because that site used the older architecture."
+      },
+      {
+        "at": "2022-06-21 06:17",
+        "event": "The change reached the busiest locations, except those on the new architecture."
+      },
+      {
+        "at": "2022-06-21 06:27",
+        "event": "The change reached the new-architecture sites and took 19 data centers offline.",
+        "failure": true
+      },
+      {
+        "at": "2022-06-21 06:32",
+        "event": "An internal incident was declared."
+      },
+      {
+        "at": "2022-06-21 06:51",
+        "event": "Engineers changed one router to confirm the cause."
+      },
+      {
+        "at": "2022-06-21 06:58",
+        "event": "The cause was understood and work on reverting the change began."
+      },
+      {
+        "at": "2022-06-21 07:42",
+        "event": "The last revert finished, delayed by engineers undoing each other's changes."
+      },
+      {
+        "at": "2022-06-21 08:00",
+        "event": "The incident was closed."
+      }
+    ],
+    "contributing_factors": [
+      "The staged rollout did not reach a new-architecture site until its final step.",
+      "The rollout steps were too large to catch the error before it hit every spine.",
+      "The withdrawal made the affected sites harder for engineers to reach.",
+      "Losing the internal load balancer sent smaller compute clusters as much traffic as the largest, overloading them."
+    ],
     "interview": "Network changes need the same safety checks as code. Roll them out gradually and watch for failures.",
     "source": "https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
     "sourceLabel": "Cloudflare blog",
@@ -512,7 +587,7 @@
     "title": "The autoscaler that fought the network",
     "year": 2021,
     "date": "2021-12-07",
-    "duration": "~5h",
+    "duration": "11 h 10 min",
     "classes": [
       "automation-misfire",
       "cascade"
@@ -522,17 +597,64 @@
       "retry-storm",
       "monitoring-shared-fate"
     ],
-    "impact": "A major us-east-1 disruption affecting a long list of AWS services and the customers built on them.",
-    "trigger": "Automated scaling activity on the main AWS network provoked unexpected behavior from a large number of internal clients.",
-    "mechanism": "A surge of connection activity overwhelmed networking devices between the internal and main networks. Retries plus the impaired network created a congestion-collapse feedback loop — and monitoring rode the same impaired path, blinding responders.",
+    "impact": "Many AWS services in us-east-1 had errors and delays, including new EC2 launches, API Gateway and console logins. Customers relying on them were affected too.",
+    "trigger": "Automated scaling of a service on the main AWS network triggered unexpected behavior in a large number of clients on the internal network.",
+    "mechanism": "A surge of connections overwhelmed the devices linking the internal and main networks. The delays caused even more connection attempts and retries, which kept the devices congested. Operators also lost real-time monitoring, which made the source harder to find.",
     "lesson": "Feedback loops between automated clients and the network they depend on cause congestion collapse. Monitoring must not share fate with the thing it monitors.",
+    "cause": "Automated scaling triggered a connection surge from internal clients",
+    "duration_minutes": 670,
+    "timeline": [
+      {
+        "at": "2021-12-07 15:30",
+        "event": "Automated scaling set off a surge of connections that overwhelmed the devices linking two AWS networks.",
+        "failure": true
+      },
+      {
+        "at": "2021-12-07 15:33",
+        "event": "EC2 API errors and latency began to rise."
+      },
+      {
+        "at": "2021-12-07 16:22",
+        "event": "AWS was able to update its health dashboard."
+      },
+      {
+        "at": "2021-12-07 17:28",
+        "event": "Internal DNS traffic was moved off the congested path. DNS errors ended, but the congestion did not."
+      },
+      {
+        "at": "2021-12-07 21:34",
+        "event": "Congestion had improved significantly."
+      },
+      {
+        "at": "2021-12-07 22:22",
+        "event": "All network devices had recovered."
+      },
+      {
+        "at": "2021-12-07 22:40",
+        "event": "New EC2 instance launches had recovered."
+      },
+      {
+        "at": "2021-12-08 00:37",
+        "event": "API Gateway had largely recovered."
+      },
+      {
+        "at": "2021-12-08 02:40",
+        "event": "EventBridge finished working through its backlog of delayed events."
+      }
+    ],
+    "contributing_factors": [
+      "A latent issue stopped internal clients from backing off as designed.",
+      "Congestion cut off real-time monitoring, so operators had to work from logs.",
+      "Internal deployment systems were affected too, which slowed the fix.",
+      "The health dashboard could not fail over to its standby region properly."
+    ],
     "interview": "Retries can deepen an overload. Wait longer between attempts, spread them out, and keep monitoring available during the outage.",
     "source": "https://aws.amazon.com/message/12721/",
     "sourceLabel": "AWS post-event summary",
     "source_quote": "",
     "archive_url": "",
     "date_added": "2026-06-23",
-    "verified": false
+    "verified": true
   },
   {
     "id": "circleci-2021-backwards-incompatible-schema-change",
@@ -555,6 +677,8 @@
     "trigger": "A deploy changed a field type in the distribution service's database schema, and work written before the deploy became unreadable to the new code.",
     "mechanism": "The schema change made pre-deploy data fail distribution, so the team rolled back — but the rollback then made post-deploy data unreadable instead, keeping errors flowing; a hotfix let the distributor ignore the field, and manual compute scaling to absorb the resulting thundering herd was slowed because new nodes provisioned too slowly, got marked unhealthy, and were terminated before they could help.",
     "lesson": "A rollback is not automatically safe when a schema or format change has already been written to storage in the new shape — verify backward AND forward read compatibility before treating rollback as the safe default.",
+    "cause": "Schema change made work queued before the deploy unreadable to new code",
+    "duration_minutes": 53,
     "interview": "Keep database changes readable by both old and new code until the rollout and any rollback are complete.",
     "source": "https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890",
     "sourceLabel": "CircleCI Discuss",
@@ -570,7 +694,7 @@
     "title": "One customer's config, the whole CDN down",
     "year": 2021,
     "date": "2021-06-08",
-    "duration": "~1h",
+    "duration": "2 h 48 min",
     "classes": [
       "config-change",
       "bad-deploy"
@@ -580,17 +704,62 @@
       "customer-triggered",
       "global-blast-radius"
     ],
-    "impact": "85% of Fastly's network returned errors within a minute — gov.uk, Reddit, Amazon and major news sites went down together.",
-    "trigger": "A valid customer configuration change tripped a latent bug that had been introduced in an earlier software deployment.",
-    "mechanism": "The dormant bug only woke when a particular, entirely legitimate customer setting hit it — at which point most of the global network began failing simultaneously.",
+    "impact": "85% of Fastly's network returned errors worldwide. Within 49 minutes, 95% of the network was operating normally again.",
+    "trigger": "A valid customer configuration change triggered a hidden bug from a software deployment that began weeks earlier.",
+    "mechanism": "The bug did nothing until a customer configuration met its specific conditions. When one did, 85% of the network began returning errors.",
     "lesson": "A latent bug can sit quiet until ordinary input you don't control wakes it. That input is part of your test matrix.",
+    "cause": "Valid customer configuration change triggered a latent software bug",
+    "duration_minutes": 168,
+    "timeline": [
+      {
+        "at": "2021-05-12",
+        "event": "A software deployment began that introduced the bug."
+      },
+      {
+        "at": "2021-06-08 09:47",
+        "event": "Global disruption began.",
+        "failure": true
+      },
+      {
+        "at": "2021-06-08 09:48",
+        "event": "Fastly monitoring identified the disruption."
+      },
+      {
+        "at": "2021-06-08 09:58",
+        "event": "A status post was published."
+      },
+      {
+        "at": "2021-06-08 10:27",
+        "event": "Engineers identified the customer configuration that triggered the bug."
+      },
+      {
+        "at": "2021-06-08 10:36",
+        "event": "Affected services began to recover."
+      },
+      {
+        "at": "2021-06-08 11:00",
+        "event": "Most services had recovered."
+      },
+      {
+        "at": "2021-06-08 12:35",
+        "event": "The incident was mitigated."
+      },
+      {
+        "at": "2021-06-08 17:25",
+        "event": "Deployment of a permanent fix began."
+      }
+    ],
+    "detection": "Fastly monitoring identified the disruption within one minute.",
+    "contributing_factors": [
+      "Quality assurance and testing had not caught the bug."
+    ],
     "interview": "Replay real customer configurations in staging to find bugs that ordinary test inputs miss.",
     "source": "https://www.fastly.com/blog/summary-of-june-8-outage",
     "sourceLabel": "Fastly blog",
     "source_quote": "",
     "archive_url": "",
     "date_added": "2026-06-23",
-    "verified": false
+    "verified": true
   },
   {
     "id": "incident-io-2021-postgres-sequence-skip",
@@ -614,6 +783,7 @@
     "trigger": "A routine database upgrade that spun up a follower node and promoted it to primary — the follower was carrying Postgres sequence values up to 32 ahead of the old primary, because Postgres pre-allocates 32 sequence values before writing them to the WAL.",
     "mechanism": "Postgres pre-logs 32 sequence values in advance to avoid logging every single increment → follower nodes always track a state up to 32 ahead of the current committed value → promoting the follower as the new primary during the upgrade made all per-organization incident sequences jump by up to 32 → customers saw large unexpected gaps in their incident numbering.",
     "lesson": "Never expose raw Postgres sequences as meaningful user-facing identifiers — sequences do not guarantee gap-free increments and any failover, crash, or upgrade can silently advance them by up to 32; use an explicit MAX+1 approach instead.",
+    "cause": "Promoted follower carried sequence values up to 32 ahead of the old primary",
     "interview": "Database sequences prevent duplicate IDs but can leave gaps. Use a counter updated inside the transaction when numbering must be gap-free.",
     "source": "https://incident.io/blog/one-two-skip-a-few",
     "sourceLabel": "incident.io Engineering Blog",
@@ -629,7 +799,7 @@
     "title": "The day Facebook deleted itself from the internet",
     "year": 2021,
     "date": "2021-10-04",
-    "duration": "~6h",
+    "duration": "~5 h 30 min",
     "classes": [
       "dns-bgp",
       "dependency"
@@ -639,13 +809,50 @@
       "circular-dependency",
       "internal-tools-down"
     ],
-    "impact": "Facebook, Instagram, WhatsApp gone globally for ~6 hours. Internal tools, badge access and conference systems were down too, slowing recovery.",
+    "impact": "Facebook, WhatsApp and Instagram went offline worldwide. Many internal tools failed too, and engineers had to travel to the data centers to fix it.",
     "trigger": "A routine backbone-maintenance command, meant to assess capacity, accidentally severed all backbone connections between data centers.",
     "mechanism": "Meta's DNS servers withdrew their BGP routes when they lost backbone reachability — a designed safety reflex. With DNS unreachable, every property vanished, and the very tools needed to fix it were on the network that was down.",
     "lesson": "A safety mechanism reacting to a bigger failure can amplify it. Watch for circular dependencies where the tools to fix an outage are taken out by it.",
+    "cause": "Maintenance command cut all backbone connections between data centers",
+    "duration_minutes": 330,
+    "timeline": [
+      {
+        "at": "2021-10-04 15:40",
+        "event": "Cloudflare saw a peak of routing changes from Facebook (approximate time)."
+      },
+      {
+        "at": "2021-10-04 15:50",
+        "event": "The facebook.com name stopped resolving on Cloudflare's DNS resolver (approximate time).",
+        "failure": true
+      },
+      {
+        "at": "2021-10-04 15:58",
+        "event": "Cloudflare noticed that Facebook had stopped announcing the routes to its DNS servers."
+      },
+      {
+        "at": "2021-10-04 21:00",
+        "event": "Routing activity from Facebook's network resumed (approximate time)."
+      },
+      {
+        "at": "2021-10-04 21:20",
+        "event": "The facebook.com name resolved again. Services needed longer to return fully."
+      }
+    ],
+    "contributing_factors": [
+      "A bug in the audit tool let the faulty command through.",
+      "Both primary and backup network access were down, so engineers had to go to the data centers.",
+      "Losing DNS broke many of the internal tools used to investigate outages.",
+      "Physical security made it slow to reach and modify the hardware.",
+      "Services had to return gradually, because a sudden surge could have caused new crashes."
+    ],
     "interview": "Treat DNS and network routing as critical dependencies. Keep recovery tools available when the production network is down.",
-    "source": "https://engineering.fb.com/2021/10/04/networking-traffic/outage/",
+    "source": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/",
     "sourceLabel": "Engineering at Meta",
+    "second_source": {
+      "url": "https://blog.cloudflare.com/october-2021-facebook-outage/",
+      "label": "Cloudflare blog",
+      "note": "first-hand network measurements; the duration is how long facebook.com could not be found"
+    },
     "source_quote": "",
     "archive_url": "",
     "date_added": "2026-06-23",
@@ -657,7 +864,7 @@
     "title": "73 hours down via one coordination layer",
     "year": 2021,
     "date": "2021-10-28",
-    "duration": "73h",
+    "duration": "73 h",
     "classes": [
       "resource-exhaustion",
       "cascade"
@@ -667,17 +874,66 @@
       "contention",
       "recovery-blocked"
     ],
-    "impact": "A near three-day full platform outage over Halloween weekend.",
-    "trigger": "A new streaming feature on the HashiCorp Consul cluster, combined with an unusual load pattern, triggered heavy contention in Consul's write path.",
-    "mechanism": "Consul underpinned service discovery and health for everything. Under contention its performance collapsed; a separate Consul bug then blocked recovery. Because so many services depended on it, the whole platform stayed down for days.",
-    "lesson": "When one coordination layer underpins everything, its failure is total. Know the failure modes of your service-discovery/consensus substrate before you scale onto it.",
+    "impact": "A 73-hour outage of the whole platform, which fifty million players use every day.",
+    "trigger": "A new Consul streaming feature met unusually high read and write load, which slowed the cluster that Roblox services use to find each other.",
+    "mechanism": "Writes to Consul were blocked for long periods, so servers struggled to connect to each other. Nomad and Vault relied on the same cluster. A separate flaw in BoltDB, which Consul uses for its logs, kept some cluster leaders slow. Diagnosing two unrelated problems largely explains the long outage.",
+    "lesson": "When one coordination layer supports everything, its failure takes everything down. Learn how your service discovery fails before you rely on it at scale.",
+    "cause": "New Consul streaming feature plus unusual load caused write-path contention",
+    "duration_minutes": 4380,
+    "timeline": [
+      {
+        "at": "2021-10-27 22:00",
+        "event": "Consul streaming was enabled on the traffic routing service, whose node count also grew by 50%."
+      },
+      {
+        "at": "2021-10-28 21:37",
+        "event": "Engineers began investigating slow Vault performance and high CPU on one Consul server. Players were not yet affected."
+      },
+      {
+        "at": "2021-10-29 00:35",
+        "event": "Online players fell to half the normal level, and a complete outage followed.",
+        "failure": true
+      },
+      {
+        "at": "2021-10-29 12:00",
+        "event": "A reset of Consul from a snapshot had failed to fix the problem."
+      },
+      {
+        "at": "2021-10-30 10:00",
+        "event": "A second recovery attempt failed, despite much less load on Consul."
+      },
+      {
+        "at": "2021-10-30 23:51",
+        "event": "Streaming was disabled everywhere and Consul write latency returned to normal."
+      },
+      {
+        "at": "2021-10-31 13:00",
+        "event": "Consul and the caching system were healthy, and remaining services began restarting."
+      },
+      {
+        "at": "2021-10-31 18:00",
+        "event": "Players began to be let back in gradually."
+      },
+      {
+        "at": "2021-11-01 00:45",
+        "event": "All players had access again."
+      }
+    ],
+    "detection": "Engineers saw degraded Vault performance and high CPU on a single Consul server before players were affected.",
+    "contributing_factors": [
+      "One Consul cluster supported many workloads, making it a single point of failure.",
+      "A performance flaw in BoltDB, the log store inside Consul, made some cluster leaders slow.",
+      "Monitoring depended on Consul, so key data was missing during diagnosis.",
+      "Moving to servers with more cores made the contention worse.",
+      "The cache deployment tool was not built to start a large cluster from scratch."
+    ],
     "interview": "Service discovery can become a single point of failure. Isolate it and test what happens when it goes down.",
     "source": "https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/",
     "sourceLabel": "Roblox blog",
     "source_quote": "",
     "archive_url": "",
     "date_added": "2026-06-23",
-    "verified": false
+    "verified": true
   },
   {
     "id": "slack-2021-herd",
@@ -685,7 +941,7 @@
     "title": "The first-Monday thundering herd",
     "year": 2021,
     "date": "2021-01-04",
-    "duration": "~5h",
+    "duration": "~3 h 45 min",
     "classes": [
       "thundering-herd",
       "cascade"
@@ -695,17 +951,54 @@
       "health-check-flapping",
       "slow-autoscaling"
     ],
-    "impact": "Widespread connection failures on the first work-Monday of the year, exactly when everyone logged on at once.",
-    "trigger": "A return-from-holiday traffic spike hit while Slack's AWS Transit Gateways were still scaling up.",
-    "mechanism": "Network saturation caused packet loss; that tripped health checks, which pulled servers from rotation, concentrating load on fewer machines — a downward spiral. Autoscaling lagged partly because the provisioning service itself was starved.",
+    "impact": "Slack went down on the first working Monday of the year for about two hours. It then ran slowly, with more errors than usual, until its network recovered.",
+    "trigger": "Traffic jumped after the holidays, and one of the AWS Transit Gateways linking Slack's networks did not scale up fast enough and became overloaded.",
+    "mechanism": "Lost packets made web servers wait longer for their backends until the web tier was saturated. Autoscaling then tried to add 1,200 servers in 14 minutes. That overwhelmed the service that prepares new servers, so most of them could not take traffic.",
     "lesson": "Demand can outrun autoscaling. Pre-scale for known surges and make health checks resilient to transient loss so they don't amplify the failure.",
+    "cause": "Post-holiday traffic spike arrived before AWS Transit Gateways scaled up",
+    "duration_minutes": 225,
+    "timeline": [
+      {
+        "at": "2021-01-04 14:57",
+        "event": "Slack was still up, but only 99% of messages were being sent successfully."
+      },
+      {
+        "at": "2021-01-04 15:00",
+        "event": "The hourly traffic peak met a degraded network and saturated the web tier. Slack became unavailable.",
+        "failure": true
+      },
+      {
+        "at": "2021-01-04 15:01",
+        "event": "Autoscaling began trying to add 1,200 web servers over 14 minutes."
+      },
+      {
+        "at": "2021-01-04 16:15",
+        "event": "The provisioning service was working again and healthy servers began to join (approximate time)."
+      },
+      {
+        "at": "2021-01-04 17:15",
+        "event": "Slack was degraded rather than down (approximate time)."
+      },
+      {
+        "at": "2021-01-04 18:40",
+        "event": "Extra capacity for the Transit Gateways was in place everywhere, and error rates and latency returned to normal."
+      }
+    ],
+    "detection": "An external monitoring service paged Slack about rising error rates. Slack's own dashboards and alerts failed soon after.",
+    "contributing_factors": [
+      "Dashboards and alerting depended on the same Transit Gateways that were overloaded.",
+      "Waiting threads lowered CPU use, so autoscaling first removed web servers.",
+      "The provisioning service hit its open files limit and an AWS quota.",
+      "Half-provisioned servers used up the autoscaling group's size limit.",
+      "Client caches were cold after the holidays, so each client pulled more data than usual."
+    ],
     "interview": "Prepare capacity for predictable spikes. Make health checks tolerate brief network failures so they do not remove healthy servers.",
     "source": "https://slack.engineering/slacks-outage-on-january-4th-2021/",
     "sourceLabel": "Slack Engineering",
     "source_quote": "",
     "archive_url": "",
     "date_added": "2026-06-23",
-    "verified": false
+    "verified": true
   },
   {
     "id": "datadog-2020-service-discovery-thundering-herd",
@@ -729,6 +1022,8 @@
     "trigger": "A routine recycling of a small latency-measuring cluster caused its service discovery entries to disappear, prompting the intake cluster — which had been silently misconfigured a month earlier to use the local DNS resolver instead of a static file — to flood service discovery with non-cached NXDOMAIN queries at 10× normal volume within seconds.",
     "mechanism": "The NXDOMAIN flood overwhelmed the service discovery cluster, which lost quorum → once node-level DNS caches expired, every service across the platform joined a thundering herd hammering the same broken cluster → service discovery could no longer register services or answer queries → services failed to locate dependencies or load runtime config at startup → the web tier sustained 60–90% error rates; recovery required manually isolating the cluster, controlling re-admission, and iteratively removing hard dependencies service by service.",
     "lesson": "Service discovery and configuration systems must serve stale data gracefully when overloaded rather than failing hard — any system that grapples for a central dependency at startup turns a localized failure into a platform-wide thundering herd.",
+    "cause": "Cluster recycling set off a DNS query flood from a misconfigured intake cluster",
+    "duration_minutes": 600,
     "interview": "Recovery creates its own traffic spike. Reconnect clients gradually so service discovery stays available.",
     "source": "https://www.datadoghq.com/blog/2020-09-25-infrastructure-connectivity-issue/",
     "sourceLabel": "Datadog Engineering Blog",
@@ -736,34 +1031,6 @@
     "archive_url": "",
     "date_added": "2026-06-27",
     "last_verified": "2026-06-27",
-    "verified": false
-  },
-  {
-    "id": "discord-redis-failover",
-    "company": "Discord",
-    "title": "A cloud live-migration tipped over Redis",
-    "year": 2020,
-    "date": "2020-01-01",
-    "duration": "~20 min restart",
-    "classes": [
-      "cascade",
-      "automation-misfire"
-    ],
-    "patterns": [
-      "provider-automation",
-      "failover-bug",
-      "cascade"
-    ],
-    "impact": "A real-time outage that forced a full service restart, reconnecting millions of clients over ~20 minutes.",
-    "trigger": "Google Cloud automatically live-migrated the VM hosting Discord's primary Redis node.",
-    "mechanism": "The node briefly dropped offline; the HA cluster rebalanced and hit known bugs in Discord's Redis-failover handling. The partial outage exposed latent issues elsewhere, cascading through the real-time system until a full restart was required.",
-    "lesson": "Your cloud provider's routine automation — like live migration — is an event your failover code must survive. Test failover against real triggers, not just clean kills.",
-    "interview": "Test failover with the events your cloud provider can actually trigger, not only clean shutdowns.",
-    "source": "https://status.discordapp.com/incidents/qk9cdgnqnhcn",
-    "sourceLabel": "Discord status",
-    "source_quote": "",
-    "archive_url": "",
-    "date_added": "2026-06-23",
     "verified": false
   },
   {
@@ -788,6 +1055,8 @@
     "trigger": "An unexpectedly resource-intensive query was routed to the mysql1 master instead of the read replica pool, spiking load on ProxySQL beyond its effective connection limit — a limit far lower than the team realized.",
     "mechanism": "Four distinct events, each with a different proximate trigger, all converged on the same bottleneck: ProxySQL breaking under connection load because its file descriptor limit was silently reduced from 1,073,741,824 to 65,536 by the system process manager. Event 1 (Feb 19): resource-heavy query misrouted to master overloaded ProxySQL. Event 2 (Feb 20): planned master promotion caused unexpected load spike. Event 3 (Feb 25): connections crossed the 65,536 ceiling and the silent capping was finally discovered. Event 4 (Feb 27): application query changes spiked master load again before the fix was fully in place.",
     "lesson": "Your process manager may silently cap OS resource limits like LimitNOFILE to a value orders of magnitude below what you configured — always check the actual ulimits live in production processes, not just the config files.",
+    "cause": "Heavy query hit the primary and overloaded ProxySQL past its connection limit",
+    "duration_minutes": 494,
     "interview": "Check limits on the running process, not only in configuration, and confirm they remain correct after a restart.",
     "source": "https://github.blog/news-insights/company-news/february-service-disruptions-post-incident-analysis/",
     "sourceLabel": "GitHub Blog",
@@ -813,10 +1082,61 @@
       "removed-safeguard",
       "global-blast-radius"
     ],
-    "impact": "Global 502s across ~10% of the web — Discord, Shopify, and Cloudflare's own dashboard went dark.",
-    "trigger": "A new WAF managed rule for XSS detection was pushed to every edge server worldwide in a single deploy.",
-    "mechanism": "The rule contained a regex with catastrophic backtracking. On every HTTP request it drove CPU to 100% across all edge cores at once. A CPU guard that would have caught it had been removed in an earlier refactor.",
+    "impact": "Sites behind Cloudflare returned 502s worldwide and traffic fell by 80%. Customers could not reach Cloudflare's own dashboard or API.",
+    "trigger": "A new WAF rule to detect XSS attacks was pushed to every edge server worldwide within seconds.",
+    "mechanism": "The rule's regular expression backtracked so heavily that it exhausted every CPU core handling web traffic. A protection that would have helped prevent this had been removed by mistake in a refactor weeks earlier.",
     "lesson": "Config changes need the same staged rollout as code. \"It's just a rule\" is how a global outage starts.",
+    "cause": "WAF rule with a backtracking-prone regex was pushed to every edge server at once",
+    "duration_minutes": 27,
+    "timeline": [
+      {
+        "at": "2019-07-02 13:31",
+        "event": "An engineer merged the approved rule change."
+      },
+      {
+        "at": "2019-07-02 13:37",
+        "event": "Automated tests passed. They did not check for runaway CPU use."
+      },
+      {
+        "at": "2019-07-02 13:42",
+        "event": "The rule began deploying worldwide and CPU use climbed to nearly 100%.",
+        "failure": true
+      },
+      {
+        "at": "2019-07-02 13:45",
+        "event": "The first page went out, from a synthetic test of the WAF."
+      },
+      {
+        "at": "2019-07-02 14:00",
+        "event": "The WAF was identified as the cause and an attack was ruled out."
+      },
+      {
+        "at": "2019-07-02 14:02",
+        "event": "The team proposed disabling the WAF worldwide."
+      },
+      {
+        "at": "2019-07-02 14:07",
+        "event": "The WAF was disabled worldwide, after delays getting into internal systems."
+      },
+      {
+        "at": "2019-07-02 14:09",
+        "event": "Traffic and CPU returned to expected levels."
+      },
+      {
+        "at": "2019-07-02 14:52",
+        "event": "The WAF was re-enabled worldwide with a fix in place."
+      }
+    ],
+    "detection": "A synthetic test that checks the WAF from outside Cloudflare paged three minutes after the deploy. Alerts for failing end-to-end tests, a global traffic drop and widespread 502 errors followed.",
+    "contributing_factors": [
+      "The regular expression engine had no complexity guarantees.",
+      "The test suite could not identify excessive CPU use.",
+      "The procedure allowed a non-emergency rule change to go global without a staged rollout.",
+      "The rollback plan needed two complete WAF builds, which took too long.",
+      "The first alert for the global traffic drop took too long to fire.",
+      "The outage blocked access to internal systems, and the bypass procedure was not well practised.",
+      "Some reliability engineers had lost access because their credentials had timed out."
+    ],
     "interview": "Roll out rules gradually, and stop the rollout automatically if CPU use or latency jumps.",
     "source": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
     "sourceLabel": "Cloudflare blog",
@@ -844,6 +1164,7 @@
     "trigger": "A marketing push caused a sudden traffic spike.",
     "mechanism": "A misconfiguration in cluster resource management stopped new service instances from starting — so even with free hardware available, the platform couldn't scale to meet demand and fell over.",
     "lesson": "Capacity you can't actually schedule isn't capacity. Test that autoscaling can really claim idle resources under real load.",
+    "cause": "Marketing push spiked traffic; a resource misconfiguration blocked new instances",
     "interview": "Capacity only helps if the scheduler can use it. Test that new instances can start during expected traffic spikes.",
     "source": "https://allegro.tech/2018/08/postmortem-why-allegro-went-down.html",
     "sourceLabel": "allegro.tech",
@@ -873,6 +1194,8 @@
     "trigger": "A configuration update to the EC2 DNS resolver fleet incorrectly removed the setting specifying the minimum number of healthy hosts, causing the system to fall back to a dangerously low default value.",
     "mechanism": "With the minimum healthy hosts threshold effectively zeroed out, the fleet shed healthy hosts below the capacity needed to serve queries → DNS resolution from within EC2 instances began failing across the entire Seoul region; recovery required manually stopping further host removal and then restoring fleet capacity to prior levels.",
     "lesson": "Configuration parameters that control minimum capacity thresholds must have semantic validation — silently defaulting to zero when a floor setting is removed is a single config push away from a regional outage.",
+    "cause": "DNS config update removed the minimum healthy hosts setting",
+    "duration_minutes": 84,
     "interview": "Reject unsafe configuration changes. If a minimum capacity setting is removed, do not silently replace it with a dangerous default.",
     "source": "https://aws.amazon.com/message/74876-2/",
     "sourceLabel": "AWS Post-Event Summary",
@@ -901,6 +1224,8 @@
     "trigger": "The primary key on Basecamp's shared events table, which logs nearly every user action, hit the 32-bit integer ceiling of 2,147,483,647 and could no longer accept new rows.",
     "mechanism": "A single high-traffic events table tracking nearly all product activity used a 32-bit integer primary key; the team was already mid-migration to widen it but ran out of headroom before finishing, and once the ceiling was hit every write-path action in the app failed simultaneously because it depended on writing to that table.",
     "lesson": "When a hot, shared table nears a known integer key ceiling, treat the migration as urgent and monitor actual headroom, not just awareness that a fix is 'in progress.'",
+    "cause": "Events table primary key hit the 32-bit integer limit",
+    "duration_minutes": 300,
     "interview": "Use 64-bit IDs for fast-growing tables, and alert well before the available ID range runs out.",
     "source": "https://web.archive.org/web/20220529044310/https://m.signalvnoise.com/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/",
     "sourceLabel": "Signal v. Noise (Basecamp blog, archived)",
@@ -916,7 +1241,7 @@
     "title": "43 seconds that cost 24 hours",
     "year": 2018,
     "date": "2018-10-21",
-    "duration": "24h 11m",
+    "duration": "24 h 11 min",
     "classes": [
       "split-brain",
       "automation-misfire"
@@ -926,10 +1251,66 @@
       "cross-region",
       "async-replication"
     ],
-    "impact": "A day of stale, read-only metadata; webhooks and Pages builds frozen; manual write reconciliation afterward.",
-    "trigger": "A 43-second network partition between the US-East hub and the primary data center during optical-equipment maintenance.",
-    "mechanism": "Orchestrator (Raft-based MySQL failover) promoted West-Coast primaries. When the link healed, East and West had each accepted writes the other lacked — divergence. Cross-country latency then made the app unusable.",
+    "impact": "GitHub ran degraded for just over a day, showing out-of-date and inconsistent information. Webhooks and Pages builds stopped for most of it.",
+    "trigger": "Maintenance on optical equipment cut the link between the US East Coast network hub and the primary data center for 43 seconds.",
+    "mechanism": "Orchestrator, the automated MySQL failover tool, moved writes to the West Coast. When the link returned, each coast held writes the other lacked, so moving back was unsafe. Cross-country latency then made GitHub unusable for many users.",
     "lesson": "Automated failover that reacts faster than your network heals can manufacture split-brain. Tune failover to application topology, not just node liveness.",
+    "cause": "43-second network partition during optical-equipment maintenance",
+    "duration_minutes": 1451,
+    "timeline": [
+      {
+        "at": "2018-10-21 22:52",
+        "event": "Maintenance cut the link between the East Coast hub and data center for 43 seconds. Orchestrator moved database writes to the West Coast.",
+        "failure": true
+      },
+      {
+        "at": "2018-10-21 22:54",
+        "event": "Internal monitoring began alerting on numerous faults."
+      },
+      {
+        "at": "2018-10-21 23:02",
+        "event": "Responders found many database clusters in an unexpected state."
+      },
+      {
+        "at": "2018-10-21 23:07",
+        "event": "Deployments were locked to prevent further changes."
+      },
+      {
+        "at": "2018-10-21 23:19",
+        "event": "Webhook delivery and Pages builds were paused to protect user data."
+      },
+      {
+        "at": "2018-10-22 00:05",
+        "event": "Engineers began planning to restore from backups and resynchronise both sites."
+      },
+      {
+        "at": "2018-10-22 00:41",
+        "event": "Backup restores were under way for all affected clusters."
+      },
+      {
+        "at": "2018-10-22 11:12",
+        "event": "All database primaries were back on the East Coast, but many replicas were hours behind."
+      },
+      {
+        "at": "2018-10-22 16:24",
+        "event": "Replicas were in sync and the original topology was restored."
+      },
+      {
+        "at": "2018-10-22 16:45",
+        "event": "Work began on the backlog of over five million hook events and 80,000 Pages builds."
+      },
+      {
+        "at": "2018-10-22 23:03",
+        "event": "The backlog was cleared and status returned to green."
+      }
+    ],
+    "detection": "Internal monitoring raised alerts two minutes after the partition. Eight minutes later, responders found that the database topology listed only West Coast servers.",
+    "contributing_factors": [
+      "Orchestrator was configured in a way that allowed failover across regions, which the application could not support.",
+      "Applications on the East Coast could not cope with cross-country latency on most database calls.",
+      "Backups were stored remotely, so restoring multiple terabytes took hours.",
+      "Write load rose as Europe and the US started work, slowing replica recovery."
+    ],
     "interview": "During a network split, decide whether consistency or availability matters more, and account for data loss from delayed replication.",
     "source": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/",
     "sourceLabel": "The GitHub Blog",
@@ -944,7 +1325,7 @@
     "title": "A typo took out us-east-1",
     "year": 2017,
     "date": "2017-02-28",
-    "duration": "~4h",
+    "duration": "4 h 17 min",
     "classes": [
       "config-change",
       "cascade"
@@ -954,13 +1335,74 @@
       "slow-restart",
       "status-page-dependency"
     ],
-    "impact": "S3 in us-east-1 down for hours; thousands of dependent sites and services degraded — including AWS's own status dashboard.",
-    "trigger": "While debugging a billing-system slowdown, an engineer ran a playbook command with a mistyped parameter, removing far more capacity than intended.",
-    "mechanism": "Two core S3 subsystems (indexing and placement) required a full restart. They hadn't been fully restarted in years and took hours to come back; everything depending on S3 in the region degraded with them.",
+    "impact": "S3 in us-east-1 was down for hours, disrupting EC2 launches, Lambda and some EBS volumes. AWS could not update its own status dashboard for two hours.",
+    "trigger": "While debugging a slow billing system, an engineer ran a playbook command with a mistyped input and removed more servers than intended.",
+    "mechanism": "The lost servers supported two S3 subsystems, index and placement, and both needed a full restart. Neither had been fully restarted in the larger regions for many years, and it took hours. Other AWS services in the region that rely on S3 were affected too.",
     "lesson": "Tooling should refuse to remove capacity below safe thresholds. And your status page must never depend on the thing that's down.",
+    "cause": "Mistyped playbook parameter removed more capacity than intended",
+    "duration_minutes": 257,
+    "timeline": [
+      {
+        "at": "2017-02-28 17:37",
+        "event": "A mistyped command removed too many servers, and two core S3 subsystems needed a full restart.",
+        "failure": true
+      },
+      {
+        "at": "2017-02-28 19:37",
+        "event": "AWS could update service statuses on its health dashboard again."
+      },
+      {
+        "at": "2017-02-28 20:26",
+        "event": "The index subsystem began serving GET, LIST and DELETE requests."
+      },
+      {
+        "at": "2017-02-28 21:18",
+        "event": "GET, LIST and DELETE were working normally."
+      },
+      {
+        "at": "2017-02-28 21:54",
+        "event": "The placement subsystem recovered and S3 was operating normally."
+      }
+    ],
+    "contributing_factors": [
+      "The tool allowed too much capacity to be removed too quickly.",
+      "The two subsystems had not been fully restarted in the larger regions for many years.",
+      "After years of growth, restarting and checking metadata took longer than expected.",
+      "The health dashboard's admin console depended on S3."
+    ],
     "interview": "Block destructive commands that cross a safe limit. Keep status reporting separate from the affected system.",
     "source": "https://aws.amazon.com/message/41926/",
     "sourceLabel": "AWS post-event summary",
+    "source_quote": "",
+    "archive_url": "",
+    "date_added": "2026-06-23",
+    "verified": true
+  },
+  {
+    "id": "discord-redis-failover",
+    "company": "Discord",
+    "title": "A cloud live-migration tipped over Redis",
+    "year": 2017,
+    "date": "2017-10-13",
+    "duration": "2 h 51 min",
+    "classes": [
+      "cascade",
+      "automation-misfire"
+    ],
+    "patterns": [
+      "provider-automation",
+      "failover-bug",
+      "cascade"
+    ],
+    "impact": "A real-time outage that forced a full service restart, reconnecting millions of clients over ~20 minutes.",
+    "trigger": "Google Cloud automatically live-migrated the VM hosting Discord's primary Redis node.",
+    "mechanism": "The node briefly dropped offline; the HA cluster rebalanced and hit known bugs in Discord's Redis-failover handling. The partial outage exposed latent issues elsewhere, cascading through the real-time system until a full restart was required.",
+    "lesson": "Your cloud provider's routine automation — like live migration — is an event your failover code must survive. Test failover against real triggers, not just clean kills.",
+    "cause": "Google Cloud live-migrated the VM hosting the primary Redis node",
+    "duration_minutes": 171,
+    "interview": "Test failover with the events your cloud provider can actually trigger, not only clean shutdowns.",
+    "source": "https://status.discordapp.com/incidents/qk9cdgnqnhcn",
+    "sourceLabel": "Discord status",
     "source_quote": "",
     "archive_url": "",
     "date_added": "2026-06-23",
@@ -972,27 +1414,66 @@
     "title": "rm -rf on the wrong database",
     "year": 2017,
     "date": "2017-01-31",
-    "duration": "~18h + permanent loss",
+    "duration": "~18 h",
     "classes": [
-      "data-loss",
-      "automation-misfire"
+      "data-loss"
     ],
     "patterns": [
       "operator-error",
       "untested-backups",
       "manual-step"
     ],
-    "impact": "~300GB of production database gone; six hours of issues, merge requests and users lost for good.",
-    "trigger": "An engineer fighting spam-induced replication lag ran a directory removal against what turned out to be the primary, not the replica.",
-    "mechanism": "The data vanished in seconds. Then the gut-punch: five of five backup and replication methods were broken or untested. A six-hour-old LVM snapshot, taken by luck, was the only thing that saved most of the data.",
+    "impact": "GitLab.com was down for about 18 hours. Six hours of database changes were lost for good, affecting roughly 5,000 projects, 5,000 comments and 700 new accounts.",
+    "trigger": "While repairing failed replication, an engineer removed the database directory on the primary, believing it was the secondary.",
+    "mechanism": "The normal recovery paths were all broken. Database backups had been failing unnoticed, disk snapshots were not enabled for the database servers, and the secondary had already been wiped. The best copy left was a snapshot an engineer had taken by hand about six hours earlier.",
     "lesson": "Backups you've never restored are not backups. The deletion is the famous part; the broken recovery path is the real lesson.",
+    "cause": "Engineer deleted a directory on the primary, believing it was the replica",
+    "duration_minutes": 1080,
+    "timeline": [
+      {
+        "at": "2017-01-31 17:20",
+        "event": "An engineer took a manual snapshot of the production database for staging tests (approximate time)."
+      },
+      {
+        "at": "2017-01-31 19:00",
+        "event": "Database load rose, blocking many users from commenting (approximate time)."
+      },
+      {
+        "at": "2017-01-31 23:00",
+        "event": "Replication to the secondary fell behind and failed (approximate time)."
+      },
+      {
+        "at": "2017-01-31 23:30",
+        "event": "While trying to restore replication, an engineer wiped the database directory on the primary. About 300 GB was gone within seconds (approximate time).",
+        "failure": true
+      },
+      {
+        "at": "2017-02-01 17:00",
+        "event": "The database was restored from the 17:20 snapshot, without webhooks."
+      },
+      {
+        "at": "2017-02-01 18:00",
+        "event": "Webhooks were restored and the service was confirmed working (approximate time)."
+      }
+    ],
+    "detection": "The engineer noticed the mistake and stopped the command a second or two after it started.",
+    "contributing_factors": [
+      "The secondary had already been wiped to rebuild replication, so failover was impossible.",
+      "Without WAL archiving, the lagging secondary had to be resynchronised by hand.",
+      "The replication tool waits silently, which the runbooks did not explain.",
+      "Database backups had been failing because they used the wrong PostgreSQL version.",
+      "Emails reporting the backup failures were rejected, so nobody saw them.",
+      "Azure disk snapshots were not enabled for the database servers.",
+      "Nobody owned the backup procedure, so it was not tested.",
+      "The staging copy sat on slow disks, so copying it back took around 18 hours."
+    ],
     "interview": "Set acceptable recovery time and data loss, then prove your backups can meet both by restoring real data.",
     "source": "https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/",
     "sourceLabel": "GitLab blog",
     "source_quote": "",
     "archive_url": "",
     "date_added": "2026-06-23",
-    "verified": false
+    "verified": true
   },
   {
     "id": "circleci-2015-database-overload-build-queue-collapse",
@@ -1015,6 +1496,8 @@
     "trigger": "Rising build demand at peak traffic exposed database contention that prevented builds from being dequeued, and the standard scaling tools had no effect on the growing backlog.",
     "mechanism": "Queued database operations backed up faster than mitigation attempts could isolate the cause, forcing a failover to a new primary to kill stuck operations; once builds were flowing again, a separate bug blocked builds from ever reaching the runnable state, and the built-in failure-backoff throttles misfired and slowed recovery further, requiring engineers to build ad hoc tooling live to manually push builds through in batches.",
     "lesson": "Investing in architecture to reduce a known failure mode isn't enough — also build and rehearse the operational tooling needed to intervene quickly when that failure mode recurs at larger scale.",
+    "cause": "Peak build demand exposed database contention that blocked dequeuing",
+    "duration_minutes": 1020,
     "interview": "Split heavily used data across isolated stores before one shared database becomes the bottleneck. Build outage tools before you need them.",
     "source": "https://status.circleci.com/incidents/8rklh3qqckp1",
     "sourceLabel": "CircleCI Status",
@@ -1029,7 +1512,7 @@
     "company": "CircleCI",
     "title": "When GitHub came back, the queue fell over",
     "year": 2015,
-    "date": "2015-01-01",
+    "date": "2015-07-07",
     "duration": "hours",
     "classes": [
       "thundering-herd",
@@ -1044,6 +1527,7 @@
     "trigger": "GitHub recovered from its own outage, and all the backed-up webhooks and builds hit CircleCI at once.",
     "mechanism": "The recovery surge pushed CircleCI's queue subsystem into a pathological slow state. With throughput near zero, the flood of queued work had nowhere to go.",
     "lesson": "Recovery is a traffic event. The herd that hits you when an upstream comes back can be worse than its going down.",
+    "cause": "GitHub recovered, and its backlog of webhooks and builds arrived at once",
     "interview": "A recovering dependency can create another traffic spike. Limit incoming work so the backlog drains safely.",
     "source": "https://circleci.statuspage.io/incidents/hr0mm9xmm3x6",
     "sourceLabel": "CircleCI status",
@@ -1072,6 +1556,8 @@
     "trigger": "Criminals launched a multi-vector DDoS attack exceeding 20Gbps — combining SYN flood, DNS reflection, ICMP flooding, and NTP amplification — as part of an extortion attempt.",
     "mechanism": "The volumetric attack saturated the network before mitigations were in place; filtering was eventually routed through a single provider but the status page, hosted off-site, also buckled under the surge of concerned users checking it, extending the communication gap.",
     "lesson": "Your status page must be load-tested for outage-level traffic spikes, and incident communication must begin within five minutes of detection — not after internal triage is complete.",
+    "cause": "Multi-vector DDoS above 20 Gbps, launched as an extortion attempt",
+    "duration_minutes": 100,
     "interview": "Status pages must handle the traffic an outage creates. Load-test them before an incident.",
     "source": "https://signalvnoise.com/posts/3729-basecamp-network-attack-postmortem",
     "sourceLabel": "Signal v. Noise (Basecamp blog)",
@@ -1100,6 +1586,7 @@
     "trigger": "Launch-day load caused intermittent latency spikes.",
     "mechanism": "Health-check timeouts were set so low that a brief latency blip made healthy nodes look dead. They were pulled from rotation, concentrating load on the rest, causing more latency — a self-reinforcing removal spiral.",
     "lesson": "Aggressive health checks turn a latency blip into an outage. Set timeouts comfortably above your real tail latency.",
+    "cause": "Launch-day latency spikes tripped health-check timeouts that were set too low",
     "interview": "Use slow-request latency, not the average, when setting health-check limits.",
     "source": "https://www.chef.io/blog/2014/07/10/supermarket-intermittent-unresponsiveness-postmortem",
     "sourceLabel": "Chef blog",
@@ -1131,6 +1618,8 @@
     "trigger": "A Puppet manifest bug caused only the authoritative name server to restart after a firewall and DNS config change, leaving the caching name server querying an IP that was no longer serving DNS.",
     "mechanism": "Caching name server timed out on DNS queries → a triggered deployment attempted to rebuild the zone file via an API call that itself required working DNS → the broken DNS caused the API to return partial data → the zone file was generated with records stripped → mass NXDOMAIN responses; simultaneously the DNS outage caused a process storm on fileservers → memory exhaustion → routing layer back-pressure blocked access to healthy fileservers too.",
     "lesson": "Deployment systems that regenerate critical infrastructure config (like DNS zone files) must validate API responses for completeness before applying them — and must never depend on the very service they are rebuilding.",
+    "cause": "Puppet bug left the caching name server querying a dead DNS address",
+    "duration_minutes": 137,
     "interview": "Recovery tools must not depend on the system they repair. A DNS repair pipeline still needs to work when DNS is down.",
     "source": "https://github.blog/news-insights/the-library/dns-outage-post-mortem/",
     "sourceLabel": "GitHub Blog",
@@ -1160,6 +1649,8 @@
     "trigger": "A peering point shared by two AWS regions PagerDuty treated as independent datacenters degraded, taking both regions offline at once.",
     "mechanism": "PagerDuty had designed for a single datacenter failure across three sites, but two of the three secretly shared a network peering point; when it degraded, both went down together, the dispatch cluster couldn't reach quorum under the resulting latency, and a coordinator misconfiguration slowed recovery further.",
     "lesson": "Redundancy plans must verify physical and network independence between supposedly separate failure domains, not just assume it from provider region boundaries.",
+    "cause": "Peering point shared by two AWS regions degraded, taking both offline",
+    "duration_minutes": 18,
     "interview": "Do not assume cloud regions fail independently. Test that one region can fail without breaking the other.",
     "source": "https://web.archive.org/web/20211019062735/https://www.pagerduty.com/blog/outage-post-mortem-april-13-2013/",
     "sourceLabel": "PagerDuty blog (archived)",
@@ -1190,6 +1681,8 @@
     "trigger": "New SEC-mandated code was deployed to 8 servers — but one server didn't get the update. A repurposed feature flag reactivated 8-year-old dead code (\"Power Peg\") on that machine.",
     "mechanism": "The revived code began firing millions of unintended orders into the market. With no kill switch and ambiguous alerting, it ran unchecked for ~45 minutes before anyone could stop it.",
     "lesson": "Incomplete deploys are landmines. Don't reuse flags, delete dead code, and keep a tested kill switch for anything that touches money.",
+    "cause": "Deploy missed one of 8 servers, where a reused flag revived dead trading code",
+    "duration_minutes": 45,
     "interview": "Detect partial deployments and make repeated deploys safe. Never let an outdated node run different business logic.",
     "source": "https://www.sec.gov/litigation/admin/2013/34-70694.pdf",
     "sourceLabel": "SEC order (34-70694)",
