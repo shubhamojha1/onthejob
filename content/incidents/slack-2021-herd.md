@@ -4,8 +4,8 @@ company: Slack
 title: "The first-Monday thundering herd"
 year: 2021
 date: "2021-01-04"
-duration: "~5h"
-duration_minutes: 300
+duration: "~3 h 45 min"
+duration_minutes: 225
 classes:
   - thundering-herd
   - cascade

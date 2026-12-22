@@ -13,7 +13,7 @@ patterns:
   - single-point-of-failure
   - contention
   - recovery-blocked
-impact: "A near three-day full platform outage over Halloween weekend."
+impact: "A 73-hour outage of the whole platform, which fifty million players use every day."
 cause: "New Consul streaming feature plus unusual load caused write-path contention"
 trigger: "A new streaming feature on the HashiCorp Consul cluster, combined with an unusual load pattern, triggered heavy contention in Consul's write path."
 mechanism: "Consul underpinned service discovery and health for everything. Under contention its performance collapsed; a separate Consul bug then blocked recovery. Because so many services depended on it, the whole platform stayed down for days."

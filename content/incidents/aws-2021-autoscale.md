@@ -4,8 +4,8 @@ company: AWS
 title: "The autoscaler that fought the network"
 year: 2021
 date: "2021-12-07"
-duration: "~5h"
-duration_minutes: 300
+duration: "11 h 10 min"
+duration_minutes: 670
 classes:
   - automation-misfire
   - cascade
