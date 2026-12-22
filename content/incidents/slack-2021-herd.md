@@ -13,10 +13,10 @@ patterns:
   - retry-amplification
   - health-check-flapping
   - slow-autoscaling
-impact: "Widespread connection failures on the first work-Monday of the year, exactly when everyone logged on at once."
+impact: "Slack went down on the first working Monday of the year for about two hours. It then ran slowly, with more errors than usual, until its network recovered."
 cause: "Post-holiday traffic spike arrived before AWS Transit Gateways scaled up"
-trigger: "A return-from-holiday traffic spike hit while Slack's AWS Transit Gateways were still scaling up."
-mechanism: "Network saturation caused packet loss; that tripped health checks, which pulled servers from rotation, concentrating load on fewer machines — a downward spiral. Autoscaling lagged partly because the provisioning service itself was starved."
+trigger: "Traffic jumped after the holidays, and one of the AWS Transit Gateways linking Slack's networks did not scale up fast enough and became overloaded."
+mechanism: "Lost packets made web servers wait longer for their backends until the web tier was saturated. Autoscaling then tried to add 1,200 servers in 14 minutes. That overwhelmed the service that prepares new servers, so most of them could not take traffic."
 lesson: "Demand can outrun autoscaling. Pre-scale for known surges and make health checks resilient to transient loss so they don't amplify the failure."
 timeline:
   - at: "2021-01-04 14:57"
@@ -31,7 +31,7 @@ timeline:
   - at: "2021-01-04 17:15"
     event: "Slack was degraded rather than down (approximate time)."
   - at: "2021-01-04 18:40"
-    event: "Extra Transit Gateway capacity was in place everywhere, and error rates and latency returned to normal."
+    event: "Extra capacity for the Transit Gateways was in place everywhere, and error rates and latency returned to normal."
 detection: "An external monitoring service paged Slack about rising error rates. Slack's own dashboards and alerts failed soon after."
 contributing_factors:
   - "Dashboards and alerting depended on the same Transit Gateways that were overloaded."
@@ -45,5 +45,5 @@ sourceLabel: "Slack Engineering"
 source_quote: ""
 archive_url: ""
 date_added: "2026-06-23"
-verified: false
+verified: true
 ---

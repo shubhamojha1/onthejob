@@ -4,7 +4,7 @@ company: Roblox
 title: "73 hours down via one coordination layer"
 year: 2021
 date: "2021-10-28"
-duration: "73h"
+duration: "73 h"
 duration_minutes: 4380
 classes:
   - resource-exhaustion
@@ -15,9 +15,9 @@ patterns:
   - recovery-blocked
 impact: "A 73-hour outage of the whole platform, which fifty million players use every day."
 cause: "New Consul streaming feature plus unusual load caused write-path contention"
-trigger: "A new streaming feature on the HashiCorp Consul cluster, combined with an unusual load pattern, triggered heavy contention in Consul's write path."
-mechanism: "Consul underpinned service discovery and health for everything. Under contention its performance collapsed; a separate Consul bug then blocked recovery. Because so many services depended on it, the whole platform stayed down for days."
-lesson: "When one coordination layer underpins everything, its failure is total. Know the failure modes of your service-discovery/consensus substrate before you scale onto it."
+trigger: "A new Consul streaming feature met unusually high read and write load, which slowed the cluster that Roblox services use to find each other."
+mechanism: "Writes to Consul were blocked for long periods, so servers struggled to connect to each other. Nomad and Vault relied on the same cluster. A separate flaw in BoltDB, which Consul uses for its logs, kept some cluster leaders slow. Diagnosing two unrelated problems largely explains the long outage."
+lesson: "When one coordination layer supports everything, its failure takes everything down. Learn how your service discovery fails before you rely on it at scale."
 timeline:
   - at: "2021-10-27 22:00"
     event: "Consul streaming was enabled on the traffic routing service, whose node count also grew by 50%."
@@ -51,5 +51,5 @@ sourceLabel: "Roblox blog"
 source_quote: ""
 archive_url: ""
 date_added: "2026-06-23"
-verified: false
+verified: true
 ---

@@ -2,7 +2,6 @@
   "allegro-2018-scaling",
   "anthropic-2025-context-window-routing",
   "aws-2018-seoul-dns-resolver",
-  "aws-2021-autoscale",
   "aws-2023-lambda-frontend-scaling",
   "aws-2024-kinesis-cell-management-shard-storm",
   "basecamp-2014-ddos-extortion",
@@ -11,7 +10,6 @@
   "circleci-2015-database-overload-build-queue-collapse",
   "circleci-2021-backwards-incompatible-schema-change",
   "circleci-github-recovery",
-  "cloudflare-2022-backbone",
   "cloudflare-2025-tenant-api-thundering-herd",
   "cruise-2023-post-collision-pullover",
   "datadog-2020-service-discovery-thundering-herd",
@@ -31,7 +29,5 @@
   "incident-io-2025-aws-outage-cascade",
   "knight-2012-powerpeg",
   "openai-2025-gpt4o-sycophancy",
-  "pagerduty-2013-dual-region-peering-outage",
-  "roblox-2021-consul",
-  "slack-2021-herd"
+  "pagerduty-2013-dual-region-peering-outage"
 ]

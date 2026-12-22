@@ -1,7 +1,7 @@
 ---
 id: cloudflare-2022-backbone
 company: Cloudflare
-title: "A backbone change crushed 19 data centers"
+title: "A routing change took 19 data centers offline"
 year: 2022
 date: "2022-06-21"
 duration: "1 h 15 min"
@@ -9,12 +9,13 @@ duration_minutes: 75
 classes:
   - config-change
   - bad-deploy
+  - dns-bgp
 patterns:
   - routing-change
-impact: "19 of Cloudflare's busiest data centers dropped offline at once, hitting a large share of global traffic."
+impact: "19 of Cloudflare's busiest data centers went offline. They are only 4% of its network, but the outage affected 50% of all requests."
 cause: "Routing-policy change withdrew routes at the busiest data centers"
-trigger: "A routing-policy change made during a long-running project to increase backbone resilience."
-mechanism: "An incorrect change to how traffic was routed withdrew routes and concentrated load, taking the busiest sites down together — ironically, during resilience work."
+trigger: "A change to standardise the BGP information attached to some routes reached Cloudflare's busiest data centers."
+mechanism: "The change reordered a routing policy so that a \"reject\" rule came before the rules for internal routes. Those routes were withdrawn, which cut off direct access to the sites and stopped their servers from reaching customer origins. An internal load balancer failed too, overloading smaller clusters."
 lesson: "A staged rollout only protects you if an early stage includes the riskiest sites. Here the busiest architecture came last, so the first real test was the outage."
 timeline:
   - at: "2022-06-21 03:56"

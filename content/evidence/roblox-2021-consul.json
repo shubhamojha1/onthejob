@@ -1,0 +1,297 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Starting October 28th and fully resolving on October 31st, Roblox experienced a 73-hour outage."
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The outage lasted 73 hours."
+        }
+      ],
+      "derived": {
+        "4380": "73 h in minutes"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Roblox experienced a 73-hour outage"
+        },
+        {
+          "source": "main",
+          "text": "Fifty million players regularly use Roblox every day"
+        },
+        {
+          "source": "main",
+          "text": "which ultimately resulted in a complete system outage"
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Enabling a relatively new streaming feature on Consul under unusually high read and write load led to excessive contention and poor performance."
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Enabling a relatively new streaming feature on Consul under unusually high read and write load led to excessive contention and poor performance."
+        },
+        {
+          "source": "main",
+          "text": "We use Consul for service discovery, health checks, session locking"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This data showed Consul KV writes getting blocked for long periods of time."
+        },
+        {
+          "source": "main",
+          "text": "However, if Consul is unhealthy, servers struggle to connect. Furthermore, Nomad and Vault rely on Consul"
+        },
+        {
+          "source": "main",
+          "text": "our particular load conditions triggered a pathological performance issue in BoltDB"
+        },
+        {
+          "source": "main",
+          "text": "Challenges in diagnosing these two primarily unrelated issues buried deep in the Consul implementation were largely responsible for the extended downtime."
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On October 27th at 14:00, one day before the outage, we enabled this feature on a backend service that is responsible for traffic routing."
+        },
+        {
+          "source": "main",
+          "text": "Several months ago, we enabled a new Consul streaming feature on a subset of our services."
+        },
+        {
+          "source": "main",
+          "text": "we also increased the number of nodes supporting traffic routing by 50%"
+        }
+      ],
+      "derived": {
+        "22:00": "14:00 on October 27, read as PST, + 8 h"
+      }
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On the afternoon of October 28th, Vault performance was degraded and a single Consul server had high CPU load."
+        },
+        {
+          "source": "main",
+          "text": "Initial Detection (10/28 13:37)"
+        },
+        {
+          "source": "main",
+          "text": "At this point players were not impacted."
+        }
+      ],
+      "derived": {
+        "21:37": "13:37 on October 28, read as PST, + 8 h"
+      }
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 16:35, the number of online players dropped to 50% of normal."
+        },
+        {
+          "source": "main",
+          "text": "which ultimately resulted in a complete system outage"
+        }
+      ],
+      "derived": {
+        "00:35": "16:35 on October 28, read as PST, + 8 h"
+      }
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "It was now 04:00. There was clearly something about our load on Consul that was causing problems"
+        },
+        {
+          "source": "main",
+          "text": "The team decided to shut down the entire Consul cluster and reset its state using a snapshot from a few hours before"
+        }
+      ],
+      "derived": {
+        "12:00": "04:00 on October 29, read as PST, + 8 h"
+      }
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "by 02:00 on Oct 30th, Consul was again in an unhealthy state"
+        },
+        {
+          "source": "main",
+          "text": "this time with significantly less load from the Roblox services that depend on it"
+        }
+      ],
+      "derived": {
+        "10:00": "02:00 on October 30, read as PST, + 8 h"
+      }
+    },
+    "timeline.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The config change finished propagating at 15:51, at which time the 50th percentile for Consul KV writes lowered to 300ms."
+        },
+        {
+          "source": "main",
+          "text": "We disabled the streaming feature for all Consul systems, including the traffic routing nodes."
+        },
+        {
+          "source": "main",
+          "text": "The 50th percentile latency on these operations was typically under 300ms but was now 2 seconds."
+        }
+      ],
+      "derived": {
+        "23:51": "15:51 on October 30, read as PST, + 8 h"
+      }
+    },
+    "timeline.6": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 05:00 on October 31, 61 hours since the start of the outage, we had a healthy Consul cluster and a healthy caching system."
+        },
+        {
+          "source": "main",
+          "text": "The team needed to restart these services at correct capacity levels"
+        }
+      ],
+      "derived": {
+        "13:00": "05:00 on October 31, read as PST, + 8 h"
+      }
+    },
+    "timeline.7": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "by 10:00, we were ready to open up to players"
+        },
+        {
+          "source": "main",
+          "text": "This allowed us to let in a certain percentage of randomly selected players"
+        }
+      ],
+      "derived": {
+        "18:00": "10:00 on October 31, read as PST, + 8 h"
+      }
+    },
+    "timeline.8": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 16:45 Sunday, 73 hours after the start of the outage, 100% of players were given access"
+        }
+      ],
+      "derived": {
+        "00:45": "16:45 on October 31, read as PST, + 8 h"
+      }
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Roblox engineers began to investigate. At this point players were not impacted."
+        },
+        {
+          "source": "main",
+          "text": "Vault performance was degraded and a single Consul server had high CPU load"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "A single Consul cluster supporting multiple workloads exacerbated the impact of these issues."
+        },
+        {
+          "source": "main",
+          "text": "the system failed because Consul was a single point of failure"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "our particular load conditions triggered a pathological performance issue in BoltDB"
+        },
+        {
+          "source": "main",
+          "text": "we also saw some leaders exhibiting the same latency problems"
+        },
+        {
+          "source": "main",
+          "text": "Consul uses a popular open-source persistence library named BoltDB to store Raft logs."
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "when Consul was unhealthy, we lacked the telemetry data that would have made it easier for us to figure out what was wrong"
+        }
+      ]
+    },
+    "contributing_factors.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The additional contention on shared resources thus got worse under this architecture."
+        },
+        {
+          "source": "main",
+          "text": "the shift from 64 to 128 CPU Core servers early in the outage might have made the problem worse"
+        }
+      ]
+    },
+    "contributing_factors.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "not iterative attempts to bootstrap a large cluster from scratch"
+        },
+        {
+          "source": "main",
+          "text": "The caching system’s automated deployment tool was built to support incremental adjustments to large scale deployments"
+        }
+      ]
+    }
+  }
+}

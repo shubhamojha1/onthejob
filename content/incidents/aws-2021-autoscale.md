@@ -13,10 +13,10 @@ patterns:
   - feedback-loop
   - retry-storm
   - monitoring-shared-fate
-impact: "A major us-east-1 disruption affecting a long list of AWS services and the customers built on them."
+impact: "Many AWS services in us-east-1 had errors and delays, including new EC2 launches, API Gateway and console logins. Customers relying on them were affected too."
 cause: "Automated scaling triggered a connection surge from internal clients"
-trigger: "Automated scaling activity on the main AWS network provoked unexpected behavior from a large number of internal clients."
-mechanism: "A surge of connection activity overwhelmed networking devices between the internal and main networks. Retries plus the impaired network created a congestion-collapse feedback loop — and monitoring rode the same impaired path, blinding responders."
+trigger: "Automated scaling of a service on the main AWS network triggered unexpected behavior in a large number of clients on the internal network."
+mechanism: "A surge of connections overwhelmed the devices linking the internal and main networks. The delays caused even more connection attempts and retries, which kept the devices congested. Operators also lost real-time monitoring, which made the source harder to find."
 lesson: "Feedback loops between automated clients and the network they depend on cause congestion collapse. Monitoring must not share fate with the thing it monitors."
 timeline:
   - at: "2021-12-07 15:30"
@@ -49,5 +49,5 @@ sourceLabel: "AWS post-event summary"
 source_quote: ""
 archive_url: ""
 date_added: "2026-06-23"
-verified: false
+verified: true
 ---

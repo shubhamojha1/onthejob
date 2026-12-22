@@ -1,0 +1,250 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the service disruption that occurred in the Northern Virginia (US-EAST-1) Region on December 7th, 2021"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 7:30 AM PST, an automated activity to scale capacity of one of the AWS services"
+        },
+        {
+          "source": "main",
+          "text": "the service experienced elevated event delivery latency until 6:40 PM PST as it processed the backlog of events"
+        }
+      ],
+      "derived": {
+        "670": "7:30 AM to 6:40 PM PST"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the networking issues caused impact to a number of AWS Services which in turn impacted customers using these service capabilities"
+        },
+        {
+          "source": "main",
+          "text": "except for launches of new EC2 instances, which recovered by 2:40 PM PST"
+        },
+        {
+          "source": "main",
+          "text": "API Gateway, which is often used to invoke Lambda functions as well as an API management service for customer applications, experienced increased error rates"
+        },
+        {
+          "source": "main",
+          "text": "Customers also experienced login failures to the AWS Console in the impacted region during the event."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This resulted in a large surge of connection activity that overwhelmed the networking devices"
+        },
+        {
+          "source": "main",
+          "text": "triggered an unexpected behavior from a large number of clients inside the internal network"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "an automated activity to scale capacity of one of the AWS services hosted in the main AWS network triggered an unexpected behavior from a large number of clients inside the internal network"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This resulted in a large surge of connection activity that overwhelmed the networking devices between the internal network and the main AWS network"
+        },
+        {
+          "source": "main",
+          "text": "resulting in even more connection attempts and retries. This led to persistent congestion"
+        },
+        {
+          "source": "main",
+          "text": "This congestion immediately impacted the availability of real-time monitoring data for our internal operations teams, which impaired their ability to find the source of congestion and resolve it."
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 7:30 AM PST, an automated activity to scale capacity of one of the AWS services hosted in the main AWS network triggered an unexpected behavior"
+        },
+        {
+          "source": "main",
+          "text": "overwhelmed the networking devices between the internal network and the main AWS network"
+        }
+      ],
+      "derived": {
+        "2": "the internal network and the main AWS network",
+        "15:30": "07:30 on December 7, PST + 8 h"
+      }
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "experienced increased error rates and latencies starting at 7:33 AM PST"
+        },
+        {
+          "source": "main",
+          "text": "the EC2 APIs that customers use to launch new instances"
+        },
+        {
+          "source": "main",
+          "text": "By 1:15 PM PST, as congestion was improving, EC2 API error rates and latencies began to improve"
+        }
+      ],
+      "derived": {
+        "15:33": "07:33 on December 7, PST + 8 h"
+      }
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "By 8:22 AM PST, we were successfully updating the Service Health Dashboard."
+        }
+      ],
+      "derived": {
+        "16:22": "08:22 on December 7, PST + 8 h"
+      }
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 9:28 AM PST, the team completed this work and DNS resolution errors fully recovered."
+        },
+        {
+          "source": "main",
+          "text": "the teams focused on moving the internal DNS traffic away from the congested network paths"
+        },
+        {
+          "source": "main",
+          "text": "did not fully resolve the AWS service impact or eliminate the congestion"
+        }
+      ],
+      "derived": {
+        "17:28": "09:28 on December 7, PST + 8 h"
+      }
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "congestion significantly improved by 1:34 PM PST"
+        }
+      ],
+      "derived": {
+        "21:34": "13:34 on December 7, PST + 8 h"
+      }
+    },
+    "timeline.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "all network devices fully recovered by 2:22 PM PST"
+        }
+      ],
+      "derived": {
+        "22:22": "14:22 on December 7, PST + 8 h"
+      }
+    },
+    "timeline.6": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "except for launches of new EC2 instances, which recovered by 2:40 PM PST"
+        }
+      ],
+      "derived": {
+        "22:40": "14:40 on December 7, PST + 8 h"
+      }
+    },
+    "timeline.7": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The service largely recovered by 4:37 PM PST"
+        },
+        {
+          "source": "main",
+          "text": "API Gateway customers may have continued to experience low levels of errors"
+        }
+      ],
+      "derived": {
+        "00:37": "16:37 on December 7, PST + 8 h"
+      }
+    },
+    "timeline.8": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the service experienced elevated event delivery latency until 6:40 PM PST as it processed the backlog of events"
+        },
+        {
+          "source": "main",
+          "text": "operators disabled event delivery for EventBridge"
+        }
+      ],
+      "derived": {
+        "02:40": "18:40 on December 7, PST + 8 h"
+      }
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "a latent issue prevented these clients from adequately backing off during this event"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This congestion immediately impacted the availability of real-time monitoring data for our internal operations teams"
+        },
+        {
+          "source": "main",
+          "text": "Operators instead relied on logs to understand what was happening"
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "our internal deployment systems, which run in our internal network, were impacted, which further slowed our remediation efforts"
+        }
+      ]
+    },
+    "contributing_factors.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the networking congestion impaired our Service Health Dashboard tooling from appropriately failing over to our standby region"
+        }
+      ]
+    }
+  }
+}
