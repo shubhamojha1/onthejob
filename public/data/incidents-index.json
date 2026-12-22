@@ -608,7 +608,7 @@
     "title": "One customer's config, the whole CDN down",
     "year": 2021,
     "date": "2021-06-08",
-    "duration": "~1h",
+    "duration": "2 h 48 min",
     "classes": [
       "config-change",
       "bad-deploy"
@@ -618,12 +618,55 @@
       "customer-triggered",
       "global-blast-radius"
     ],
-    "impact": "85% of Fastly's network returned errors within a minute — gov.uk, Reddit, Amazon and major news sites went down together.",
+    "impact": "85% of Fastly's network returned errors worldwide. Within 49 minutes, 95% of the network was operating normally again.",
     "trigger": "A valid customer configuration change tripped a latent bug that had been introduced in an earlier software deployment.",
     "mechanism": "The dormant bug only woke when a particular, entirely legitimate customer setting hit it — at which point most of the global network began failing simultaneously.",
     "lesson": "A latent bug can sit quiet until ordinary input you don't control wakes it. That input is part of your test matrix.",
     "cause": "Valid customer configuration change triggered a latent software bug",
-    "duration_minutes": 60,
+    "duration_minutes": 168,
+    "timeline": [
+      {
+        "at": "2021-05-12",
+        "event": "A software deployment began that introduced the bug."
+      },
+      {
+        "at": "2021-06-08 09:47",
+        "event": "Global disruption began.",
+        "failure": true
+      },
+      {
+        "at": "2021-06-08 09:48",
+        "event": "Fastly monitoring identified the disruption."
+      },
+      {
+        "at": "2021-06-08 09:58",
+        "event": "A status post was published."
+      },
+      {
+        "at": "2021-06-08 10:27",
+        "event": "Engineers identified the customer configuration that triggered the bug."
+      },
+      {
+        "at": "2021-06-08 10:36",
+        "event": "Affected services began to recover."
+      },
+      {
+        "at": "2021-06-08 11:00",
+        "event": "Most services had recovered."
+      },
+      {
+        "at": "2021-06-08 12:35",
+        "event": "The incident was mitigated."
+      },
+      {
+        "at": "2021-06-08 17:25",
+        "event": "Deployment of a permanent fix began."
+      }
+    ],
+    "detection": "Fastly monitoring identified the disruption within one minute.",
+    "contributing_factors": [
+      "Quality assurance and testing had not caught the bug."
+    ],
     "interview": "Replay real customer configurations in staging to find bugs that ordinary test inputs miss.",
     "source": "https://www.fastly.com/blog/summary-of-june-8-outage",
     "sourceLabel": "Fastly blog",
@@ -836,12 +879,61 @@
       "removed-safeguard",
       "global-blast-radius"
     ],
-    "impact": "Global 502s across ~10% of the web — Discord, Shopify, and Cloudflare's own dashboard went dark.",
+    "impact": "Sites behind Cloudflare returned 502s worldwide and traffic fell by 80%. Customers could not reach Cloudflare's own dashboard or API.",
     "trigger": "A new WAF managed rule for XSS detection was pushed to every edge server worldwide in a single deploy.",
     "mechanism": "The rule contained a regex with catastrophic backtracking. On every HTTP request it drove CPU to 100% across all edge cores at once. A CPU guard that would have caught it had been removed in an earlier refactor.",
     "lesson": "Config changes need the same staged rollout as code. \"It's just a rule\" is how a global outage starts.",
     "cause": "WAF rule with a backtracking-prone regex was pushed to every edge server at once",
     "duration_minutes": 27,
+    "timeline": [
+      {
+        "at": "2019-07-02 13:31",
+        "event": "An engineer merged the approved rule change."
+      },
+      {
+        "at": "2019-07-02 13:37",
+        "event": "Automated tests passed. They did not check for runaway CPU use."
+      },
+      {
+        "at": "2019-07-02 13:42",
+        "event": "The rule began deploying worldwide and CPU use climbed to nearly 100%.",
+        "failure": true
+      },
+      {
+        "at": "2019-07-02 13:45",
+        "event": "The first page went out, from a synthetic test of the WAF."
+      },
+      {
+        "at": "2019-07-02 14:00",
+        "event": "The WAF was identified as the cause and an attack was ruled out."
+      },
+      {
+        "at": "2019-07-02 14:02",
+        "event": "The team proposed disabling the WAF worldwide."
+      },
+      {
+        "at": "2019-07-02 14:07",
+        "event": "The WAF was disabled worldwide, after delays getting into internal systems."
+      },
+      {
+        "at": "2019-07-02 14:09",
+        "event": "Traffic and CPU returned to expected levels."
+      },
+      {
+        "at": "2019-07-02 14:52",
+        "event": "The WAF was re-enabled worldwide with a fix in place."
+      }
+    ],
+    "detection": "A synthetic test that checks the WAF from outside Cloudflare paged three minutes after the deploy. Alerts for failing end-to-end tests, a global traffic drop and widespread 502 errors followed.",
+    "contributing_factors": [
+      "The regular expression engine had no complexity guarantees.",
+      "The test suite could not identify excessive CPU use.",
+      "The procedure allowed a non-emergency rule change to go global without a staged rollout.",
+      "The rollback plan needed two complete WAF builds, which took too long.",
+      "The first alert for the global traffic drop took too long to fire.",
+      "The outage blocked access to internal systems, and the bypass procedure was not well practised.",
+      "Some reliability engineers had lost access because their credentials had timed out."
+    ],
     "interview": "Roll out rules gradually, and stop the rollout automatically if CPU use or latency jumps.",
     "source": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
     "sourceLabel": "Cloudflare blog",
@@ -962,6 +1054,60 @@
     "lesson": "Automated failover that reacts faster than your network heals can manufacture split-brain. Tune failover to application topology, not just node liveness.",
     "cause": "43-second network partition during optical-equipment maintenance",
     "duration_minutes": 1451,
+    "timeline": [
+      {
+        "at": "2018-10-21 22:52",
+        "event": "Maintenance cut the link between the East Coast hub and data center for 43 seconds. Orchestrator moved database writes to the West Coast.",
+        "failure": true
+      },
+      {
+        "at": "2018-10-21 22:54",
+        "event": "Internal monitoring began alerting on numerous faults."
+      },
+      {
+        "at": "2018-10-21 23:02",
+        "event": "Responders found many database clusters in an unexpected state."
+      },
+      {
+        "at": "2018-10-21 23:07",
+        "event": "Deployments were locked to prevent further changes."
+      },
+      {
+        "at": "2018-10-21 23:19",
+        "event": "Webhook delivery and Pages builds were paused to protect user data."
+      },
+      {
+        "at": "2018-10-22 00:05",
+        "event": "Engineers began planning to restore from backups and resynchronise both sites."
+      },
+      {
+        "at": "2018-10-22 00:41",
+        "event": "Backup restores were under way for all affected clusters."
+      },
+      {
+        "at": "2018-10-22 11:12",
+        "event": "All database primaries were back on the East Coast, but many replicas were hours behind."
+      },
+      {
+        "at": "2018-10-22 16:24",
+        "event": "Replicas were in sync and the original topology was restored."
+      },
+      {
+        "at": "2018-10-22 16:45",
+        "event": "Work began on the backlog of over five million hook events and 80,000 Pages builds."
+      },
+      {
+        "at": "2018-10-22 23:03",
+        "event": "The backlog was cleared and status returned to green."
+      }
+    ],
+    "detection": "Internal monitoring raised alerts two minutes after the partition. Eight minutes later, responders found that the database topology listed only West Coast servers.",
+    "contributing_factors": [
+      "Orchestrator was configured in a way that allowed failover across regions, which the application could not support.",
+      "Applications on the East Coast could not cope with cross-country latency on most database calls.",
+      "Backups were stored remotely, so restoring multiple terabytes took hours.",
+      "Write load rose as Europe and the US started work, slowing replica recovery."
+    ],
     "interview": "During a network split, decide whether consistency or availability matters more, and account for data loss from delayed replication.",
     "source": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/",
     "sourceLabel": "The GitHub Blog",
@@ -976,7 +1122,7 @@
     "title": "A typo took out us-east-1",
     "year": 2017,
     "date": "2017-02-28",
-    "duration": "~4h",
+    "duration": "4 h 17 min",
     "classes": [
       "config-change",
       "cascade"
@@ -986,12 +1132,41 @@
       "slow-restart",
       "status-page-dependency"
     ],
-    "impact": "S3 in us-east-1 down for hours; thousands of dependent sites and services degraded — including AWS's own status dashboard.",
+    "impact": "S3 in us-east-1 was down for hours, disrupting EC2 launches, Lambda and some EBS volumes. AWS could not update its own status dashboard for two hours.",
     "trigger": "While debugging a billing-system slowdown, an engineer ran a playbook command with a mistyped parameter, removing far more capacity than intended.",
     "mechanism": "Two core S3 subsystems (indexing and placement) required a full restart. They hadn't been fully restarted in years and took hours to come back; everything depending on S3 in the region degraded with them.",
     "lesson": "Tooling should refuse to remove capacity below safe thresholds. And your status page must never depend on the thing that's down.",
     "cause": "Mistyped playbook parameter removed far more capacity than intended",
-    "duration_minutes": 240,
+    "duration_minutes": 257,
+    "timeline": [
+      {
+        "at": "2017-02-28 17:37",
+        "event": "A mistyped command removed too many servers, and two core S3 subsystems needed a full restart.",
+        "failure": true
+      },
+      {
+        "at": "2017-02-28 19:37",
+        "event": "AWS could update service statuses on its health dashboard again."
+      },
+      {
+        "at": "2017-02-28 20:26",
+        "event": "The index subsystem began serving GET, LIST and DELETE requests."
+      },
+      {
+        "at": "2017-02-28 21:18",
+        "event": "GET, LIST and DELETE were working normally."
+      },
+      {
+        "at": "2017-02-28 21:54",
+        "event": "The placement subsystem recovered and S3 was operating normally."
+      }
+    ],
+    "contributing_factors": [
+      "The tool allowed too much capacity to be removed too quickly.",
+      "The two subsystems had not been fully restarted in the larger regions for many years.",
+      "After years of growth, restarting and checking metadata took longer than expected.",
+      "The health dashboard's admin console depended on S3."
+    ],
     "interview": "Block destructive commands that cross a safe limit. Keep status reporting separate from the affected system.",
     "source": "https://aws.amazon.com/message/41926/",
     "sourceLabel": "AWS post-event summary",
@@ -1048,10 +1223,48 @@
     ],
     "impact": "~300GB of production database gone; six hours of issues, merge requests and users lost for good.",
     "trigger": "An engineer fighting spam-induced replication lag ran a directory removal against what turned out to be the primary, not the replica.",
-    "mechanism": "The data vanished in seconds. Then the gut-punch: five of five backup and replication methods were broken or untested. A six-hour-old LVM snapshot, taken by luck, was the only thing that saved most of the data.",
+    "mechanism": "The data vanished in seconds. Then the gut-punch: the database backups had been failing silently, disk snapshots were never enabled for the database servers, and the replica had already been wiped. A six-hour-old LVM snapshot, taken by hand for unrelated testing, was the most recent copy left.",
     "lesson": "Backups you've never restored are not backups. The deletion is the famous part; the broken recovery path is the real lesson.",
     "cause": "Engineer deleted a directory on the primary, believing it was the replica",
     "duration_minutes": 1080,
+    "timeline": [
+      {
+        "at": "2017-01-31 17:20",
+        "event": "An engineer took a manual snapshot of the production database for staging tests (approximate time)."
+      },
+      {
+        "at": "2017-01-31 19:00",
+        "event": "Database load rose, blocking many users from commenting (approximate time)."
+      },
+      {
+        "at": "2017-01-31 23:00",
+        "event": "Replication to the secondary fell behind and failed (approximate time)."
+      },
+      {
+        "at": "2017-01-31 23:30",
+        "event": "While trying to restore replication, an engineer wiped the database directory on the primary. About 300 GB was gone within seconds (approximate time).",
+        "failure": true
+      },
+      {
+        "at": "2017-02-01 17:00",
+        "event": "The database was restored from the 17:20 snapshot, without webhooks."
+      },
+      {
+        "at": "2017-02-01 18:00",
+        "event": "Webhooks were restored and the service was confirmed working (approximate time)."
+      }
+    ],
+    "detection": "The engineer noticed the mistake and stopped the command a second or two after it started.",
+    "contributing_factors": [
+      "The secondary had already been wiped to rebuild replication, so failover was impossible.",
+      "Without WAL archiving, the lagging secondary had to be resynchronised by hand.",
+      "The replication tool waits silently, which the runbooks did not explain.",
+      "Database backups had been failing because they used the wrong PostgreSQL version.",
+      "Emails reporting the backup failures were rejected, so nobody saw them.",
+      "Azure disk snapshots were not enabled for the database servers.",
+      "Nobody owned the backup procedure, so it was not tested.",
+      "The staging copy sat on slow disks, so copying it back took around 18 hours."
+    ],
     "interview": "Set acceptable recovery time and data loss, then prove your backups can meet both by restoring real data.",
     "source": "https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/",
     "sourceLabel": "GitLab blog",
