@@ -517,21 +517,61 @@
     "title": "A backbone change crushed 19 data centers",
     "year": 2022,
     "date": "2022-06-21",
-    "duration": "~1.5h",
+    "duration": "1 h 15 min",
     "classes": [
       "config-change",
       "bad-deploy"
     ],
     "patterns": [
-      "routing-change",
-      "no-staged-rollout"
+      "routing-change"
     ],
     "impact": "19 of Cloudflare's busiest data centers dropped offline at once, hitting a large share of global traffic.",
     "trigger": "A routing-policy change made during a long-running project to increase backbone resilience.",
     "mechanism": "An incorrect change to how traffic was routed withdrew routes and concentrated load, taking the busiest sites down together — ironically, during resilience work.",
-    "lesson": "Network and routing changes deserve the same staged rollout and review as application code. The \"resilience project\" is itself a risk window.",
+    "lesson": "A staged rollout only protects you if an early stage includes the riskiest sites. Here the busiest architecture came last, so the first real test was the outage.",
     "cause": "Routing-policy change withdrew routes at the busiest data centers",
-    "duration_minutes": 90,
+    "duration_minutes": 75,
+    "timeline": [
+      {
+        "at": "2022-06-21 03:56",
+        "event": "The change went to its first location without impact, because that site used the older architecture."
+      },
+      {
+        "at": "2022-06-21 06:17",
+        "event": "The change reached the busiest locations, except those on the new architecture."
+      },
+      {
+        "at": "2022-06-21 06:27",
+        "event": "The change reached the new-architecture sites and took 19 data centers offline.",
+        "failure": true
+      },
+      {
+        "at": "2022-06-21 06:32",
+        "event": "An internal incident was declared."
+      },
+      {
+        "at": "2022-06-21 06:51",
+        "event": "Engineers changed one router to confirm the cause."
+      },
+      {
+        "at": "2022-06-21 06:58",
+        "event": "The cause was understood and work on reverting the change began."
+      },
+      {
+        "at": "2022-06-21 07:42",
+        "event": "The last revert finished, delayed by engineers undoing each other's changes."
+      },
+      {
+        "at": "2022-06-21 08:00",
+        "event": "The incident was closed."
+      }
+    ],
+    "contributing_factors": [
+      "The staged rollout did not reach a new-architecture site until its final step.",
+      "The rollout steps were too large to catch the error before it hit every spine.",
+      "The withdrawal made the affected sites harder for engineers to reach.",
+      "Losing the internal load balancer sent smaller compute clusters as much traffic as the largest, overloading them."
+    ],
     "interview": "Network changes need the same safety checks as code. Roll them out gradually and watch for failures.",
     "source": "https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
     "sourceLabel": "Cloudflare blog",
@@ -546,7 +586,7 @@
     "title": "The autoscaler that fought the network",
     "year": 2021,
     "date": "2021-12-07",
-    "duration": "~5h",
+    "duration": "11 h 10 min",
     "classes": [
       "automation-misfire",
       "cascade"
@@ -561,7 +601,52 @@
     "mechanism": "A surge of connection activity overwhelmed networking devices between the internal and main networks. Retries plus the impaired network created a congestion-collapse feedback loop — and monitoring rode the same impaired path, blinding responders.",
     "lesson": "Feedback loops between automated clients and the network they depend on cause congestion collapse. Monitoring must not share fate with the thing it monitors.",
     "cause": "Automated scaling triggered a connection surge from internal clients",
-    "duration_minutes": 300,
+    "duration_minutes": 670,
+    "timeline": [
+      {
+        "at": "2021-12-07 15:30",
+        "event": "Automated scaling set off a surge of connections that overwhelmed the devices linking two AWS networks.",
+        "failure": true
+      },
+      {
+        "at": "2021-12-07 15:33",
+        "event": "EC2 API errors and latency began to rise."
+      },
+      {
+        "at": "2021-12-07 16:22",
+        "event": "AWS was able to update its health dashboard."
+      },
+      {
+        "at": "2021-12-07 17:28",
+        "event": "Internal DNS traffic was moved off the congested path. DNS errors ended, but the congestion did not."
+      },
+      {
+        "at": "2021-12-07 21:34",
+        "event": "Congestion had improved significantly."
+      },
+      {
+        "at": "2021-12-07 22:22",
+        "event": "All network devices had recovered."
+      },
+      {
+        "at": "2021-12-07 22:40",
+        "event": "New EC2 instance launches had recovered."
+      },
+      {
+        "at": "2021-12-08 00:37",
+        "event": "API Gateway had largely recovered."
+      },
+      {
+        "at": "2021-12-08 02:40",
+        "event": "EventBridge finished working through its backlog of delayed events."
+      }
+    ],
+    "contributing_factors": [
+      "A latent issue stopped internal clients from backing off as designed.",
+      "Congestion cut off real-time monitoring, so operators had to work from logs.",
+      "Internal deployment systems were affected too, which slowed the fix.",
+      "The health dashboard could not fail over to its standby region properly."
+    ],
     "interview": "Retries can deepen an overload. Wait longer between attempts, spread them out, and keep monitoring available during the outage.",
     "source": "https://aws.amazon.com/message/12721/",
     "sourceLabel": "AWS post-event summary",
@@ -713,7 +798,7 @@
     "title": "The day Facebook deleted itself from the internet",
     "year": 2021,
     "date": "2021-10-04",
-    "duration": "~6h",
+    "duration": "not stated",
     "classes": [
       "dns-bgp",
       "dependency"
@@ -723,14 +808,20 @@
       "circular-dependency",
       "internal-tools-down"
     ],
-    "impact": "Facebook, Instagram, WhatsApp gone globally for ~6 hours. Internal tools, badge access and conference systems were down too, slowing recovery.",
+    "impact": "Facebook's apps and services went offline worldwide. Many internal tools failed too, and engineers had to travel to the data centers to fix it.",
     "trigger": "A routine backbone-maintenance command, meant to assess capacity, accidentally severed all backbone connections between data centers.",
     "mechanism": "Meta's DNS servers withdrew their BGP routes when they lost backbone reachability — a designed safety reflex. With DNS unreachable, every property vanished, and the very tools needed to fix it were on the network that was down.",
     "lesson": "A safety mechanism reacting to a bigger failure can amplify it. Watch for circular dependencies where the tools to fix an outage are taken out by it.",
     "cause": "Maintenance command cut all backbone connections between data centers",
-    "duration_minutes": 360,
+    "contributing_factors": [
+      "A bug in the audit tool let the faulty command through.",
+      "Both primary and backup network access were down, so engineers had to go to the data centers.",
+      "Losing DNS broke many of the internal tools used to investigate outages.",
+      "Physical security made it slow to reach and modify the hardware.",
+      "Services had to return gradually, because a sudden surge could have caused new crashes."
+    ],
     "interview": "Treat DNS and network routing as critical dependencies. Keep recovery tools available when the production network is down.",
-    "source": "https://engineering.fb.com/2021/10/04/networking-traffic/outage/",
+    "source": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/",
     "sourceLabel": "Engineering at Meta",
     "source_quote": "",
     "archive_url": "",
@@ -753,12 +844,59 @@
       "contention",
       "recovery-blocked"
     ],
-    "impact": "A near three-day full platform outage over Halloween weekend.",
+    "impact": "A 73-hour outage of the whole platform, which fifty million players use every day.",
     "trigger": "A new streaming feature on the HashiCorp Consul cluster, combined with an unusual load pattern, triggered heavy contention in Consul's write path.",
     "mechanism": "Consul underpinned service discovery and health for everything. Under contention its performance collapsed; a separate Consul bug then blocked recovery. Because so many services depended on it, the whole platform stayed down for days.",
     "lesson": "When one coordination layer underpins everything, its failure is total. Know the failure modes of your service-discovery/consensus substrate before you scale onto it.",
     "cause": "New Consul streaming feature plus unusual load caused write-path contention",
     "duration_minutes": 4380,
+    "timeline": [
+      {
+        "at": "2021-10-27 22:00",
+        "event": "Consul streaming was enabled on the traffic routing service, whose node count also grew by 50%."
+      },
+      {
+        "at": "2021-10-28 21:37",
+        "event": "Engineers began investigating slow Vault performance and high CPU on one Consul server. Players were not yet affected."
+      },
+      {
+        "at": "2021-10-29 00:35",
+        "event": "Online players fell to half the normal level, and a complete outage followed.",
+        "failure": true
+      },
+      {
+        "at": "2021-10-29 12:00",
+        "event": "A reset of Consul from a snapshot had failed to fix the problem."
+      },
+      {
+        "at": "2021-10-30 10:00",
+        "event": "A second recovery attempt failed, despite much less load on Consul."
+      },
+      {
+        "at": "2021-10-30 23:51",
+        "event": "Streaming was disabled everywhere and Consul write latency returned to normal."
+      },
+      {
+        "at": "2021-10-31 13:00",
+        "event": "Consul and the caching system were healthy, and remaining services began restarting."
+      },
+      {
+        "at": "2021-10-31 18:00",
+        "event": "Players began to be let back in gradually."
+      },
+      {
+        "at": "2021-11-01 00:45",
+        "event": "All players had access again."
+      }
+    ],
+    "detection": "Engineers saw degraded Vault performance and high CPU on a single Consul server before players were affected.",
+    "contributing_factors": [
+      "One Consul cluster supported many workloads, making it a single point of failure.",
+      "A performance flaw in BoltDB, the log store inside Consul, made some cluster leaders slow.",
+      "Monitoring depended on Consul, so key data was missing during diagnosis.",
+      "Moving to servers with more cores made the contention worse.",
+      "The cache deployment tool was not built to start a large cluster from scratch."
+    ],
     "interview": "Service discovery can become a single point of failure. Isolate it and test what happens when it goes down.",
     "source": "https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/",
     "sourceLabel": "Roblox blog",
@@ -773,7 +911,7 @@
     "title": "The first-Monday thundering herd",
     "year": 2021,
     "date": "2021-01-04",
-    "duration": "~5h",
+    "duration": "~3 h 45 min",
     "classes": [
       "thundering-herd",
       "cascade"
@@ -788,7 +926,42 @@
     "mechanism": "Network saturation caused packet loss; that tripped health checks, which pulled servers from rotation, concentrating load on fewer machines — a downward spiral. Autoscaling lagged partly because the provisioning service itself was starved.",
     "lesson": "Demand can outrun autoscaling. Pre-scale for known surges and make health checks resilient to transient loss so they don't amplify the failure.",
     "cause": "Post-holiday traffic spike arrived before AWS Transit Gateways scaled up",
-    "duration_minutes": 300,
+    "duration_minutes": 225,
+    "timeline": [
+      {
+        "at": "2021-01-04 14:57",
+        "event": "Slack was still up, but only 99% of messages were being sent successfully."
+      },
+      {
+        "at": "2021-01-04 15:00",
+        "event": "The hourly traffic peak met a degraded network and saturated the web tier. Slack became unavailable.",
+        "failure": true
+      },
+      {
+        "at": "2021-01-04 15:01",
+        "event": "Autoscaling began trying to add 1,200 web servers over 14 minutes."
+      },
+      {
+        "at": "2021-01-04 16:15",
+        "event": "The provisioning service was working again and healthy servers began to join (approximate time)."
+      },
+      {
+        "at": "2021-01-04 17:15",
+        "event": "Slack was degraded rather than down (approximate time)."
+      },
+      {
+        "at": "2021-01-04 18:40",
+        "event": "Extra Transit Gateway capacity was in place everywhere, and error rates and latency returned to normal."
+      }
+    ],
+    "detection": "An external monitoring service paged Slack about rising error rates. Slack's own dashboards and alerts failed soon after.",
+    "contributing_factors": [
+      "Dashboards and alerting depended on the same Transit Gateways that were overloaded.",
+      "Waiting threads lowered CPU use, so autoscaling first removed web servers.",
+      "The provisioning service hit its open files limit and an AWS quota.",
+      "Half-provisioned servers used up the autoscaling group's size limit.",
+      "Client caches were cold after the holidays, so each client pulled more data than usual."
+    ],
     "interview": "Prepare capacity for predictable spikes. Make health checks tolerate brief network failures so they do not remove healthy servers.",
     "source": "https://slack.engineering/slacks-outage-on-january-4th-2021/",
     "sourceLabel": "Slack Engineering",
