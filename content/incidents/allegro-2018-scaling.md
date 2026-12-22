@@ -12,6 +12,7 @@ patterns:
   - scaling-misconfig
   - known-traffic-event
 impact: "Poland's largest e-commerce site went down at the moment a campaign was driving peak traffic."
+cause: "Marketing push spiked traffic; a resource misconfiguration blocked new instances"
 trigger: "A marketing push caused a sudden traffic spike."
 mechanism: "A misconfiguration in cluster resource management stopped new service instances from starting — so even with free hardware available, the platform couldn't scale to meet demand and fell over."
 lesson: "Capacity you can't actually schedule isn't capacity. Test that autoscaling can really claim idle resources under real load."

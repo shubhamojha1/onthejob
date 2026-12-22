@@ -18,6 +18,7 @@ impact: >-
   Multiple customer organizations saw their incident identifiers jump by up to
   32 (e.g. from #INC-20 to #INC-52), eroding trust in the numbering system,
   though no data was lost or misattributed.
+cause: "Promoted follower carried sequence values up to 32 ahead of the old primary"
 trigger: >-
   A routine database upgrade that spun up a follower node and promoted it to
   primary — the follower was carrying Postgres sequence values up to 32 ahead of

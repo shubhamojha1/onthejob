@@ -5,6 +5,7 @@ title: Primary key overflow on events table forces read-only mode
 year: 2018
 date: '2018-11-09'
 duration: ~5 h
+duration_minutes: 300
 classes:
   - resource-exhaustion
 patterns:
@@ -15,6 +16,7 @@ impact: >-
   Basecamp 3 was fully read-only for almost five hours, blocking all writes
   across the product — no new messages, todos, files, or edits — while reads
   continued to work.
+cause: "Events table primary key hit the 32-bit integer limit"
 trigger: >-
   The primary key on Basecamp's shared events table, which logs nearly every
   user action, hit the 32-bit integer ceiling of 2,147,483,647 and could no

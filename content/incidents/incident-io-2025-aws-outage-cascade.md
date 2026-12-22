@@ -5,6 +5,7 @@ title: AWS us-east-1 outage cascaded through four hidden third-party dependencie
 year: 2025
 date: '2025-10-20'
 duration: '~10h 30min (07:11–17:37 UTC, multiple services)'
+duration_minutes: 626
 classes:
   - dependency
   - cascade
@@ -20,6 +21,7 @@ impact: >-
   offline for ~5 hours, and the deployment pipeline was blocked — all driven by
   AWS us-east-1 dependency propagation through their telecom provider, auth
   provider, transcription provider, and Docker Hub.
+cause: "AWS us-east-1 outage took down the telecom provider for on-call alerts"
 trigger: >-
   AWS us-east-1 experienced a major outage at 07:11 UTC, taking down the telecom
   provider incident.io relied on for SMS and phone call delivery of on-call

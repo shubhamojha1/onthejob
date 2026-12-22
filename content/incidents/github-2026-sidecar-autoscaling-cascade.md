@@ -5,6 +5,7 @@ title: Sidecar autoscaling failure cascades across GitHub
 year: 2026
 date: '2026-08-17'
 duration: 7 h 47 min
+duration_minutes: 467
 classes:
   - resource-exhaustion
   - cascade
@@ -16,6 +17,7 @@ impact: >-
   During a worldwide disruption of GitHub's collaboration, automation, and
   authentication services, roughly one in five web or API requests failed at
   peak, along with about half of archive and raw-file downloads.
+cause: "Traffic peak hit an Istio sidecar limit that autoscaling did not react to"
 trigger: >-
   A new traffic peak saturated Central US load balancers after an Istio sidecar
   hit its concurrency limit and an autoscaling policy failed to react to the

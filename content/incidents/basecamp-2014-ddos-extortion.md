@@ -5,6 +5,7 @@ title: Extortion DDoS took Basecamp down for 45 minutes
 year: 2014
 date: '2014-03-24'
 duration: 1 h 40 min (45 min fully down)
+duration_minutes: 100
 classes:
   - resource-exhaustion
   - dependency
@@ -16,6 +17,7 @@ impact: >-
   Basecamp and its sibling services were fully unreachable for 45 minutes and
   intermittently degraded for nearly two hours, affecting all customers on a
   Monday morning.
+cause: "Multi-vector DDoS above 20 Gbps, launched as an extortion attempt"
 trigger: >-
   Criminals launched a multi-vector DDoS attack exceeding 20Gbps — combining SYN
   flood, DNS reflection, ICMP flooding, and NTP amplification — as part of an

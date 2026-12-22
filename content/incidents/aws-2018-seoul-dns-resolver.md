@@ -5,6 +5,7 @@ title: Config change killed Seoul region DNS for 84 minutes
 year: 2018
 date: '2018-11-22'
 duration: 1 h 24 min
+duration_minutes: 84
 classes:
   - config-change
   - dns-bgp
@@ -16,6 +17,7 @@ patterns:
 impact: >-
   EC2 instances in the AWS AP-NORTHEAST-2 (Seoul) region were unable to resolve
   DNS for 84 minutes, affecting all customers running workloads in that region.
+cause: "DNS config update removed the minimum healthy hosts setting"
 trigger: >-
   A configuration update to the EC2 DNS resolver fleet incorrectly removed the
   setting specifying the minimum number of healthy hosts, causing the system to

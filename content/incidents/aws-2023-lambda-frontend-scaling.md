@@ -5,6 +5,7 @@ title: Lambda Frontend Scaling Bug Breaks US-EAST-1
 year: 2023
 date: '2023-06-13'
 duration: 3h 48m
+duration_minutes: 228
 classes:
   - cascade
   - resource-exhaustion
@@ -19,6 +20,7 @@ impact: >-
   in one cell of US-EAST-1 for nearly four hours, causing elevated errors and
   latency across STS, Management Console, EKS cluster provisioning, Connect, and
   EventBridge.
+cause: "Frontend auto-scaled past a new capacity threshold and hit a dormant bug"
 trigger: >-
   The Lambda Frontend fleet auto-scaled past a capacity threshold in a single
   cell that had never been reached before, exposing a dormant software defect.

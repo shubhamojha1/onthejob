@@ -5,6 +5,7 @@ title: "73 hours down via one coordination layer"
 year: 2021
 date: "2021-10-28"
 duration: "73h"
+duration_minutes: 4380
 classes:
   - resource-exhaustion
   - cascade
@@ -13,6 +14,7 @@ patterns:
   - contention
   - recovery-blocked
 impact: "A near three-day full platform outage over Halloween weekend."
+cause: "New Consul streaming feature plus unusual load caused write-path contention"
 trigger: "A new streaming feature on the HashiCorp Consul cluster, combined with an unusual load pattern, triggered heavy contention in Consul's write path."
 mechanism: "Consul underpinned service discovery and health for everything. Under contention its performance collapsed; a separate Consul bug then blocked recovery. Because so many services depended on it, the whole platform stayed down for days."
 lesson: "When one coordination layer underpins everything, its failure is total. Know the failure modes of your service-discovery/consensus substrate before you scale onto it."

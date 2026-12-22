@@ -5,6 +5,7 @@ title: "The regex that ate every CPU"
 year: 2019
 date: "2019-07-02"
 duration: "27 min"
+duration_minutes: 27
 classes:
   - config-change
   - resource-exhaustion
@@ -13,6 +14,7 @@ patterns:
   - removed-safeguard
   - global-blast-radius
 impact: "Global 502s across ~10% of the web — Discord, Shopify, and Cloudflare's own dashboard went dark."
+cause: "WAF rule with a backtracking-prone regex was pushed to every edge server at once"
 trigger: "A new WAF managed rule for XSS detection was pushed to every edge server worldwide in a single deploy."
 mechanism: "The rule contained a regex with catastrophic backtracking. On every HTTP request it drove CPU to 100% across all edge cores at once. A CPU guard that would have caught it had been removed in an earlier refactor."
 lesson: "Config changes need the same staged rollout as code. \"It's just a rule\" is how a global outage starts."

@@ -5,6 +5,7 @@ title: Dashboard bug overwhelmed auth API for 75 minutes
 year: 2025
 date: '2025-09-12'
 duration: ~1 h 15 min (two impact windows)
+duration_minutes: 75
 classes:
   - thundering-herd
   - cascade
@@ -18,6 +19,7 @@ impact: >-
   Cloudflare's dashboard was fully unavailable and its APIs experienced two
   separate periods of severe degradation for roughly 75 minutes, affecting all
   customers attempting to make configuration changes.
+cause: "Dashboard bug flooded the Tenant Service with calls during a deployment"
 trigger: >-
   A dashboard release containing a React useEffect bug — an object in the
   dependency array was recreated on every render, causing the hook to fire an

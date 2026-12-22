@@ -5,6 +5,7 @@ title: Unnecessary Slack transactions starved database connection pool
 year: 2023
 date: '2023-02-01'
 duration: ~2 weeks of intermittent timeouts
+duration_minutes: 20160
 classes:
   - resource-exhaustion
 patterns:
@@ -17,6 +18,7 @@ impact: >-
   incident.io's API experienced intermittent 20-second timeouts over two weeks
   in early 2023, causing customers to see request failures whenever connection
   pool slots were fully occupied.
+cause: "Each Slack modal submission held a database connection for the whole request"
 trigger: >-
   Every submission of a Slack modal (the /inc slash command confirmation) was
   silently opening a database transaction for the full duration of the request,

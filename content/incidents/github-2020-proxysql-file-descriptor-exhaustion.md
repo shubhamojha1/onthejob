@@ -5,6 +5,7 @@ title: ProxySQL file descriptor limit silently capped by system process manager
 year: 2020
 date: '2020-02-19'
 duration: 8h 14min total across 4 events (Feb 19–27)
+duration_minutes: 494
 classes:
   - resource-exhaustion
   - config-change
@@ -18,6 +19,7 @@ impact: >-
   GitHub.com experienced degraded service for a combined 8 hours 14 minutes
   across four events in late February 2020, with stalled writes on the mysql1
   cluster affecting all authentication and core services that depended on it.
+cause: "Heavy query hit the primary and overloaded ProxySQL past its connection limit"
 trigger: >-
   An unexpectedly resource-intensive query was routed to the mysql1 master
   instead of the read replica pool, spiking load on ProxySQL beyond its

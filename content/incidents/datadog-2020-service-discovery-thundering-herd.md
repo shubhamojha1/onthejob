@@ -5,6 +5,7 @@ title: Service discovery collapse took down all systems for 10 hours
 year: 2020
 date: '2020-09-24'
 duration: ~10 h
+duration_minutes: 600
 classes:
   - thundering-herd
   - cascade
@@ -18,6 +19,7 @@ impact: >-
   The US region of Datadog was degraded for roughly 10 hours on September 24–25,
   2020, with the web tier hitting 60–90% error rates, leaving customers unable
   to reliably access dashboards, alerts, APM, or infrastructure monitoring.
+cause: "Cluster recycling set off a DNS query flood from a misconfigured intake cluster"
 trigger: >-
   A routine recycling of a small latency-measuring cluster caused its service
   discovery entries to disappear, prompting the intake cluster — which had been

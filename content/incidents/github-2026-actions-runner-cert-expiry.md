@@ -5,6 +5,7 @@ title: Expired internal SSL cert breaks Actions runner connectivity
 year: 2026
 date: '2026-07-19'
 duration: 4 h 50 min
+duration_minutes: 290
 classes:
   - dependency
   - thundering-herd
@@ -20,6 +21,7 @@ impact: >-
   nearly 5 hours, delaying or failing workflow jobs, while the resulting
   reconnection surge briefly degraded API Requests, Issues, and Pages with added
   latency and elevated error rates.
+cause: "Internal SSL certificate for runner connectivity expired"
 trigger: >-
   An SSL certificate used by a subset of internal services responsible for
   runner connectivity expired because of a lapse in certificate lifecycle

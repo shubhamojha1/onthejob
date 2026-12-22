@@ -5,6 +5,7 @@ title: Database Migration Cascades Into Site-Wide DNS Outage
 year: 2024
 date: '2024-10-11'
 duration: 19 h 12 min
+duration_minutes: 1152
 classes:
   - dns-bgp
   - cascade
@@ -19,6 +20,7 @@ impact: >-
   A single-site DNS outage degraded IDE code completions for 4% of Copilot
   users, delayed 25% of Actions workflows by over 5 minutes, and caused a
   complete code search outage for roughly 4 hours.
+cause: "Database migration stopped one site's DNS from resolving lookups"
 trigger: >-
   A database migration at one of GitHub's sites caused the local DNS
   infrastructure to stop resolving lookups.
