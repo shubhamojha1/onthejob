@@ -26,6 +26,15 @@ test('AI incidents use the same schema as the rest of the archive', () => {
   assert.equal(IncidentSchema.safeParse(valid).success, true)
 })
 
+test('links must be https, so a script can never become one', () => {
+  for (const url of ['javascript:alert(1)', 'javascript://blog.cloudflare.com/%0Aalert(1)', 'http://example.com/a']) {
+    const second_source = { url, label: 'Other', note: 'Measurements' }
+    assert.equal(IncidentSchema.safeParse({ ...valid, source: url }).success, false)
+    assert.equal(IncidentSchema.safeParse({ ...valid, archive_url: url }).success, false)
+    assert.equal(IncidentSchema.safeParse({ ...valid, second_source }).success, false)
+  }
+})
+
 test('incident dates reject impossible calendar dates', () => {
   const result = IncidentSchema.safeParse({ ...valid, date_added: '2026-02-30' })
   assert.equal(result.success, false)

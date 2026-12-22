@@ -56,6 +56,9 @@ function uniqueValues<T extends z.ZodTypeAny>(schema: T, label: string, maximum:
   )
 }
 
+// These become links, and url() alone would accept "javascript:".
+const httpsUrl = z.string().url().refine(url => url.startsWith('https://'), 'must start with https://')
+
 export const IncidentSchema = z.object({
   id:          z.string().regex(/^[a-z0-9-]+$/, 'id must be lowercase kebab-case'),
   company:     z.string().min(1),
@@ -78,17 +81,17 @@ export const IncidentSchema = z.object({
   // A concise talking point for system design interviews. Voice is guided at
   // extraction time; the schema validates content shape, not English grammar.
   interview:   z.string().min(1),
-  source:      z.string().url(),
+  source:      httpsUrl,
   sourceLabel: z.string().min(1),
   // An authentic second source, for facts the main one leaves out. The note says what it is.
   second_source: z.object({
-    url:   z.string().url(),
+    url:   httpsUrl,
     label: z.string().min(1),
     note:  z.string().min(1),
   }).strict().optional(),
   // Provenance — populated by scripts/archive.ts or on human review
   source_quote:  z.string().optional(),
-  archive_url:   z.union([z.string().url(), z.literal('')]).optional(),
+  archive_url:   z.union([httpsUrl, z.literal('')]).optional(),
   date_added:    calendarDate,
   last_verified: calendarDate.optional(),
   verified:      z.boolean(),

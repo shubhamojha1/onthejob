@@ -26,7 +26,10 @@ jobs:
       - name: Type-check
         run: npm run typecheck
 
-      - name: Validate schema + build index
+      - name: Validate incidents and their evidence
+        run: npm run validate
+
+      - name: Build index
         run: npm run prebuild
 
       - name: Link check

@@ -1,6 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { withQueueRecoveryBeforePolling } from './statuspage-worker.js'
+import { IngestError } from './ingest-core.js'
+import { isContentFailure, withQueueRecoveryBeforePolling } from './statuspage-worker.js'
+
+test('a failed check is remembered, but a network error is retried', () => {
+  assert.equal(isContentFailure(new IngestError('evidence', 'no quote')), true)
+  assert.equal(isContentFailure(new IngestError('fetch', 'timeout')), false)
+  assert.equal(isContentFailure(new Error('socket closed')), false)
+})
 
 test('replays a pending queue status before polling on the next run', async () => {
   const calls: string[] = []

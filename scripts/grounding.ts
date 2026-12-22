@@ -10,8 +10,7 @@
  *   root-cause-support  LLM verifier confirms trigger+mechanism with a verbatim
  *                       evidence sentence (skipped with --no-llm)
  *
- * A failed report never blocks the PR — it flags it (grounding-failed label +
- * report table in the PR body) so a human reviews before merging.
+ * A failed report stops the incident from being added.
  *
  * Standalone: npm run ground -- <content/incidents/foo.md> [source-url]
  *   (re-checks an existing entry; fetches its `source` URL unless one is given)

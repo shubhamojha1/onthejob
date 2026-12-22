@@ -104,7 +104,8 @@ only then.
 3. Evidence files for the ten incidents already reviewed.
 4. The remaining 31 in batches of five, each reviewed by the user.
 5. The checks become required for every incident in `npm run check`. Until then,
-   incidents without an evidence file are counted and reported, not failed.
+   the incidents listed in `content/evidence-waiting.json` are counted, not
+   failed. That list only shrinks, and new incidents cannot use it.
 
 Step 2 edits `scripts/ingest-core.ts`, so the user's open changes there must be
 committed first.

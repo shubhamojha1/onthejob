@@ -17,17 +17,23 @@ fences, no explanation — the response must be parseable by `JSON.parse()` with
   "title":       "<Short, memorable incident title — 4–10 words>",
   "year":        <4-digit integer — year the incident occurred>,
   "date":        "<YYYY-MM-DD — incident start date>",
-  "duration":    "<Human string, e.g. '27 min' or '~4 h' or '18 h'>",
+  "duration_minutes": <number of minutes users were affected; omit if the source does not support one>,
+  "duration_approximate": <true if the source is approximate>,
   "classes":     ["<class>"],
   "patterns":    ["<pattern>"],
-  "impact":      "<One sentence on blast radius — what broke, who was affected, rough scale>",
+  "impact":      "<What broke, who was affected, rough scale>",
+  "cause":       "<One line for the incident table>",
   "trigger":     "<The immediate event that initiated the incident>",
   "mechanism":   "<How the failure propagated — cause → effect → effect>",
+  "timeline":    [{"at": "<YYYY-MM-DD HH:MM in UTC, or YYYY-MM-DD>", "event": "<what happened>", "failure": <true only for the moment it failed>}],
+  "detection":   "<How it was noticed; omit if the source does not say>",
+  "contributing_factors": ["<what made it possible, worse or longer>"],
   "lesson":      "<The single most transferable engineering insight from this incident>",
   "interview":   "<A plain-language interview takeaway: one principle and one concrete safeguard>",
   "source":      "<canonical URL — use the URL provided, do not change it>",
   "sourceLabel": "<Human-readable label, e.g. 'Cloudflare blog' or 'AWS post-event summary'>",
   "source_quote": "<One sentence quoted verbatim from the postmortem that grounds the extraction>",
+  "claims":      {"<field>": {"quotes": [{"source": "main", "text": "<verbatim>"}], "derived": {"<figure>": "<how>"}}},
   "tweet":       "<Standalone tweet, <=280 chars, announcing this incident writeup>",
   "confidence":  "high" | "medium" | "low"
 }
@@ -54,7 +60,29 @@ fences, no explanation — the response must be parseable by `JSON.parse()` with
 Reuse the established vocabulary where it fits; do not restate a failure class, domain, impact,
 trigger, or remedy as a pattern. Introduce a new pattern only when no existing term is accurate.
 
-**impact** — one sentence, no longer. Focus on scope (global / regional / partial), what was
+**Never infer.** Leave out any fact the source does not state. An empty optional field is
+correct; a guessed one is a failure. The checks below run by script, and any failure rejects
+the whole incident.
+
+**Limits** — title 60 characters; cause 90, one line, no final full stop; impact 200 and at
+most two sentences; trigger 200; mechanism 400; lesson 250; interview 200; detection 250; each
+timeline event at most two sentences; each contributing factor one sentence of at most 120.
+Plain words and past tense. No dramatic phrasing.
+
+**claims** — evidence for `date`, `duration_minutes`, `impact`, `cause`, `trigger`, `mechanism`,
+`detection`, and every `timeline.0`, `timeline.1`, `contributing_factors.0` and so on. Each has
+one or more quotes copied word for word, of at most two sentences each. Every number, clock
+time, product and company name in the value must appear in its quotes. If you worked one out,
+such as a timezone conversion or a length of time, add it to `derived`, for example
+`{"17:37": "9:37 AM PST + 8 h"}` or `{"257": "9:37 AM to 1:54 PM PST"}`.
+
+**duration_minutes** — the full time users were affected, not only the vendor's own window.
+
+**timeline** — in time order, in UTC. Convert only when the source names the timezone. Put
+"(approximate time)" in the event when the source says "around". Use clock times here only, not
+in the other fields. Omit the timeline if the source gives no dates or times.
+
+**impact** — focus on scope (global / regional / partial), what was
 unavailable, and rough magnitude (% of users, dollar figure, duration mentioned in lede).
 
 **trigger** — the proximate cause: the specific action or event that kicked things off.
@@ -84,7 +112,7 @@ the company and what broke, land on the one interesting mechanism or lesson. Pla
 
 ## Copyright rule — NON-NEGOTIABLE
 
-Every field except `source`, `sourceLabel`, and `source_quote` MUST be written entirely in
+Every field except `source`, `sourceLabel`, `source_quote` and the quotes in `claims` MUST be written entirely in
 your own words. Do not copy sentences from the article. `source_quote` is the only field
 that may reproduce text from the source, and it must be one sentence only. Rewrite,
 summarise, and synthesise. Never reproduce article paragraphs.

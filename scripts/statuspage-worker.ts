@@ -40,7 +40,6 @@ import {
   markQueueRejected,
   run,
   saveToArchive,
-  validateIncident,
   writeIncidentFile,
 } from './ingest-core.js'
 import { verifyGrounding } from './grounding.js'
@@ -54,6 +53,10 @@ import {
 
 const SOURCES_FILE = resolve(ROOT, 'content/statuspage-sources.json')
 const PENDING_QUEUE_STATUS_FILE = resolve(homedir(), '.systemsfailed-pending-queue-status.json')
+
+// Status-page incidents that failed the checks. They have no queue row or PR to
+// stop a retry, and each retry spends model calls. Delete the file to try again.
+const BLOCKED_FILE = resolve(homedir(), '.systemsfailed-blocked.json')
 
 const DRY_RUN = process.argv.includes('--dry-run')
 const maxArg  = process.argv.indexOf('--max')
@@ -128,10 +131,20 @@ function urlsInOpenPrs(): string[] {
   }
 }
 
+function readBlocked(): string[] {
+  return existsSync(BLOCKED_FILE) ? JSON.parse(readFileSync(BLOCKED_FILE, 'utf-8')) : []
+}
+
+/** Only failures of the content itself; a network or git error is worth retrying. */
+export function isContentFailure(error: unknown): boolean {
+  return error instanceof IngestError && ['extract', 'validate', 'duplicate', 'evidence', 'grounding'].includes(error.stage)
+}
+
 function buildSeenSet(): Set<string> {
   const seen = new Set<string>()
   for (const u of loadExistingSourceUrls()) if (u) seen.add(normalizeUrl(u))
   for (const u of urlsInOpenPrs()) seen.add(normalizeUrl(u))
+  for (const u of readBlocked()) seen.add(normalizeUrl(u))
   if (existsSync(QUEUE_FILE)) {
     const queue: Candidate[] = JSON.parse(readFileSync(QUEUE_FILE, 'utf-8'))
     for (const c of queue) if (c.status !== 'new') seen.add(normalizeUrl(c.url))
@@ -400,21 +413,20 @@ async function ingestOne(item: WorkItem): Promise<void> {
   }
 
   console.log(`  extracting via ${backend} ...`)
-  const { extracted, confidence, tweet } = await extractIncident(item.url, sourceText, backend)
-
-  const incident = validateIncident(extracted, item.url)
+  const { incident, evidence, confidence, tweet } = await extractIncident(item.url, sourceText)
   console.log(`  ✓ valid — id: ${incident.id}, confidence: ${confidence}`)
 
   const grounding = await verifyGrounding(incident, sourceText, p => callLLM(p, backend))
   for (const c of grounding.checks) {
     console.log(`    ${c.pass ? '✓' : '✗'} ${c.name.padEnd(22)} ${c.detail}`)
   }
+  if (!grounding.pass) throw new IngestError('grounding', 'source does not support this incident')
 
   const archiveUrl = await saveToArchive(item.url)
-  writeIncidentFile(incident, archiveUrl)
+  writeIncidentFile(incident, evidence, archiveUrl)
 
-  const prUrl = createDraftPr(incident, confidence, item.url, grounding, tweet)
-  console.log(`  ✓ PR: ${prUrl}${grounding.pass ? '' : '  (flagged grounding-failed)'}`)
+  const prUrl = createDraftPr(incident, evidence, confidence, item.url, grounding, tweet)
+  console.log(`  ✓ PR: ${prUrl}`)
 
   markQueueDone(item.url) // no-op if item.url isn't a queue candidate
 }
@@ -493,7 +505,7 @@ async function main(): Promise<void> {
     } catch (e) {
       failed++
       if (e instanceof IngestError) {
-        console.error(`  ✗ [${e.stage}] ${e.message.split('\n')[0]}`)
+        console.error(`  ✗ [${e.stage}] ${e.message}`)
       } else {
         console.error(`  ✗ ${e instanceof Error ? e.message : e}`)
       }
@@ -504,6 +516,9 @@ async function main(): Promise<void> {
       if (item.fromQueue) {
         markQueueRejected(item.url)
         console.error(`  → marked rejected in queue (won't retry)`)
+      } else if (isContentFailure(e)) {
+        writeFileSync(BLOCKED_FILE, JSON.stringify([...readBlocked(), item.url], null, 2) + '\n')
+        console.error(`  → recorded in ${BLOCKED_FILE} (won't retry)`)
       }
     }
     console.log()
