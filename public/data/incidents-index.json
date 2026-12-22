@@ -2241,7 +2241,7 @@
       "A background sync job was adding traffic by connecting to the site itself."
     ],
     "interview": "Use slow-request latency, not the average, when setting health-check limits.",
-    "source": "https://www.chef.io/blog/2014/07/10/supermarket-intermittent-unresponsiveness-postmortem",
+    "source": "https://www.chef.io/blog/supermarket-intermittent-unresponsiveness-postmortem",
     "sourceLabel": "Chef blog",
     "second_source": {
       "url": "https://gist.github.com/cwebberOps/402f60e32a80fab3e6de",
@@ -2249,7 +2249,7 @@
       "note": "the original write-up, linked from the blog post; it gives the date, times and duration"
     },
     "source_quote": "",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261222144425/https://www.chef.io/blog/supermarket-intermittent-unresponsiveness-postmortem",
     "date_added": "2026-06-23",
     "verified": true
   },
