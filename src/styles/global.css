@@ -74,7 +74,7 @@ body{background:var(--paper)}
 
 /* Band */
 .oj-band{background:var(--band); color:var(--band-ink); padding-bottom:18px}
-.oj-mast{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0 28px; padding:16px 0 20px; font-size:15px}
+.oj-mast{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 28px; padding:16px 0 20px; font-size:15px}
 .oj-root .oj-mast a{text-decoration:none}
 .oj-root .oj-mast nav a:hover,.oj-root .oj-mast nav a[aria-current],.oj-mast button:hover{text-decoration:underline; text-underline-offset:4px}
 .oj-root .oj-wordmark{font-weight:600}
