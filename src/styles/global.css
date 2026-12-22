@@ -179,6 +179,7 @@ html[data-theme=light] .oj-icon-theme .in-moon,html[data-theme=dark] .oj-icon-th
 .oj-section p,.oj-section li{max-width:68ch; font-size:17px; line-height:1.6}
 .oj-section .oj-lead{max-width:34em; font-size:clamp(22px,2.4vw,32px); line-height:1.28; letter-spacing:-.018em; text-wrap:pretty}
 .oj-lead strong{font-weight:400}
+.oj-section .oj-source{margin-top:16px}
 .oj-columns{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:24px 40px}
 .oj-root .oj-related a{font-size:20px; line-height:1.25; letter-spacing:-.012em}
 .oj-section .oj-related p{margin-top:6px; color:var(--muted); font-size:15px; line-height:1.4}
