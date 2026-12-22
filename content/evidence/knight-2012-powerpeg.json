@@ -1,0 +1,151 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Knight violated Rules 200(g) and 203(b) of Regulation SHO on August 1, 2012"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "SMARS routed millions of orders into the market over a 45-minute period"
+        }
+      ]
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "SMARS routed millions of orders into the market over a 45-minute period"
+        },
+        {
+          "source": "main",
+          "text": "Ultimately, Knight lost over $460 million from these unwanted positions."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "one of Knight’s technicians did not copy the new code to one of the eight SMARS computer servers"
+        },
+        {
+          "source": "main",
+          "text": "orders sent with the repurposed flag to the eighth server triggered the defective Power Peg code still present on that server"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "one of Knight’s technicians did not copy the new code to one of the eight SMARS computer servers"
+        },
+        {
+          "source": "main",
+          "text": "On August 1, Knight received orders from broker-dealers whose customers were eligible to participate in the RLP."
+        },
+        {
+          "source": "main",
+          "text": "orders sent with the repurposed flag to the eighth server triggered the defective Power Peg code still present on that server"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Because the cumulative quantity function had been moved, this server continuously sent child orders, in rapid sequence, for each incoming parent order without regard to the number of share executions Knight had already received from trading centers."
+        },
+        {
+          "source": "main",
+          "text": "Although one part of Knight’s order handling system recognized that the parent orders had been filled, this information was not communicated to SMARS."
+        },
+        {
+          "source": "main",
+          "text": "orders sent with the repurposed flag to the eighth server triggered the defective Power Peg code still present on that server"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Beginning on July 27, 2012, Knight deployed the new RLP code in SMARS in stages by placing it on a limited number of servers in SMARS on successive days."
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Knight violated Rules 200(g) and 203(b) of Regulation SHO on August 1, 2012"
+        },
+        {
+          "source": "main",
+          "text": "orders sent with the repurposed flag to the eighth server triggered the defective Power Peg code still present on that server"
+        },
+        {
+          "source": "main",
+          "text": "SMARS routed millions of orders into the market over a 45-minute period"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Knight did not have a second technician review this deployment"
+        },
+        {
+          "source": "main",
+          "text": "Knight had no written procedures that required such a review"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "in 2003, Knight elected to leave the Power Peg code on SMARS’s production servers"
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "In 2005, Knight moved the tracking of cumulative shares function in the Power Peg code"
+        },
+        {
+          "source": "main",
+          "text": "Knight did not retest the Power Peg code after moving the cumulative quantity function"
+        }
+      ]
+    },
+    "contributing_factors.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Having a procedure that integrated the BNET Reject messages into Knight’s monitoring of its systems likewise could have prevented the events of August 1."
+        }
+      ]
+    },
+    "contributing_factors.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Knight needed clear guidance for its technology personnel as to when to disconnect a malfunctioning system from the market"
+        }
+      ]
+    }
+  }
+}

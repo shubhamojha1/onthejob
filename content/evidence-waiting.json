@@ -23,7 +23,6 @@
   "incident-io-2023-connection-pool-exhaustion",
   "incident-io-2023-gke-dataplane-tcp-storms",
   "incident-io-2025-aws-outage-cascade",
-  "knight-2012-powerpeg",
   "openai-2025-gpt4o-sycophancy",
   "pagerduty-2013-dual-region-peering-outage"
 ]
