@@ -109,7 +109,7 @@ export function Component() {
 
           {i.contributing_factors && (
             <Section title="Contributing factors">
-              <ul className="oj-list">
+              <ul className="oj-list oj-bullets">
                 {i.contributing_factors.map(factor => <li key={factor}>{factor}</li>)}
               </ul>
             </Section>

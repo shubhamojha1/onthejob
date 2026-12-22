@@ -160,6 +160,7 @@ body{background:var(--paper)}
 .oj-record{display:flex; flex-wrap:wrap; gap:2px 28px; margin-top:10px; color:var(--muted)}
 .oj-section .oj-record p{font-size:15px}
 .oj-list li + li{margin-top:6px}
+.oj-bullets{list-style:square; padding-left:1.1em}
 .oj-timeline li{display:grid; grid-template-columns:17ch minmax(0,1fr); column-gap:16px}
 .oj-timeline li + li{margin-top:8px}
 .oj-class-nav{padding:40px 0 56px}
