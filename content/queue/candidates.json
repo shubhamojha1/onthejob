@@ -381,98 +381,182 @@
     "url": "https://blog.cloudflare.com/5-december-2025-outage/",
     "discovered_title": "Cloudflare",
     "source_feed": "danluu/post-mortems",
-    "date_found": "2026-09-05",
+    "date_found": "2026-08-31",
     "status": "done"
   },
   {
     "url": "https://blog.cloudflare.com/cloudflare-outage-february-20-2026/",
     "discovered_title": "Cloudflare",
     "source_feed": "danluu/post-mortems",
-    "date_found": "2026-09-05",
-    "status": "new"
+    "date_found": "2026-08-31",
+    "status": "rejected"
   },
   {
     "url": "https://blog.cloudflare.com/cloudflare-incident-on-february-6-2025/",
     "discovered_title": "Cloudflare",
     "source_feed": "danluu/post-mortems",
-    "date_found": "2026-09-05",
-    "status": "new"
+    "date_found": "2026-08-31",
+    "status": "rejected"
   },
   {
     "url": "https://blog.cloudflare.com/cloudflare-incident-march-21-2025/",
     "discovered_title": "Cloudflare",
     "source_feed": "danluu/post-mortems",
-    "date_found": "2026-09-05",
-    "status": "new"
+    "date_found": "2026-08-31",
+    "status": "rejected"
   },
   {
     "url": "https://blog.cloudflare.com/cloudflare-incident-on-june-20-2024/",
     "discovered_title": "Cloudflare",
     "source_feed": "danluu/post-mortems",
-    "date_found": "2026-09-05",
-    "status": "new"
+    "date_found": "2026-08-31",
+    "status": "rejected"
   },
   {
     "url": "https://blog.cloudflare.com/cloudflare-incident-on-october-30-2023/",
     "discovered_title": "Cloudflare",
     "source_feed": "danluu/post-mortems",
-    "date_found": "2026-09-05",
-    "status": "new"
+    "date_found": "2026-08-31",
+    "status": "rejected"
   },
   {
     "url": "https://blog.cloudflare.com/route-leak-incident-january-22-2026/",
     "discovered_title": "Cloudflare",
     "source_feed": "danluu/post-mortems",
-    "date_found": "2026-09-05",
+    "date_found": "2026-08-31",
     "status": "done"
   },
   {
     "url": "https://blog.cloudflare.com/major-data-center-power-failure-again-cloudflare-code-orange-tested/",
     "discovered_title": "Cloudflare",
     "source_feed": "danluu/post-mortems",
-    "date_found": "2026-09-05",
+    "date_found": "2026-08-31",
     "status": "done"
   },
   {
     "url": "https://blog.cloudflare.com/cloudflare-incident-on-august-21-2025/",
     "discovered_title": "Cloudflare",
     "source_feed": "danluu/post-mortems",
-    "date_found": "2026-09-05",
-    "status": "new"
+    "date_found": "2026-08-31",
+    "status": "rejected"
   },
   {
     "url": "https://blog.cloudflare.com/cloudflare-service-outage-june-12-2025/",
     "discovered_title": "Cloudflare",
     "source_feed": "danluu/post-mortems",
-    "date_found": "2026-09-05",
-    "status": "new"
+    "date_found": "2026-08-31",
+    "status": "rejected"
   },
   {
     "url": "https://blog.cloudflare.com/how-cloudflare-mitigated-yet-another-okta-compromise/",
     "discovered_title": "Cloudflare",
     "source_feed": "danluu/post-mortems",
-    "date_found": "2026-09-05",
-    "status": "new"
+    "date_found": "2026-08-31",
+    "status": "rejected"
   },
   {
     "url": "https://blog.cloudflare.com/response-to-salesloft-drift-incident/",
     "discovered_title": "Cloudflare",
     "source_feed": "danluu/post-mortems",
-    "date_found": "2026-09-05",
-    "status": "new"
+    "date_found": "2026-08-31",
+    "status": "rejected"
   },
   {
     "url": "https://dougseven.com/2014/04/17/knightmare-a-devops-cautionary-tale/",
     "discovered_title": "Knight Capital",
     "source_feed": "danluu/post-mortems",
-    "date_found": "2026-09-05",
+    "date_found": "2026-08-31",
     "status": "rejected"
   },
   {
     "url": "https://web.archive.org/web/20260315142701/https://www.henricodolfing.com/2019/06/project-failure-case-study-knight-capital.html",
     "discovered_title": "longer write-up",
     "source_feed": "danluu/post-mortems",
-    "date_found": "2026-09-05",
+    "date_found": "2026-08-31",
     "status": "rejected"
+  },
+  {
+    "url": "https://blog.cloudflare.com/radar-redesign/",
+    "discovered_title": "Bridging technical depth and usability: The story behind Radar’s redesign",
+    "source_feed": "cloudflare-blog",
+    "date_found": "2026-10-08",
+    "status": "rejected"
+  },
+  {
+    "url": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive",
+    "discovered_title": "Orca AI Incident Archive",
+    "source_feed": "danluu/post-mortems/prs",
+    "date_found": "2026-10-10",
+    "status": "rejected"
+  },
+  {
+    "url": "https://claude.com/claude-code",
+    "discovered_title": "Claude Code",
+    "source_feed": "danluu/post-mortems/prs",
+    "date_found": "2026-10-10",
+    "status": "rejected"
+  },
+  {
+    "url": "https://blog.cloudflare.com/yandex-outage/",
+    "discovered_title": "Yandex outage: Data shows that instead of going dark, malicious bots went on the move",
+    "source_feed": "cloudflare-blog",
+    "date_found": "2026-10-15",
+    "status": "rejected"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Cluster_%28spacecraft%29?oldid=217305667",
+    "discovered_title": "existing cited permanent revision",
+    "source_feed": "danluu/post-mortems/prs",
+    "date_found": "2026-10-16",
+    "status": "rejected"
+  },
+  {
+    "url": "https://openai.com/index/greptile-code-review-codex-astra",
+    "discovered_title": "Greptile takes bug detection beyond code review with GPT-6 Astra",
+    "source_feed": "openai-news",
+    "date_found": "2026-10-27",
+    "status": "rejected"
+  },
+  {
+    "url": "https://benchlet.com/incidentlib/",
+    "discovered_title": "Incident Library",
+    "source_feed": "danluu/post-mortems/prs",
+    "date_found": "2026-11-11",
+    "status": "rejected"
+  },
+  {
+    "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+    "discovered_title": "Update on the May 2026 GitHub security incident",
+    "source_feed": "github-engineering",
+    "date_found": "2026-12-10",
+    "status": "done"
+  },
+  {
+    "url": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
+    "discovered_title": "GitHub availability report: November 2026",
+    "source_feed": "github-engineering",
+    "date_found": "2026-12-10",
+    "status": "done"
+  },
+  {
+    "url": "https://github.com/swarmproof/agent-postmortems",
+    "discovered_title": "agent-postmortems",
+    "source_feed": "danluu/post-mortems/prs",
+    "date_found": "2026-12-16",
+    "status": "rejected"
+  },
+  {
+    "url": "https://openai.com/business/customer-stories/qodo",
+    "discovered_title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+    "source_feed": "openai-news",
+    "date_found": "2026-12-19",
+    "status": "new"
+  },
+  {
+    "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
+    "discovered_title": "Observing BGP during an RPKI outage",
+    "source_feed": "cloudflare-blog",
+    "date_found": "2026-12-19",
+    "status": "new"
   }
 ]
