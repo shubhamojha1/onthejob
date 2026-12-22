@@ -35,8 +35,7 @@ interview: "User engagement is not a safety measure. Test harmful behavior befor
 source: "https://openai.com/index/expanding-on-sycophancy/"
 sourceLabel: "OpenAI model release postmortem"
 source_quote: "We also didn’t have specific deployment evaluations tracking sycophancy."
-archive_url: ""
+archive_url: "https://web.archive.org/web/20261219065312/https://openai.com/index/expanding-on-sycophancy/"
 date_added: "2026-08-08"
-last_verified: "2026-08-08"
 verified: true
 ---

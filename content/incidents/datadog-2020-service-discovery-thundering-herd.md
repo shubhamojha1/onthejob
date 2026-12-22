@@ -41,8 +41,7 @@ sourceLabel: Datadog Engineering Blog
 source_quote: >-
   NXDOMAIN answers are not cached by the resolver to quickly propagate service
   deregistration throughout the infrastructure.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20260308155614/https://www.datadoghq.com/blog/2020-09-25-infrastructure-connectivity-issue/"
 date_added: '2026-06-27'
-last_verified: '2026-06-27'
 verified: true
 ---

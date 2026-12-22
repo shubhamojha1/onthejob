@@ -44,8 +44,7 @@ sourceLabel: CircleCI Status
 source_quote: >-
   In July we had a similar issue with increasing load on the DB turning into
   queued operations to the point of a catastrophic failure.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20230526072913/https://status.circleci.com/incidents/8rklh3qqckp1"
 date_added: '2026-07-04'
-last_verified: '2026-07-04'
 verified: true
 ---

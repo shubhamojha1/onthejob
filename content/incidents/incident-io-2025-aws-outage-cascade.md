@@ -47,8 +47,7 @@ source_quote: >-
   It was immediately clear the failing telecom requests, combined with our
   client retry mechanisms were resulting in notification jobs taking up to 30s
   to process.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20260618114137/https://incident.io/blog/service-disruption-october-20th-2025"
 date_added: '2026-06-27'
-last_verified: '2026-06-27'
 verified: true
 ---

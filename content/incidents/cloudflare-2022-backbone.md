@@ -44,7 +44,7 @@ interview: "Network changes need the same safety checks as code. Roll them out g
 source: "https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/"
 sourceLabel: "Cloudflare blog"
 source_quote: ""
-archive_url: ""
+archive_url: "https://web.archive.org/web/20260922124954/https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/"
 date_added: "2026-06-23"
 verified: true
 ---

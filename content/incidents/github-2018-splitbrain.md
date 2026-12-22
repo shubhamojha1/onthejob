@@ -52,7 +52,7 @@ interview: "During a network split, decide whether consistency or availability m
 source: "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/"
 sourceLabel: "The GitHub Blog"
 source_quote: ""
-archive_url: ""
+archive_url: "https://web.archive.org/web/20261117003053/https://github.blog/news-insights/company-news/oct21-post-incident-analysis/"
 date_added: "2026-06-23"
 verified: true
 ---

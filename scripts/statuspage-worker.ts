@@ -39,7 +39,7 @@ import {
   markQueueDone,
   markQueueRejected,
   run,
-  saveToArchive,
+  archivedCopyOrBlank,
   writeIncidentFile,
 } from './ingest-core.js'
 import { verifyGrounding } from './grounding.js'
@@ -422,7 +422,7 @@ async function ingestOne(item: WorkItem): Promise<void> {
   }
   if (!grounding.pass) throw new IngestError('grounding', 'source does not support this incident')
 
-  const archiveUrl = await saveToArchive(item.url)
+  const archiveUrl = await archivedCopyOrBlank(item.url)
   writeIncidentFile(incident, evidence, archiveUrl)
 
   const prUrl = createDraftPr(incident, evidence, confidence, item.url, grounding, tweet)

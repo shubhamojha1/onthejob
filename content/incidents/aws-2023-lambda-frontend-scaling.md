@@ -41,8 +41,7 @@ source_quote: >-
   At 11:49 AM PDT, the Lambda Frontend fleet, while adding additional compute
   capacity to handle the increase in service traffic, crossed a capacity
   threshold that had previously never been reached within a single cell.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20261130174851/https://aws.amazon.com/message/061323/"
 date_added: '2026-07-25'
-last_verified: '2026-07-25'
 verified: true
 ---

@@ -49,7 +49,7 @@ interview: "Test failover with the events your cloud provider can actually trigg
 source: "https://status.discordapp.com/incidents/qk9cdgnqnhcn"
 sourceLabel: "Discord status"
 source_quote: ""
-archive_url: ""
+archive_url: "https://web.archive.org/web/20191208211931/https://status.discordapp.com/incidents/qk9cdgnqnhcn"
 date_added: "2026-06-23"
 verified: true
 ---

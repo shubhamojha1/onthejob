@@ -40,8 +40,7 @@ source_quote: >-
   Although we were successful at posting information to our status site (which
   is hosted off site), the site received more traffic than ever in the past, and
   it too had availability problems.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20260305044913/https://signalvnoise.com/posts/3729-basecamp-network-attack-postmortem"
 date_added: '2026-06-25'
-last_verified: '2026-06-25'
 verified: true
 ---

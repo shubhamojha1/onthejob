@@ -52,7 +52,7 @@ puts its heading in a left column and its content beside it, in this order:
 | Lessons              | `lesson`                                |
 | Failed the same way  | three most related incidents            |
 | Patterns             | `patterns`                              |
-| Sources              | `source`, `archive_url`, `last_verified`, ID |
+| Sources              | `source`, `archive_url`, date the evidence was checked, ID |
 
 `interview` appears only on the Interview prep page: an incident page is about
 the incident. Trigger and mechanism sit side by side. Figures in the summary are red.

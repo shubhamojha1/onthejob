@@ -28,7 +28,7 @@ interview: "Capacity only helps if the scheduler can use it. Test that new insta
 source: "https://blog.allegro.tech/2018/08/postmortem-why-allegro-went-down.html"
 sourceLabel: "allegro.tech"
 source_quote: ""
-archive_url: ""
+archive_url: "https://web.archive.org/web/20261029091942/https://blog.allegro.tech/2018/08/postmortem-why-allegro-went-down.html"
 date_added: "2026-06-23"
 verified: true
 ---

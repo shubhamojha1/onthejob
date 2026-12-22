@@ -37,8 +37,7 @@ sourceLabel: GitHub Status Page
 source_quote: >-
   This degraded our ability to respond to unauthenticated requests, causing
   requests to queue beyond timeout thresholds and return gateway timeout errors.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20261121040706/https://www.githubstatus.com/incidents/m7n7sm0sr1pz"
 date_added: '2026-07-14'
-last_verified: '2026-07-14'
 verified: true
 ---

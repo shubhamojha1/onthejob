@@ -29,8 +29,7 @@ sourceLabel: incident.io Engineering Blog
 source_quote: >-
   It was many short transactions that, when added together, caused us some real
   problems.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20260617221712/https://incident.io/blog/database-performance"
 date_added: '2026-06-27'
-last_verified: '2026-06-27'
 verified: true
 ---

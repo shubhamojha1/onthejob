@@ -29,8 +29,7 @@ sourceLabel: incident.io Engineering Blog
 source_quote: >-
   Thanks to an accidental database join, we'd been making thousands of duplicate
   network calls to an external third party.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20261127050556/https://incident.io/blog/clouds-caches-and-connection-conundrums"
 date_added: '2026-06-27'
-last_verified: '2026-06-27'
 verified: true
 ---

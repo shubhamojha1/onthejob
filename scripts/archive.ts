@@ -1,67 +1,45 @@
 /**
- * Save each incident source URL to the Internet Archive Save Page Now API
- * and write the resulting archive_url back into the frontmatter.
- * Skips incidents that already have an archive_url.
+ * Fills each empty archive_url with the copy the Internet Archive already holds.
+ * Fails if any source is left without one, and says how to make a copy by hand.
  *
  * Run manually: npm run archive
- * Triggered by CI on merge to main (see .github/workflows/archive.yml).
+ * Runs on merge to main (see .github/workflows/archive.yml).
  */
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import matter from 'gray-matter'
+import { DEFAULT_INCIDENTS_DIR } from './lib/incidents.js'
+import { findArchivedCopy } from './lib/wayback.js'
 
-const __dirname = dirname(fileURLToPath(import.meta.url))
-const ROOT = join(__dirname, '..')
-const INCIDENTS_DIR = join(ROOT, 'content', 'incidents')
+const empty = readdirSync(DEFAULT_INCIDENTS_DIR)
+  .filter(file => file.endsWith('.md'))
+  .map(file => ({ file, data: matter(readFileSync(join(DEFAULT_INCIDENTS_DIR, file), 'utf-8')).data }))
+  // A source that is itself an archived copy needs no second one.
+  .filter(({ data }) => !data.archive_url && !data.source.startsWith('https://web.archive.org/'))
+const left: string[] = []
 
-const files = readdirSync(INCIDENTS_DIR).filter(f => f.endsWith('.md')).sort()
-
-for (const file of files) {
-  const filepath = join(INCIDENTS_DIR, file)
-  const raw = readFileSync(filepath, 'utf-8')
-  const parsed = matter(raw)
-
-  if (parsed.data.archive_url) {
-    console.log(`SKIP  ${file} (already archived)`)
-    continue
-  }
-
-  const url = parsed.data.source as string
-  console.log(`Saving ${url}`)
-
+for (const { file, data } of empty) {
   try {
-    const res = await fetch(`https://web.archive.org/save/${url}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-        'Accept': 'application/json',
-      },
-      body: new URLSearchParams({ url, capture_all: '1' }),
-      signal: AbortSignal.timeout(60_000),
-    })
-
-    if (!res.ok) {
-      console.warn(`  WARN ${res.status} — skipping`)
-      continue
+    const copy = await findArchivedCopy(data.source)
+    if (copy) {
+      const path = join(DEFAULT_INCIDENTS_DIR, file)
+      const before = readFileSync(path, 'utf-8')
+      // One line only, so the rest of the file keeps its formatting.
+      const after = before.replace(/^archive_url:.*$/m, () => `archive_url: ${JSON.stringify(copy)}`)
+      if (after === before) throw new Error('the file has no archive_url line to fill')
+      writeFileSync(path, after)
+      console.log(`${file}: ${copy}`)
+    } else {
+      left.push(`${file}: no copy yet. Make one at https://web.archive.org/save/${data.source}`)
     }
-
-    // archive.org returns a Location header with the saved URL
-    const archiveUrl =
-      res.headers.get('Content-Location') ||
-      res.headers.get('Location') ||
-      `https://web.archive.org/web/*/${url}`
-
-    parsed.data.archive_url = archiveUrl.startsWith('/')
-      ? `https://web.archive.org${archiveUrl}`
-      : archiveUrl
-
-    writeFileSync(filepath, matter.stringify(parsed.content, parsed.data))
-    console.log(`  → ${parsed.data.archive_url}`)
-
-    // Be polite to archive.org
-    await new Promise(r => setTimeout(r, 3_000))
-  } catch (e) {
-    console.error(`  ERR  ${e instanceof Error ? e.message : String(e)}`)
+  } catch (error) {
+    left.push(`${file}: ${error instanceof Error ? error.message : error}`)
   }
+  await new Promise(resolve => setTimeout(resolve, 1_000)) // be polite to archive.org
+}
+
+console.log(`${empty.length - left.length} filled, ${left.length} left without a copy`)
+if (left.length > 0) {
+  console.error(left.join('\n'))
+  process.exit(1)
 }

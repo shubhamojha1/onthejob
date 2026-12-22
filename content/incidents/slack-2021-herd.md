@@ -43,7 +43,7 @@ interview: "Prepare capacity for predictable spikes. Make health checks tolerate
 source: "https://slack.engineering/slacks-outage-on-january-4th-2021/"
 sourceLabel: "Slack Engineering"
 source_quote: ""
-archive_url: ""
+archive_url: "https://web.archive.org/web/20261219035807/https://slack.engineering/slacks-outage-on-january-4th-2021/"
 date_added: "2026-06-23"
 verified: true
 ---

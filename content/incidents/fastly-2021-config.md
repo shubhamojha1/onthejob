@@ -45,7 +45,7 @@ interview: "Replay real customer configurations in staging to find bugs that ord
 source: "https://www.fastly.com/blog/summary-of-june-8-outage"
 sourceLabel: "Fastly blog"
 source_quote: ""
-archive_url: ""
+archive_url: "https://web.archive.org/web/20261122041741/https://www.fastly.com/blog/summary-of-june-8-outage"
 date_added: "2026-06-23"
 verified: true
 ---

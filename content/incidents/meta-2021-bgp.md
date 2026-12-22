@@ -44,7 +44,7 @@ second_source:
   label: "Cloudflare blog"
   note: "first-hand network measurements; the duration is how long facebook.com could not be found"
 source_quote: ""
-archive_url: ""
+archive_url: "https://web.archive.org/web/20261214041545/https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/"
 date_added: "2026-06-23"
 verified: true
 ---

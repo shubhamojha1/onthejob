@@ -27,6 +27,11 @@ export const routes: RouteRecord[] = [
         getStaticPaths: () => tableRows.map(row => `incident/${row.id}`),
       },
       {
+        // Built as 404.html, which Vercel serves for any address that does not exist.
+        path: '404',
+        lazy: () => import('./pages/404'),
+      },
+      {
         path: '*',
         lazy: () => import('./pages/404'),
       },

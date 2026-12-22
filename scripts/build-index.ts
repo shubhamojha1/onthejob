@@ -11,7 +11,7 @@ import { FAILURE_CLASS_KEYS } from '../content/taxonomy.js'
 import { SITE_URL as SITE } from '../src/lib/site.js'
 import { SEARCH_FIELDS, SEARCH_STORE_FIELDS } from '../src/lib/search-config.js'
 import { buildRssFeed } from '../src/lib/rss.js'
-import { readIncidentCorpus } from './lib/incidents.js'
+import { readEvidence, readIncidentCorpus } from './lib/incidents.js'
 import type { Incident, InterviewIndexEntry } from '../src/schema/incident.js'
 import type { IncidentRow } from '../src/lib/table.js'
 
@@ -35,10 +35,10 @@ if (errors.length > 0) {
 // Sort newest first, then alphabetically by company
 incidents.sort((a, b) => b.year - a.year || a.company.localeCompare(b.company))
 
-// Full data — used by SSG loaders at build time, never shipped to browser
+// Full data, plus the day the evidence was checked — used by SSG loaders at build time, never shipped to browser
 writeFileSync(
   join(GENERATED_DIR, 'incidents-all.json'),
-  JSON.stringify(incidents, null, 2),
+  JSON.stringify(incidents.map(incident => ({ ...incident, checked: readEvidence(incident.id).checked.main })), null, 2),
 )
 
 // Table — home, class pages and getStaticPaths. Routes load it on every page, so keep detail text out.

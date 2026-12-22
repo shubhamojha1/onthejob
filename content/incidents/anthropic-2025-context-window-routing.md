@@ -39,8 +39,7 @@ interview: "A successful request does not mean the model answered well. Test eve
 source: "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues"
 sourceLabel: "Anthropic engineering postmortem"
 source_quote: "We relied too heavily on noisy evaluations."
-archive_url: ""
+archive_url: "https://web.archive.org/web/20261020141707/https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues"
 date_added: "2026-08-08"
-last_verified: "2026-08-08"
 verified: true
 ---

@@ -35,8 +35,7 @@ second_source:
   label: "Google launch post"
   note: "gives the date AI Overviews began rolling out"
 source_quote: "But some odd, inaccurate or unhelpful AI Overviews certainly did show up."
-archive_url: ""
+archive_url: "https://web.archive.org/web/20261215121212/https://blog.google/products-and-platforms/products/search/ai-overviews-update-may-2024/"
 date_added: "2026-08-08"
-last_verified: "2026-08-08"
 verified: true
 ---

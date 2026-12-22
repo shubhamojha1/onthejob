@@ -46,8 +46,7 @@ source_quote: >-
   fashion, the cell management system incorrectly determined that the healthy
   hosts were unhealthy and began redistributing shards that those hosts had been
   processing to other hosts.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20261217071118/https://aws.amazon.com/message/073024/"
 date_added: '2026-07-10'
-last_verified: '2026-07-10'
 verified: true
 ---

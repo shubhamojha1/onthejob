@@ -152,7 +152,7 @@ Same as Path A — check the PR body against the original, merge when satisfied.
 
 ## After merging
 
-The archive workflow (`.github/workflows/archive.yml`) runs automatically on merge and saves the source URL to the Internet Archive if `archive_url` is blank.
+The archive workflow (`.github/workflows/archive.yml`) runs automatically on merge and fills a blank `archive_url` with the Internet Archive's newest copy. If the archive has no copy, the job fails and prints a link for making one by hand.
 
 To run `npm run prebuild` (or `npm run dev`) to regenerate the JSON index and confirm the new incident appears on the home page.
 
@@ -197,5 +197,4 @@ All fields are defined in `src/schema/incident.ts`. The `classes[]` field must u
 | `source_quote` | — | One verbatim sentence from the postmortem |
 | `archive_url` | — | Populated by `npm run archive` |
 | `date_added` | ✓ | Set automatically by ingest scripts |
-| `last_verified` | — | Set automatically by ingest scripts |
 | `verified` | ✓ | Always `false` on ingestion; set to `true` manually after verification |

@@ -39,8 +39,7 @@ sourceLabel: GitHub Status Page
 source_quote: >-
   The immediate cause of the failure was network saturation on load balancers
   in Central US due to a new peak in traffic.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20261121040718/https://www.githubstatus.com/incidents/zkxwbgr0cnmx"
 date_added: '2026-08-26'
-last_verified: '2026-08-26'
 verified: true
 ---

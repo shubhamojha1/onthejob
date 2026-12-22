@@ -93,7 +93,6 @@ export const IncidentSchema = z.object({
   source_quote:  z.string().optional(),
   archive_url:   z.union([httpsUrl, z.literal('')]).optional(),
   date_added:    calendarDate,
-  last_verified: calendarDate.optional(),
   verified:      z.boolean(),
 })
 
