@@ -89,7 +89,12 @@ export function Component() {
             {i.affected && <div className="oj-facts-wide"><dt>Affected</dt><dd>{i.affected.join(', ')}</dd></div>}
           </dl>
 
-          <Section title="Summary"><p className="oj-lead">{i.summary}</p></Section>
+          <Section title="Summary">
+            <p className="oj-lead">{i.summary}</p>
+            <p className="oj-source">
+              Source: <a href={i.source} target="_blank" rel="noreferrer">{i.sourceLabel}</a>
+            </p>
+          </Section>
 
           <Section title="Impact">
             <p>
