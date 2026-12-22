@@ -37,3 +37,6 @@ jobs:
 
       - name: Full SSG build
         run: npm run build
+
+      - name: Check the built pages for search engines
+        run: npm run check-pages

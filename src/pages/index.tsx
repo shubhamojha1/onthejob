@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import type MiniSearch from 'minisearch'
-import { isFailureClassKey } from '../../content/taxonomy'
+import { Link, useSearchParams } from 'react-router-dom'
+import { FAILURE_CLASSES, FAILURE_CLASS_KEYS, isFailureClassKey } from '../../content/taxonomy'
 import { Band } from '../components/Band'
 import { IncidentFilters } from '../components/IncidentFilters'
 import { IncidentTable } from '../components/IncidentTable'
 import { OutageChart } from '../components/OutageChart'
 import tableData from '../generated/incidents-table.json'
 import { getSearchIndex, searchIds } from '../lib/search'
+import { siteData } from '../lib/seo'
 import { SITE_URL, cardUrl } from '../lib/site'
 import { filterRows } from '../lib/table'
 import type { IncidentRow, RowFilters } from '../lib/table'
@@ -90,18 +91,20 @@ export function Component() {
       <Head>
         <meta charSet="UTF-8" />
         <title>{TITLE}</title>
+        <link rel="canonical" href={`${SITE_URL}/`} />
         <meta name="description" content={DESC} />
         <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESC} />
         <meta property="og:site_name" content="Systems Failed" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content={cardUrl('og-image.png')} />
-        <meta property="og:url" content={SITE_URL} />
+        <meta property="og:url" content={`${SITE_URL}/`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={TITLE} />
         <meta name="twitter:description" content={DESC} />
         <meta name="twitter:image" content={cardUrl('og-image.png')} />
         <meta name="twitter:creator" content="@claudeabuser" />
+        <script type="application/ld+json">{siteData(DESC)}</script>
       </Head>
 
       <Band>
@@ -123,6 +126,15 @@ export function Component() {
         />
 
         <IncidentTable rows={visible} longest={longest} onPoint={setPointedAt} />
+
+        <nav className="oj-section oj-class-nav" aria-labelledby="failure-classes">
+          <h2 id="failure-classes">Failure classes</h2>
+          <ul className="oj-list">
+            {FAILURE_CLASS_KEYS.map(key => (
+              <li key={key}><Link to={`/class/${key}`}>{FAILURE_CLASSES[key].label}</Link></li>
+            ))}
+          </ul>
+        </nav>
       </main>
 
       <footer className="oj-wrap oj-footer">

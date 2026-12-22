@@ -5,6 +5,7 @@ title: "$460M in 45 minutes"
 year: 2012
 date: "2012-08-01"
 duration: "45 min"
+kind: incident
 duration_minutes: 45
 classes:
   - bad-deploy

@@ -11,6 +11,7 @@
     "test": "tsx --test",
     "typecheck": "tsc --noEmit",
     "check": "tsx scripts/check.ts",
+    "check-pages": "tsx scripts/check-pages.ts",
     "cards": "tsx scripts/og-cards.ts",
     "preview": "vite preview",
     "validate": "tsx scripts/validate-incidents.ts",

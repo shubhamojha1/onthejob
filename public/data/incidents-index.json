@@ -172,6 +172,7 @@
     "year": 2025,
     "date": "2025-08-05",
     "duration": "44 days",
+    "kind": "incident",
     "classes": [
       "bad-deploy",
       "config-change"
@@ -406,6 +407,7 @@
     "year": 2025,
     "date": "2025-04-25",
     "duration": "~96 h",
+    "kind": "incident",
     "classes": [
       "bad-deploy"
     ],
@@ -632,6 +634,7 @@
     "year": 2024,
     "date": "2024-05-14",
     "duration": "~16 days",
+    "kind": "incident",
     "classes": [
       "bad-deploy"
     ],
@@ -740,6 +743,7 @@
     "year": 2023,
     "date": "2023-10-02",
     "duration": "24 days",
+    "kind": "incident",
     "classes": [
       "automation-misfire"
     ],
@@ -792,6 +796,7 @@
     "year": 2023,
     "date": "2023-01-15",
     "duration": "14 days",
+    "kind": "incident",
     "classes": [
       "resource-exhaustion"
     ],
@@ -828,6 +833,7 @@
     "year": 2023,
     "date": "2023-09-19",
     "duration": "Not stated",
+    "kind": "incident",
     "classes": [
       "cascade",
       "resource-exhaustion"
@@ -1134,6 +1140,7 @@
     "year": 2021,
     "date": "2021-07-12",
     "duration": "Not stated",
+    "kind": "incident",
     "classes": [
       "bad-deploy"
     ],
@@ -2378,6 +2385,7 @@
     "year": 2012,
     "date": "2012-08-01",
     "duration": "45 min",
+    "kind": "incident",
     "classes": [
       "bad-deploy",
       "automation-misfire"

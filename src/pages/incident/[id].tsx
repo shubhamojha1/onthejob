@@ -11,7 +11,8 @@ import { Drawing } from '../../components/Drawing'
 import { DRAWINGS } from '../../lib/cells'
 import { splitMetrics } from '../../lib/metrics'
 import { relatedIncidents } from '../../lib/related'
-import { SITE_URL as SITE, cardUrl } from '../../lib/site'
+import { incidentData, incidentUrl, searchLine } from '../../lib/seo'
+import { cardUrl } from '../../lib/site'
 
 interface IncidentPageData {
   incident: Incident & { checked: string }
@@ -41,7 +42,7 @@ export function Component() {
     !i.contributing_factors && 'contributing factors',
   ].filter(Boolean)
 
-  const ogTitle = `${i.title} — ${i.company} (${i.year})`
+  const title = `${searchLine(i)}: ${i.title}`
   const ogDesc = i.impact
   const ogImage = cardUrl(`cards/${i.id}.png`)
 
@@ -49,22 +50,27 @@ export function Component() {
     <div className="oj-root">
         <Head>
           <meta charSet="UTF-8" />
-          <title>{`${i.title} — ${i.company} ${i.year} | systemsfailed.dev`}</title>
+          <title>{title}</title>
+          <link rel="canonical" href={incidentUrl(i.id)} />
           <meta name="description" content={i.impact} />
-          <meta property="og:title" content={ogTitle} />
+          <meta property="og:title" content={title} />
           <meta property="og:description" content={ogDesc} />
           <meta property="og:type" content="article" />
-          <meta property="og:url" content={`${SITE}/incident/${i.id}`} />
+          <meta property="og:url" content={incidentUrl(i.id)} />
           <meta property="og:image" content={ogImage} />
           <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content={ogTitle} />
+          <meta name="twitter:title" content={title} />
           <meta name="twitter:description" content={ogDesc} />
           <meta name="twitter:image" content={ogImage} />
+          <script type="application/ld+json">{incidentData(i)}</script>
         </Head>
 
         <Band>
           <Drawing text={DRAWINGS[i.classes[0]]()} />
-          <h1 className={i.title.length > 34 ? 'oj-display' : 'oj-display oj-display-short'}>{i.title}</h1>
+          <h1 className={i.title.length > 34 ? 'oj-display' : 'oj-display oj-display-short'}>
+            <span className="oj-search-line">{searchLine(i)}<span className="oj-visually-hidden">: </span></span>
+            {i.title}
+          </h1>
           <p className="oj-band-note"><strong>{mainClass.label}.</strong> {mainClass.desc}</p>
         </Band>
 

@@ -19,6 +19,7 @@ fences, no explanation — the response must be parseable by `JSON.parse()` with
   "date":        "<YYYY-MM-DD — incident start date>",
   "duration_minutes": <number of minutes users were affected; omit if the source does not support one>,
   "duration_approximate": <true if the source is approximate>,
+  "kind": <"incident" if nothing was down or slow, such as wrong answers or an accident; omit for an outage>,
   "classes":     ["<class>"],
   "patterns":    ["<pattern>"],
   "impact":      "<What broke, who was affected, rough scale>",

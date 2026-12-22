@@ -5,6 +5,7 @@ title: "AI Overviews grounded answers in satire and trolls"
 year: 2024
 date: "2024-05-14"
 duration: "~16 days"
+kind: incident
 duration_minutes: 23040
 classes:
   - bad-deploy

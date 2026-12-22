@@ -6,8 +6,9 @@ import { buildInterviewGuide } from '../features/interview/guide'
 import type { InterviewGuideGroup } from '../features/interview/guide'
 import type { InterviewIndexEntry } from '../schema/incident'
 import { Band } from '../components/Band'
+import { siteData } from '../lib/seo'
 import { SITE_URL as SITE, cardUrl } from '../lib/site'
-const TITLE = 'Interview prep — system design lessons from real outages'
+const TITLE = 'Interview prep: system design lessons from real outages'
 const DESC =
   'Browse concise system design talking points grounded in real engineering incidents, organized by failure mode.'
 // Generated exclusively from schema-validated incidents in scripts/build-index.ts.
@@ -62,7 +63,8 @@ export function Component() {
     <div className="oj-root">
       <Head>
         <meta charSet="UTF-8" />
-        <title>{`${TITLE} | systemsfailed.dev`}</title>
+        <title>{TITLE}</title>
+        <link rel="canonical" href={`${SITE}/interview`} />
         <meta name="description" content={DESC} />
         <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESC} />
@@ -73,6 +75,7 @@ export function Component() {
         <meta name="twitter:title" content={TITLE} />
         <meta name="twitter:description" content={DESC} />
         <meta name="twitter:image" content={cardUrl('cards/interview.png')} />
+        <script type="application/ld+json">{siteData(DESC)}</script>
       </Head>
 
       <Band>

@@ -66,6 +66,8 @@ export const IncidentSchema = z.object({
   year:        z.number().int().min(2000).max(2030),
   date:        calendarDate,
   duration:    z.string().min(1),
+  // What the search line calls it. Left out for an outage; "incident" when nothing was down.
+  kind:        z.literal('incident').optional(),
   classes:     uniqueValues(z.enum(failureClassKeys), 'classes', 3),
   patterns:    uniqueValues(z.string().regex(/^[a-z0-9-]+$/, 'patterns must be kebab-case'), 'patterns', 5),
   impact:      z.string().min(1),

@@ -5,6 +5,7 @@ title: "Too many new connections overloaded the network layer"
 year: 2023
 date: '2023-09-19'
 duration: "Not stated"
+kind: incident
 classes:
   - cascade
   - resource-exhaustion

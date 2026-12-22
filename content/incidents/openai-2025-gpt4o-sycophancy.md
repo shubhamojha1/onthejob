@@ -5,6 +5,7 @@ title: "A ChatGPT update that was too eager to please"
 year: 2025
 date: "2025-04-25"
 duration: "~96 h"
+kind: incident
 duration_minutes: 5760
 classes:
   - bad-deploy
