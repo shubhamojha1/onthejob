@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import { ROOT, buildPrompt, extractText, fetchPageText, loadExistingSourceUrls } from './ingest-core.js'
+import { PENDING_URL_FILE, ROOT, buildPrompt, extractText, fetchPageText, loadExistingSourceUrls } from './ingest-core.js'
 
 const { values, positionals: [url] } = parseArgs({ allowPositionals: true, options: { main: { type: 'string' } } })
 if (!url) {
@@ -25,5 +25,6 @@ if (loadExistingSourceUrls().has(url)) {
 
 const pageText = values.main ? extractText(readFileSync(values.main, 'utf-8')) : await fetchPageText(url)
 writeFileSync(resolve(ROOT, 'content/queue/.pending-extract.md'), buildPrompt(url, pageText))
+writeFileSync(PENDING_URL_FILE, url) // ingest-apply checks against this page, whatever the answer says
 console.log(`${pageText.length} characters read. Prompt saved to content/queue/.pending-extract.md`)
 console.log('Next: save the JSON answer, then run: npm run ingest-apply -- <json file>')

@@ -6,10 +6,10 @@
  *   npm run ingest-apply -- <json file>
  *   npm run ingest-apply -- <json file> --main saved.html    for a source that blocks downloads
  */
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import {
-  checkExtraction, checkGhCli, createDraftPr, extractText, fetchPageText, markQueueDone, parseExtraction,
+  PENDING_URL_FILE, checkExtraction, checkGhCli, createDraftPr, extractText, fetchPageText, markQueueDone, parseExtraction,
   saveToArchive, writeIncidentFile,
 } from './ingest-core.js'
 
@@ -21,7 +21,10 @@ if (!file) {
 
 try {
   const extracted = parseExtraction(readFileSync(file, 'utf-8'))
-  const url = String(extracted.source ?? '')
+  // The answer is model output shaped by a web page, so it must not choose the page it is checked against.
+  if (!existsSync(PENDING_URL_FILE)) throw new Error('Run `npm run ingest-prep -- <url>` first')
+  const url = readFileSync(PENDING_URL_FILE, 'utf-8').trim()
+  if (extracted.source !== url) throw new Error(`The answer names ${extracted.source}, but ingest-prep read ${url}`)
   const sourceText = values.main ? extractText(readFileSync(values.main, 'utf-8')) : await fetchPageText(url)
   const { incident, evidence, confidence, tweet } = checkExtraction(extracted, url, sourceText)
   console.log(`${incident.id}: evidence and format checks passed`)

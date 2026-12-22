@@ -28,6 +28,7 @@ import { EVIDENCE_DIR, evidencePath } from './lib/incidents.js'
 export const ROOT          = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const INCIDENTS_DIR = resolve(ROOT, 'content/incidents')
 export const QUEUE_FILE    = resolve(ROOT, 'content/queue/candidates.json')
+export const PENDING_URL_FILE = resolve(ROOT, 'content/queue/.pending-url')
 export const PROMPTS_DIR   = resolve(ROOT, 'prompts')
 
 export class IngestError extends Error {
