@@ -1,0 +1,166 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Early June 8, a customer pushed a valid configuration change"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "09:47 Initial onset of global disruption"
+        },
+        {
+          "source": "main",
+          "text": "12:35 Incident mitigated 12:44 Status post resolved"
+        }
+      ],
+      "derived": {
+        "168": "09:47 to 12:35 UTC"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "which caused 85% of our network to return errors"
+        },
+        {
+          "source": "main",
+          "text": "Within 49 minutes, 95% of our network was operating as normal."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "an undiscovered software bug that surfaced on June 8 when it was triggered by a valid customer configuration change"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On May 12, we began a software deployment that introduced a bug"
+        },
+        {
+          "source": "main",
+          "text": "Early June 8, a customer pushed a valid configuration change that included the specific circumstances that triggered the bug"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "introduced a bug that could be triggered by a specific customer configuration under specific circumstances"
+        },
+        {
+          "source": "main",
+          "text": "which caused 85% of our network to return errors"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On May 12, we began a software deployment that introduced a bug"
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "09:47 Initial onset of global disruption"
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "09:48 Global disruption identified by Fastly monitoring"
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "09:58 Status post is published"
+        }
+      ]
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "10:27 Fastly Engineering identified the customer configuration"
+        }
+      ]
+    },
+    "timeline.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "10:36 Impacted services began to recover"
+        }
+      ]
+    },
+    "timeline.6": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "11:00 Majority of services recovered"
+        }
+      ]
+    },
+    "timeline.7": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "12:35 Incident mitigated"
+        }
+      ]
+    },
+    "timeline.8": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "17:25 Bug fix deployment began"
+        },
+        {
+          "source": "main",
+          "text": "We created a permanent fix for the bug and began deploying it at 17:25."
+        }
+      ]
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We detected the disruption within one minute"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We’ll figure out why we didn’t detect the bug during our software quality assurance and testing processes."
+        }
+      ]
+    }
+  }
+}

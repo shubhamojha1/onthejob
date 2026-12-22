@@ -4,7 +4,7 @@ company: GitHub
 title: "43 seconds that cost 24 hours"
 year: 2018
 date: "2018-10-21"
-duration: "24h 11m"
+duration: "24 h 11 min"
 duration_minutes: 1451
 classes:
   - split-brain
@@ -13,10 +13,10 @@ patterns:
   - automated-failover
   - cross-region
   - async-replication
-impact: "A day of stale, read-only metadata; webhooks and Pages builds frozen; manual write reconciliation afterward."
+impact: "GitHub ran degraded for just over a day, showing out-of-date and inconsistent information. Webhooks and Pages builds stopped for most of it."
 cause: "43-second network partition during optical-equipment maintenance"
-trigger: "A 43-second network partition between the US-East hub and the primary data center during optical-equipment maintenance."
-mechanism: "Orchestrator (Raft-based MySQL failover) promoted West-Coast primaries. When the link healed, East and West had each accepted writes the other lacked — divergence. Cross-country latency then made the app unusable."
+trigger: "Maintenance on optical equipment cut the link between the US East Coast network hub and the primary data center for 43 seconds."
+mechanism: "Orchestrator, the automated MySQL failover tool, moved writes to the West Coast. When the link returned, each coast held writes the other lacked, so moving back was unsafe. Cross-country latency then made GitHub unusable for many users."
 lesson: "Automated failover that reacts faster than your network heals can manufacture split-brain. Tune failover to application topology, not just node liveness."
 timeline:
   - at: "2018-10-21 22:52"

@@ -14,9 +14,9 @@ patterns:
   - slow-restart
   - status-page-dependency
 impact: "S3 in us-east-1 was down for hours, disrupting EC2 launches, Lambda and some EBS volumes. AWS could not update its own status dashboard for two hours."
-cause: "Mistyped playbook parameter removed far more capacity than intended"
-trigger: "While debugging a billing-system slowdown, an engineer ran a playbook command with a mistyped parameter, removing far more capacity than intended."
-mechanism: "Two core S3 subsystems (indexing and placement) required a full restart. They hadn't been fully restarted in years and took hours to come back; everything depending on S3 in the region degraded with them."
+cause: "Mistyped playbook parameter removed more capacity than intended"
+trigger: "While debugging a slow billing system, an engineer ran a playbook command with a mistyped input and removed more servers than intended."
+mechanism: "The lost servers supported two S3 subsystems, index and placement, and both needed a full restart. Neither had been fully restarted in the larger regions for many years, and it took hours. Other AWS services in the region that rely on S3 were affected too."
 lesson: "Tooling should refuse to remove capacity below safe thresholds. And your status page must never depend on the thing that's down."
 timeline:
   - at: "2017-02-28 17:37"
@@ -41,5 +41,5 @@ sourceLabel: "AWS post-event summary"
 source_quote: ""
 archive_url: ""
 date_added: "2026-06-23"
-verified: false
+verified: true
 ---

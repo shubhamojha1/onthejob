@@ -1,0 +1,246 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On January 31st 2017, we experienced a major service outage"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Problem 1: GitLab.com was down for about 18 hours."
+        }
+      ],
+      "derived": {
+        "1080": "18 h in minutes"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Problem 1: GitLab.com was down for about 18 hours."
+        },
+        {
+          "source": "main",
+          "text": "We also lost some production data that we were eventually unable to recover."
+        },
+        {
+          "source": "main",
+          "text": "Our best estimate is that it affected roughly 5,000 projects, 5,000 comments and 700 new user accounts."
+        },
+        {
+          "source": "main",
+          "text": "A snapshot created manually by one of the engineers roughly 6 hours before the outage."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The database directory of the primary database was removed by accident, instead of removing the database directory of the secondary."
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "an engineer proceeds to wipe the PostgreSQL database directory, errantly thinking they were doing so on the secondary. Unfortunately this process was executed on the primary instead."
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Unfortunately the process of both finding and using backups failed completely."
+        },
+        {
+          "source": "main",
+          "text": "This means we were never aware of the backups failing, until it was too late."
+        },
+        {
+          "source": "main",
+          "text": "these snapshots were not enabled for any of the database servers"
+        },
+        {
+          "source": "main",
+          "text": "data had already been wiped from both the primary and secondary"
+        },
+        {
+          "source": "main",
+          "text": "A snapshot created manually by one of the engineers roughly 6 hours before the outage."
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "± 17:20 UTC: prior to starting this work, our engineer took an LVM snapshot of the production database"
+        },
+        {
+          "source": "main",
+          "text": "they wanted a more up to date copy of the database"
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "± 19:00 UTC: GitLab.com starts experiencing an increase in database load"
+        },
+        {
+          "source": "main",
+          "text": "many users were not able to post comments on issues and merge requests"
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "± 23:00 UTC: Due to the increased load, our PostgreSQL secondary's replication process started to lag behind."
+        },
+        {
+          "source": "main",
+          "text": "The replication failed as WAL segments needed by the secondary were already removed from the primary."
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Unfortunately this process was executed on the primary instead."
+        },
+        {
+          "source": "main",
+          "text": "± 23:30 UTC: one of the engineers thinks that perhaps pg_basebackup created some files"
+        },
+        {
+          "source": "main",
+          "text": "The engineer terminated the process a second or two after noticing their mistake, but at this point around 300 GB of data had already been removed."
+        }
+      ]
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On February 1st at 17:00 UTC we managed to restore the GitLab.com database without webhooks."
+        },
+        {
+          "source": "main",
+          "text": "we were able to restore the database (including webhooks) to the state it was at January 31st, 17:20 UTC"
+        }
+      ]
+    },
+    "timeline.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Around 18:00 UTC we finished the final restoration procedures"
+        }
+      ]
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The engineer terminated the process a second or two after noticing their mistake"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The secondary database's data was wiped as part of restoring database replication."
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "As GitLab.com was not using WAL archiving, the secondary had to be re-synchronised manually."
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Unfortunately this was not clearly documented in our engineering runbooks"
+        },
+        {
+          "source": "main",
+          "text": "pg_basebackup will wait for the primary to start sending over replication data and it will sit and wait silently until that time"
+        }
+      ]
+    },
+    "contributing_factors.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This procedure failed silently because it was using PostgreSQL 9.2, while GitLab.com runs on PostgreSQL 9.6."
+        }
+      ]
+    },
+    "contributing_factors.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This means we were never aware of the backups failing, until it was too late."
+        },
+        {
+          "source": "main",
+          "text": "Unfortunately DMARC was not enabled for the cronjob emails, resulting in them being rejected by the receiver."
+        }
+      ]
+    },
+    "contributing_factors.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "these snapshots were not enabled for any of the database servers"
+        },
+        {
+          "source": "main",
+          "text": "Azure disk snapshots were not enabled for the database servers"
+        }
+      ]
+    },
+    "contributing_factors.6": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "there was no ownership, as a result nobody was responsible for testing this procedure"
+        }
+      ]
+    },
+    "contributing_factors.7": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Copying the data from the staging to the production host took around 18 hours."
+        },
+        {
+          "source": "main",
+          "text": "As a result the disks are very slow, resulting in them being the main bottleneck in the restoration process."
+        }
+      ]
+    }
+  }
+}

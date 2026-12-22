@@ -1,0 +1,203 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "on the morning of February 28th, 2017"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 9:37AM PST, an authorized S3 team member using an established playbook executed a command"
+        },
+        {
+          "source": "main",
+          "text": "finished recovery at 1:54PM PST. At this point, S3 was operating normally."
+        }
+      ],
+      "derived": {
+        "257": "9:37 AM to 1:54 PM PST"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "While these subsystems were being restarted, S3 was unable to service requests."
+        },
+        {
+          "source": "main",
+          "text": "Amazon Elastic Compute Cloud (EC2) new instance launches, Amazon Elastic Block Store (EBS) volumes (when data was needed from a S3 snapshot), and AWS Lambda were also impacted"
+        },
+        {
+          "source": "main",
+          "text": "From the beginning of this event until 11:37AM PST, we were unable to update the individual services’ status on the AWS Service Health Dashboard"
+        }
+      ],
+      "derived": {
+        "2": "9:37 to 11:37 AM PST"
+      }
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "one of the inputs to the command was entered incorrectly and a larger set of servers was removed than intended"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "debugging an issue causing the S3 billing system to progress more slowly than expected"
+        },
+        {
+          "source": "main",
+          "text": "an authorized S3 team member using an established playbook executed a command"
+        },
+        {
+          "source": "main",
+          "text": "one of the inputs to the command was entered incorrectly and a larger set of servers was removed than intended"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The servers that were inadvertently removed supported two other S3 subsystems."
+        },
+        {
+          "source": "main",
+          "text": "Removing a significant portion of the capacity caused each of these systems to require a full restart."
+        },
+        {
+          "source": "main",
+          "text": "we have not completely restarted the index subsystem or the placement subsystem in our larger regions for many years"
+        },
+        {
+          "source": "main",
+          "text": "Other AWS services in the US-EAST-1 Region that rely on S3 for storage"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 9:37AM PST, an authorized S3 team member using an established playbook executed a command"
+        },
+        {
+          "source": "main",
+          "text": "a larger set of servers was removed than intended"
+        },
+        {
+          "source": "main",
+          "text": "Removing a significant portion of the capacity caused each of these systems to require a full restart."
+        },
+        {
+          "source": "main",
+          "text": "The servers that were inadvertently removed supported two other S3 subsystems."
+        }
+      ],
+      "derived": {
+        "17:37": "9:37 AM PST + 8 h"
+      }
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "From the beginning of this event until 11:37AM PST, we were unable to update the individual services’ status on the AWS Service Health Dashboard"
+        }
+      ],
+      "derived": {
+        "19:37": "11:37 AM PST + 8 h"
+      }
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "By 12:26PM PST, the index subsystem had activated enough capacity to begin servicing S3 GET, LIST, and DELETE requests."
+        }
+      ],
+      "derived": {
+        "20:26": "12:26 PM PST + 8 h"
+      }
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "By 1:18PM PST, the index subsystem was fully recovered"
+        },
+        {
+          "source": "main",
+          "text": "the index subsystem was fully recovered and GET, LIST, and DELETE APIs were functioning normally"
+        }
+      ],
+      "derived": {
+        "21:18": "1:18 PM PST + 8 h"
+      }
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "finished recovery at 1:54PM PST"
+        },
+        {
+          "source": "main",
+          "text": "The placement subsystem began recovery when the index subsystem was functional and finished recovery at 1:54PM PST. At this point, S3 was operating normally."
+        }
+      ],
+      "derived": {
+        "21:54": "1:54 PM PST + 8 h"
+      }
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the tool used allowed too much capacity to be removed too quickly"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we have not completely restarted the index subsystem or the placement subsystem in our larger regions for many years"
+        }
+      ],
+      "derived": {
+        "2": "the index and placement subsystems"
+      }
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "running the necessary safety checks to validate the integrity of the metadata took longer than expected"
+        }
+      ]
+    },
+    "contributing_factors.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "because of a dependency the SHD administration console has on Amazon S3"
+        }
+      ]
+    }
+  }
+}

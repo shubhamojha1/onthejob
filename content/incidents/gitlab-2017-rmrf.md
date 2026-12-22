@@ -4,19 +4,18 @@ company: GitLab
 title: "rm -rf on the wrong database"
 year: 2017
 date: "2017-01-31"
-duration: "~18h + permanent loss"
+duration: "~18 h"
 duration_minutes: 1080
 classes:
   - data-loss
-  - automation-misfire
 patterns:
   - operator-error
   - untested-backups
   - manual-step
-impact: "~300GB of production database gone; six hours of issues, merge requests and users lost for good."
+impact: "GitLab.com was down for about 18 hours. Six hours of database changes were lost for good, affecting roughly 5,000 projects, 5,000 comments and 700 new accounts."
 cause: "Engineer deleted a directory on the primary, believing it was the replica"
-trigger: "An engineer fighting spam-induced replication lag ran a directory removal against what turned out to be the primary, not the replica."
-mechanism: "The data vanished in seconds. Then the gut-punch: the database backups had been failing silently, disk snapshots were never enabled for the database servers, and the replica had already been wiped. A six-hour-old LVM snapshot, taken by hand for unrelated testing, was the most recent copy left."
+trigger: "While repairing failed replication, an engineer removed the database directory on the primary, believing it was the secondary."
+mechanism: "The normal recovery paths were all broken. Database backups had been failing unnoticed, disk snapshots were not enabled for the database servers, and the secondary had already been wiped. The best copy left was a snapshot an engineer had taken by hand about six hours earlier."
 lesson: "Backups you've never restored are not backups. The deletion is the famous part; the broken recovery path is the real lesson."
 timeline:
   - at: "2017-01-31 17:20"
@@ -48,5 +47,5 @@ sourceLabel: "GitLab blog"
 source_quote: ""
 archive_url: ""
 date_added: "2026-06-23"
-verified: false
+verified: true
 ---

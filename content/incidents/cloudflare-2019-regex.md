@@ -15,8 +15,8 @@ patterns:
   - global-blast-radius
 impact: "Sites behind Cloudflare returned 502s worldwide and traffic fell by 80%. Customers could not reach Cloudflare's own dashboard or API."
 cause: "WAF rule with a backtracking-prone regex was pushed to every edge server at once"
-trigger: "A new WAF managed rule for XSS detection was pushed to every edge server worldwide in a single deploy."
-mechanism: "The rule contained a regex with catastrophic backtracking. On every HTTP request it drove CPU to 100% across all edge cores at once. A CPU guard that would have caught it had been removed in an earlier refactor."
+trigger: "A new WAF rule to detect XSS attacks was pushed to every edge server worldwide within seconds."
+mechanism: "The rule's regular expression backtracked so heavily that it exhausted every CPU core handling web traffic. A protection that would have helped prevent this had been removed by mistake in a refactor weeks earlier."
 lesson: "Config changes need the same staged rollout as code. \"It's just a rule\" is how a global outage starts."
 timeline:
   - at: "2019-07-02 13:31"

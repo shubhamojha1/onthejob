@@ -1,0 +1,294 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 22:52 UTC on October 21, routine maintenance work to replace failing 100G optical equipment resulted in the loss of connectivity"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "GitHub experienced an incident that resulted in degraded service for 24 hours and 11 minutes"
+        }
+      ],
+      "derived": {
+        "1451": "24 h 11 min in minutes"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "degraded service for 24 hours and 11 minutes"
+        },
+        {
+          "source": "main",
+          "text": "displaying of information that was out of date and inconsistent"
+        },
+        {
+          "source": "main",
+          "text": "For the majority of the incident, GitHub was also unable to serve webhook events or build and publish GitHub Pages sites."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "routine maintenance work to replace failing 100G optical equipment resulted in the loss of connectivity"
+        },
+        {
+          "source": "main",
+          "text": "Connectivity between these locations was restored in 43 seconds"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "routine maintenance work to replace failing 100G optical equipment resulted in the loss of connectivity between our US East Coast network hub and our primary US East Coast data center"
+        },
+        {
+          "source": "main",
+          "text": "Connectivity between these locations was restored in 43 seconds"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We use Orchestrator to manage our MySQL cluster topologies and handle automated failover."
+        },
+        {
+          "source": "main",
+          "text": "start failing over clusters to direct writes to the US West Coast data center"
+        },
+        {
+          "source": "main",
+          "text": "Because the database clusters in both data centers now contained writes that were not present in the other data center, we were unable to fail the primary back over to the US East Coast data center safely."
+        },
+        {
+          "source": "main",
+          "text": "This decision would result in our service being unusable for many users."
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 22:52 UTC on October 21, routine maintenance work to replace failing 100G optical equipment resulted in the loss of connectivity"
+        },
+        {
+          "source": "main",
+          "text": "Connectivity between these locations was restored in 43 seconds"
+        },
+        {
+          "source": "main",
+          "text": "start failing over clusters to direct writes to the US West Coast data center"
+        },
+        {
+          "source": "main",
+          "text": "US East Coast network hub and our primary US East Coast data center"
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our internal monitoring systems began generating alerts indicating that our systems were experiencing numerous faults."
+        },
+        {
+          "source": "main",
+          "text": "2018 October 21 22:54 UTC"
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "By 23:02 UTC, engineers in our first responder team had determined that topologies for numerous database clusters were in an unexpected state."
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the responding team decided to manually lock our internal deployment tooling"
+        },
+        {
+          "source": "main",
+          "text": "2018 October 21 23:07 UTC"
+        }
+      ]
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We made an explicit choice to partially degrade site usability by pausing webhook delivery and GitHub Pages builds"
+        },
+        {
+          "source": "main",
+          "text": "2018 October 21 23:19 UTC"
+        }
+      ]
+    },
+    "timeline.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our plan was to restore from backups, synchronize the replicas in both sites"
+        },
+        {
+          "source": "main",
+          "text": "2018 October 22 00:05 UTC"
+        }
+      ]
+    },
+    "timeline.6": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "A backup process for all affected MySQL clusters had been initiated by this time"
+        },
+        {
+          "source": "main",
+          "text": "2018 October 22 00:41 UTC"
+        }
+      ]
+    },
+    "timeline.7": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "All database primaries established in US East Coast again."
+        },
+        {
+          "source": "main",
+          "text": "2018 October 22 11:12 UTC"
+        },
+        {
+          "source": "main",
+          "text": "there were still dozens of database read replicas that were multiple hours delayed behind the primary"
+        }
+      ]
+    },
+    "timeline.8": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Once the replicas were in sync, we conducted a failover to the original topology"
+        },
+        {
+          "source": "main",
+          "text": "2018 October 22 16:24 UTC"
+        }
+      ]
+    },
+    "timeline.9": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "There were over five million hook events and 80 thousand Pages builds queued."
+        },
+        {
+          "source": "main",
+          "text": "2018 October 22 16:45 UTC"
+        }
+      ]
+    },
+    "timeline.10": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "All pending webhooks and Pages builds had been processed and the integrity and proper operation of all systems had been confirmed."
+        },
+        {
+          "source": "main",
+          "text": "2018 October 22 23:03 UTC"
+        },
+        {
+          "source": "main",
+          "text": "The site status was updated to green."
+        }
+      ]
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "displayed a database replication topology that only included servers from our US West Coast data center"
+        },
+        {
+          "source": "main",
+          "text": "Our internal monitoring systems began generating alerts indicating that our systems were experiencing numerous faults."
+        },
+        {
+          "source": "main",
+          "text": "By 23:02 UTC, engineers in our first responder team had determined that topologies for numerous database clusters were in an unexpected state."
+        }
+      ],
+      "derived": {
+        "2": "22:52 to 22:54 UTC",
+        "8": "22:54 to 23:02 UTC"
+      }
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Orchestrator’s actions behaved as configured, despite our application tier being unable to support this topology change."
+        },
+        {
+          "source": "main",
+          "text": "Adjust the configuration of Orchestrator to prevent the promotion of database primaries across regional boundaries."
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the sudden introduction of cross-country latency was a major contributing factor during this incident"
+        },
+        {
+          "source": "main",
+          "text": "applications running in the East Coast that depend on writing information to a West Coast MySQL cluster are currently unable to cope with the additional latency introduced by a cross-country round trip for the majority of their database calls"
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The time required to restore multiple terabytes of backup data caused the process to take hours."
+        },
+        {
+          "source": "main",
+          "text": "the backups are stored remotely in a public cloud blob storage service"
+        }
+      ]
+    },
+    "contributing_factors.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Due to increased write load on our database clusters as users woke up and began their workday in Europe and the US, the recovery process took longer than originally estimated."
+        }
+      ]
+    }
+  }
+}

@@ -704,8 +704,8 @@
       "global-blast-radius"
     ],
     "impact": "85% of Fastly's network returned errors worldwide. Within 49 minutes, 95% of the network was operating normally again.",
-    "trigger": "A valid customer configuration change tripped a latent bug that had been introduced in an earlier software deployment.",
-    "mechanism": "The dormant bug only woke when a particular, entirely legitimate customer setting hit it — at which point most of the global network began failing simultaneously.",
+    "trigger": "A valid customer configuration change triggered a hidden bug from a software deployment that began weeks earlier.",
+    "mechanism": "The bug did nothing until a customer configuration met its specific conditions. When one did, 85% of the network began returning errors.",
     "lesson": "A latent bug can sit quiet until ordinary input you don't control wakes it. That input is part of your test matrix.",
     "cause": "Valid customer configuration change triggered a latent software bug",
     "duration_minutes": 168,
@@ -758,7 +758,7 @@
     "source_quote": "",
     "archive_url": "",
     "date_added": "2026-06-23",
-    "verified": false
+    "verified": true
   },
   {
     "id": "incident-io-2021-postgres-sequence-skip",
@@ -1082,8 +1082,8 @@
       "global-blast-radius"
     ],
     "impact": "Sites behind Cloudflare returned 502s worldwide and traffic fell by 80%. Customers could not reach Cloudflare's own dashboard or API.",
-    "trigger": "A new WAF managed rule for XSS detection was pushed to every edge server worldwide in a single deploy.",
-    "mechanism": "The rule contained a regex with catastrophic backtracking. On every HTTP request it drove CPU to 100% across all edge cores at once. A CPU guard that would have caught it had been removed in an earlier refactor.",
+    "trigger": "A new WAF rule to detect XSS attacks was pushed to every edge server worldwide within seconds.",
+    "mechanism": "The rule's regular expression backtracked so heavily that it exhausted every CPU core handling web traffic. A protection that would have helped prevent this had been removed by mistake in a refactor weeks earlier.",
     "lesson": "Config changes need the same staged rollout as code. \"It's just a rule\" is how a global outage starts.",
     "cause": "WAF rule with a backtracking-prone regex was pushed to every edge server at once",
     "duration_minutes": 27,
@@ -1240,7 +1240,7 @@
     "title": "43 seconds that cost 24 hours",
     "year": 2018,
     "date": "2018-10-21",
-    "duration": "24h 11m",
+    "duration": "24 h 11 min",
     "classes": [
       "split-brain",
       "automation-misfire"
@@ -1250,9 +1250,9 @@
       "cross-region",
       "async-replication"
     ],
-    "impact": "A day of stale, read-only metadata; webhooks and Pages builds frozen; manual write reconciliation afterward.",
-    "trigger": "A 43-second network partition between the US-East hub and the primary data center during optical-equipment maintenance.",
-    "mechanism": "Orchestrator (Raft-based MySQL failover) promoted West-Coast primaries. When the link healed, East and West had each accepted writes the other lacked — divergence. Cross-country latency then made the app unusable.",
+    "impact": "GitHub ran degraded for just over a day, showing out-of-date and inconsistent information. Webhooks and Pages builds stopped for most of it.",
+    "trigger": "Maintenance on optical equipment cut the link between the US East Coast network hub and the primary data center for 43 seconds.",
+    "mechanism": "Orchestrator, the automated MySQL failover tool, moved writes to the West Coast. When the link returned, each coast held writes the other lacked, so moving back was unsafe. Cross-country latency then made GitHub unusable for many users.",
     "lesson": "Automated failover that reacts faster than your network heals can manufacture split-brain. Tune failover to application topology, not just node liveness.",
     "cause": "43-second network partition during optical-equipment maintenance",
     "duration_minutes": 1451,
@@ -1335,10 +1335,10 @@
       "status-page-dependency"
     ],
     "impact": "S3 in us-east-1 was down for hours, disrupting EC2 launches, Lambda and some EBS volumes. AWS could not update its own status dashboard for two hours.",
-    "trigger": "While debugging a billing-system slowdown, an engineer ran a playbook command with a mistyped parameter, removing far more capacity than intended.",
-    "mechanism": "Two core S3 subsystems (indexing and placement) required a full restart. They hadn't been fully restarted in years and took hours to come back; everything depending on S3 in the region degraded with them.",
+    "trigger": "While debugging a slow billing system, an engineer ran a playbook command with a mistyped input and removed more servers than intended.",
+    "mechanism": "The lost servers supported two S3 subsystems, index and placement, and both needed a full restart. Neither had been fully restarted in the larger regions for many years, and it took hours. Other AWS services in the region that rely on S3 were affected too.",
     "lesson": "Tooling should refuse to remove capacity below safe thresholds. And your status page must never depend on the thing that's down.",
-    "cause": "Mistyped playbook parameter removed far more capacity than intended",
+    "cause": "Mistyped playbook parameter removed more capacity than intended",
     "duration_minutes": 257,
     "timeline": [
       {
@@ -1375,7 +1375,7 @@
     "source_quote": "",
     "archive_url": "",
     "date_added": "2026-06-23",
-    "verified": false
+    "verified": true
   },
   {
     "id": "discord-redis-failover",
@@ -1413,19 +1413,18 @@
     "title": "rm -rf on the wrong database",
     "year": 2017,
     "date": "2017-01-31",
-    "duration": "~18h + permanent loss",
+    "duration": "~18 h",
     "classes": [
-      "data-loss",
-      "automation-misfire"
+      "data-loss"
     ],
     "patterns": [
       "operator-error",
       "untested-backups",
       "manual-step"
     ],
-    "impact": "~300GB of production database gone; six hours of issues, merge requests and users lost for good.",
-    "trigger": "An engineer fighting spam-induced replication lag ran a directory removal against what turned out to be the primary, not the replica.",
-    "mechanism": "The data vanished in seconds. Then the gut-punch: the database backups had been failing silently, disk snapshots were never enabled for the database servers, and the replica had already been wiped. A six-hour-old LVM snapshot, taken by hand for unrelated testing, was the most recent copy left.",
+    "impact": "GitLab.com was down for about 18 hours. Six hours of database changes were lost for good, affecting roughly 5,000 projects, 5,000 comments and 700 new accounts.",
+    "trigger": "While repairing failed replication, an engineer removed the database directory on the primary, believing it was the secondary.",
+    "mechanism": "The normal recovery paths were all broken. Database backups had been failing unnoticed, disk snapshots were not enabled for the database servers, and the secondary had already been wiped. The best copy left was a snapshot an engineer had taken by hand about six hours earlier.",
     "lesson": "Backups you've never restored are not backups. The deletion is the famous part; the broken recovery path is the real lesson.",
     "cause": "Engineer deleted a directory on the primary, believing it was the replica",
     "duration_minutes": 1080,
@@ -1473,7 +1472,7 @@
     "source_quote": "",
     "archive_url": "",
     "date_added": "2026-06-23",
-    "verified": false
+    "verified": true
   },
   {
     "id": "circleci-2015-database-overload-build-queue-collapse",
