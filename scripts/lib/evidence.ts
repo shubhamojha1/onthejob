@@ -7,8 +7,14 @@ import { z } from 'zod'
 import type { Incident } from '../../src/schema/incident.js'
 import { dateVariants, normalize, skeleton } from '../grounding.js'
 
-/** Publishers accepted as a second source. Adding one needs the user's approval. */
-const SECOND_SOURCE_HOSTS = ['blog.cloudflare.com']
+/**
+ * Publishers accepted as a second source. Adding one needs the user's approval.
+ * Where anyone can publish, name the author's own path and not the whole site.
+ */
+const SECOND_SOURCES = [
+  'https://blog.cloudflare.com/',
+  'https://gist.github.com/cwebberOps/', // the Chef engineer who wrote Chef's 2014 postmortem
+]
 
 const BANNED_PHRASES = ['gut-punch', 'ironically', 'landmine']
 
@@ -88,8 +94,8 @@ export function checkEvidence(incident: Incident, evidence: Evidence): string[] 
   const claims = claimsOf(incident)
 
   if (incident.second_source) {
-    const { host } = new URL(incident.second_source.url)
-    if (!SECOND_SOURCE_HOSTS.includes(host)) problems.push(`second_source: ${host} is not an approved publisher`)
+    const { host, href } = new URL(incident.second_source.url) // href has any ".." resolved
+    if (!SECOND_SOURCES.some(prefix => href.startsWith(prefix))) problems.push(`second_source: ${host} is not an approved publisher`)
     if (!evidence.checked.second) problems.push('second_source: its quotes have no checked date')
   }
   for (const key of Object.keys(evidence.claims)) {

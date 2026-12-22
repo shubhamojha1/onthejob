@@ -1,0 +1,143 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We messed up. On July 18"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "at noon, Allegro went down and was unavailable for twenty minutes"
+        }
+      ]
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "at noon, Allegro went down and was unavailable for twenty minutes"
+        },
+        {
+          "source": "main",
+          "text": "The special offer was to start at noon sharp"
+        },
+        {
+          "source": "main",
+          "text": "finish the transaction afterwards to buyers who managed to buy the phone at the low price"
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "due to a misconfiguration, some services reserved much more resources than they actually needed"
+        },
+        {
+          "source": "main",
+          "text": "This prevented more instances from starting despite resources being there."
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "one hundred Honor 7C phones whose regular price is around PLN 850 (about € 200), were offered at a price of PLN 1"
+        },
+        {
+          "source": "main",
+          "text": "This attracted more traffic than we anticipated"
+        },
+        {
+          "source": "main",
+          "text": "the traffic which brought us down, was in large part bots rather than human users"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "it declares the amount of resources such as processor cores and memory which it needs for each instance"
+        },
+        {
+          "source": "main",
+          "text": "due to a misconfiguration, some services reserved much more resources than they actually needed"
+        },
+        {
+          "source": "main",
+          "text": "This prevented more instances from starting despite resources being there."
+        },
+        {
+          "source": "main",
+          "text": "Increased response times caused some Opbox instances to not report their health status to the cluster correctly and at 12:05 the cluster started killing off unresponsive instances."
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "autoscaler did not respond quickly enough to rising traffic and we had to scale up manually"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "bad interactions between the autoscaler scaling services up and the cluster watchdog killing off unresponsive instances"
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "if the whole cluster is maxed out, retries only increase the load while the whole request fails anyway"
+        }
+      ]
+    },
+    "contributing_factors.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "one of the circuit breakers between our services was not correctly configured: the failure threshold for triggering it was set to a high value which we didn’t reach"
+        }
+      ]
+    },
+    "contributing_factors.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "If we run out of them, our service becomes unresponsive even if CPU and RAM are available, and this is what happened to some of the backend services during the outage."
+        },
+        {
+          "source": "main",
+          "text": "the connection pools for incoming and outgoing network connections"
+        }
+      ]
+    },
+    "contributing_factors.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "a direct link to its item page had been published before"
+        },
+        {
+          "source": "main",
+          "text": "publishing a direct link to the special offer ahead of time was a rather bad idea"
+        }
+      ]
+    }
+  }
+}
