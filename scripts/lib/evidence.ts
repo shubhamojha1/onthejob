@@ -13,6 +13,9 @@ import { dateVariants, normalize, skeleton } from '../grounding.js'
  */
 const SECOND_SOURCES = [
   'https://blog.cloudflare.com/',
+  'https://signalvnoise.com/posts/', // Basecamp's own blog
+  'https://web.archive.org/web/20191224171106/https://m.signalvnoise.com/', // the same blog, archived
+  'https://blog.google/',
   'https://gist.github.com/cwebberOps/', // the Chef engineer who wrote Chef's 2014 postmortem
 ]
 

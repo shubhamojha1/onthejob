@@ -1,0 +1,189 @@
+{
+  "checked": {
+    "main": "2026-12-22",
+    "second": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "Update on Basecamp 3 being stuck in read-only as of Nov 8, 9:22am CST"
+        }
+      ],
+      "derived": {
+        "2018-11-08": "Nov 8 in the live updates; the postmortem calls it a Thursday in 2018, and 8 November was the Thursday"
+      }
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Basecamp 3 was in read-only mode for almost five hours starting 7:21am CST and ending 12:11pm CST"
+        }
+      ],
+      "derived": {
+        "290": "7:21 AM to 12:11 PM CST"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Basecamp 3 was in read-only mode for almost five hours starting 7:21am CST and ending 12:11pm CST"
+        },
+        {
+          "source": "main",
+          "text": "users could access existing messages, todo lists, and files, but no new information could be entered, and no existing information could be altered"
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "our database hit the ceiling of 2,147,483,647 on our very busy events table"
+        },
+        {
+          "source": "second",
+          "text": "we had run out of ID numbers on an important tracking table in the database"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Almost every single activity in Basecamp is tracked in this table."
+        },
+        {
+          "source": "second",
+          "text": "we had run out of ID numbers on an important tracking table in the database. This was because the column in database was configured as an integer rather than a big integer."
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "When you post a message, update a todo list, or applaud a comment, we track that activity in the events table. So when we became unable to write new events to that table, every attempt to do practically anything in Basecamp was halted."
+        },
+        {
+          "source": "second",
+          "text": "change the column type from the regular integer to the big integer type"
+        },
+        {
+          "source": "second",
+          "text": "That table in the database is very large, of course."
+        },
+        {
+          "source": "second",
+          "text": "At 7:52am CST, we had verified that the fix was correct"
+        },
+        {
+          "source": "second",
+          "text": "At 10:56am CST, we completed the upgrade to the databases."
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Basecamp 3 was in read-only mode for almost five hours starting 7:21am CST and ending 12:11pm CST"
+        },
+        {
+          "source": "second",
+          "text": "At 7:21am CST, we first got alerted that we had run out of ID numbers"
+        }
+      ],
+      "derived": {
+        "13:21": "07:21 CST + 6 h"
+      }
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "At 7:29am CST, the team diagnosed the problem and started working on the fix."
+        }
+      ],
+      "derived": {
+        "13:29": "07:29 CST + 6 h"
+      }
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "tested it on a staging database, so we commenced making the change to the production database table"
+        },
+        {
+          "source": "second",
+          "text": "At 7:52am CST, we had verified that the fix was correct"
+        }
+      ],
+      "derived": {
+        "13:52": "07:52 CST + 6 h"
+      }
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "At 10:56am CST, we completed the upgrade to the databases."
+        },
+        {
+          "source": "second",
+          "text": "But we still have to verify all the data"
+        }
+      ],
+      "derived": {
+        "16:56": "10:56 CST + 6 h"
+      }
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Basecamp 3 was in read-only mode for almost five hours starting 7:21am CST and ending 12:11pm CST"
+        }
+      ],
+      "derived": {
+        "18:11": "12:11 CST + 6 h"
+      }
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "At 7:21am CST, we first got alerted that we had run out of ID numbers"
+        },
+        {
+          "source": "main",
+          "text": "Basecamp 3 was in read-only mode for almost five hours starting 7:21am CST and ending 12:11pm CST"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We were actively working on expanding the capacity of the events table in the days prior to this outage, but we failed to properly account for how quickly we were running out of headroom."
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Ruby on Rails (which was originally extracted from Basecamp!), moved to a new default for database tables in version 5.1 that was released in 2017"
+        },
+        {
+          "source": "main",
+          "text": "I should have been more vigilant with our own database schema when Rails 5.1 announced the new default"
+        }
+      ]
+    }
+  }
+}

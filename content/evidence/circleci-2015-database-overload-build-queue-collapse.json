@@ -1,0 +1,198 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Posted Oct 14, 2015 - 21:02 UTC"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "WEDNESDAY 20:17 UTC: Our operations team identified that our standard tools for managing increasing demand were not having the expected impact."
+        },
+        {
+          "source": "main",
+          "text": "THURSDAY 14:20 UTC: The last of the leftover builds were run"
+        }
+      ],
+      "derived": {
+        "1083": "20:17 UTC on Wednesday to 14:20 UTC on Thursday"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We're seeing a backlog of linux builds and currently investigating."
+        },
+        {
+          "source": "main",
+          "text": "the outage that prevented builds from running late Wednesday and early Thursday"
+        },
+        {
+          "source": "main",
+          "text": "We’ve canceled all builds and aren’t currently running any."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "overall system load was preventing dequeueing of builds"
+        },
+        {
+          "source": "main",
+          "text": "early afternoon PDT on Wednesdays is our busiest time"
+        },
+        {
+          "source": "main",
+          "text": "increasing load on the DB"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "early afternoon PDT on Wednesdays is our busiest time"
+        },
+        {
+          "source": "main",
+          "text": "overall system load was preventing dequeueing of builds"
+        },
+        {
+          "source": "main",
+          "text": "There was no direct correlation with anything that had just pushed"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Once our DB had enough queued DB operations that it wasn't showing signs of catching up, we failed over to a different primary to kill off those operations"
+        },
+        {
+          "source": "main",
+          "text": "THURSDAY 07:00 UTC: All builds that were marked by the system as runnable were being run in a timely manner."
+        },
+        {
+          "source": "main",
+          "text": "quickly built some tools to automate pushing the existing builds through in batches"
+        },
+        {
+          "source": "main",
+          "text": "the throttles we had built into our build scheduling code to back off during failure were actually triggering"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "WEDNESDAY 20:17 UTC: Our operations team identified that our standard tools for managing increasing demand were not having the expected impact. Capacity was available in the system but not being used to run builds, resulting in a rising queue of builds."
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "WEDNESDAY 21:02 UTC: Queues continued to rise"
+        },
+        {
+          "source": "main",
+          "text": "the incident was identified on our status page"
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "THURSDAY 00:11 UTC: Once our DB had enough queued DB operations"
+        },
+        {
+          "source": "main",
+          "text": "we failed over to a different primary to kill off those operations"
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "THURSDAY 07:00 UTC: All builds that were marked by the system as runnable were being run in a timely manner."
+        },
+        {
+          "source": "main",
+          "text": "we thought our work was done and we published an update saying so"
+        }
+      ]
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "THURSDAY 08:00 UTC: It turned out that"
+        },
+        {
+          "source": "main",
+          "text": "we had builds that were being blocked from moving into the runnable state"
+        }
+      ]
+    },
+    "timeline.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "THURSDAY 14:20 UTC: The last of the leftover builds were run"
+        }
+      ]
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our operations team identified that our standard tools for managing increasing demand were not having the expected impact."
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we didn't have any tools on hand with which to do it. So we were building them on the fly"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "In July we had a similar issue with increasing load on the DB"
+        },
+        {
+          "source": "main",
+          "text": "drew our focus away from spending time on tools to deal with a similar situation"
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "dropped the ball on updating our status for three hours"
+        }
+      ]
+    }
+  }
+}

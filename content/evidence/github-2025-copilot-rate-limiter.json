@@ -1,0 +1,119 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On September 15, 2025, between 17:55 and 18:20 UTC, Copilot experienced degraded availability"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "September 15 17:55 UTC (lasting 25 minutes)"
+        }
+      ]
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "September 15 17:55 UTC (lasting 25 minutes)"
+        },
+        {
+          "source": "main",
+          "text": "Copilot experienced degraded availability for the majority of the features"
+        },
+        {
+          "source": "main",
+          "text": "limited 100% of requests, returning 403 errors"
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This was due a partial deployment of a feature flag to a global rate limiter."
+        },
+        {
+          "source": "main",
+          "text": "put our rate limiting configuration into an invalid state"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This was due a partial deployment of a feature flag to a global rate limiter."
+        },
+        {
+          "source": "main",
+          "text": "The flag was meant to scale down rate limiting for a subset of users"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "an undetected edge case in our rate limiting logic"
+        },
+        {
+          "source": "main",
+          "text": "unintentionally put our rate limiting configuration into an invalid state"
+        },
+        {
+          "source": "main",
+          "text": "unintentionally limited 100% of requests"
+        },
+        {
+          "source": "main",
+          "text": "reverting the feature flag which resulted in immediate recovery"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On September 15, 2025, between 17:55 and 18:20 UTC, Copilot experienced degraded availability"
+        },
+        {
+          "source": "main",
+          "text": "unintentionally limited 100% of requests"
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "between 17:55 and 18:20 UTC, Copilot experienced degraded availability"
+        },
+        {
+          "source": "main",
+          "text": "reverting the feature flag which resulted in immediate recovery"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "an undetected edge case in our rate limiting logic"
+        },
+        {
+          "source": "main",
+          "text": "increasing coverage of rate limit scaling tests to strengthen pre-production validation"
+        }
+      ]
+    }
+  }
+}

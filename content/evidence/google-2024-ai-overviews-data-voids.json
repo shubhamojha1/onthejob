@@ -1,0 +1,157 @@
+{
+  "checked": {
+    "main": "2026-12-22",
+    "second": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "Google I/O 2024: New generative AI experiences in Search"
+        },
+        {
+          "source": "second",
+          "text": "So today, AI Overviews will begin rolling out to everyone in the U.S."
+        }
+      ],
+      "derived": {
+        "2024-05-14": "the date printed on the launch post, May 14, 2024"
+      }
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "AI Overviews: About last week May 30, 2024"
+        },
+        {
+          "source": "main",
+          "text": "we made more than a dozen technical improvements to our systems"
+        },
+        {
+          "source": "second",
+          "text": "So today, AI Overviews will begin rolling out to everyone in the U.S."
+        }
+      ],
+      "derived": {
+        "23040": "16 days, from the launch on May 14 to the post of May 30 describing the fixes"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "some odd, inaccurate or unhelpful AI Overviews certainly did show up"
+        },
+        {
+          "source": "main",
+          "text": "bringing AI Overviews to everyone in the U.S."
+        },
+        {
+          "source": "main",
+          "text": "like using glue to get cheese to stick to pizza"
+        },
+        {
+          "source": "main",
+          "text": "We found a content policy violation on less than one in every 7 million unique queries"
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "there’s a limited amount of high quality content about a topic. However, in this case, there is satirical content on this topic"
+        },
+        {
+          "source": "main",
+          "text": "we saw AI Overviews that featured sarcastic or troll-y content from discussion forums"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we’d be bringing AI Overviews to everyone in the U.S."
+        },
+        {
+          "source": "main",
+          "text": "there’s nothing quite like having millions of people using the feature with many novel searches"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "AI Overviews are built to only show information that is backed up by top web results"
+        },
+        {
+          "source": "main",
+          "text": "there is satirical content on this topic … that also happened to be republished on a geological software provider’s website"
+        },
+        {
+          "source": "main",
+          "text": "faithfully linked to one of the only websites that tackled the question"
+        },
+        {
+          "source": "main",
+          "text": "featured sarcastic or troll-y content from discussion forums"
+        },
+        {
+          "source": "main",
+          "text": "misinterpret language on webpages and present inaccurate information"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "So today, AI Overviews will begin rolling out to everyone in the U.S."
+        }
+      ],
+      "derived": {
+        "2024-05-14": "the date printed on the launch post"
+      }
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "AI Overviews: About last week May 30, 2024"
+        },
+        {
+          "source": "main",
+          "text": "we made more than a dozen technical improvements to our systems"
+        }
+      ]
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "In the last week, people on social media have shared some odd and erroneous overviews"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "One area we identified was our ability to interpret nonsensical queries and satirical content."
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "limit the use of user-generated content in responses that could offer misleading advice"
+        }
+      ]
+    }
+  }
+}

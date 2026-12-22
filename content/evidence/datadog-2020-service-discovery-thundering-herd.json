@@ -1,0 +1,174 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Between September 24, 2020, 14:27 UTC and September 25 00:40 UTC, the US region of Datadog (reachable via https://app.datadoghq.com) experienced a degradation of service"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Between September 24, 2020, 14:27 UTC and September 25 00:40 UTC, the US region of Datadog (reachable via https://app.datadoghq.com) experienced a degradation of service"
+        },
+        {
+          "source": "main",
+          "text": "APM (fully recovered at 03:00 UTC)"
+        }
+      ],
+      "derived": {
+        "753": "14:27 UTC to 03:00 UTC the next day, when the last product fully recovered"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the US region of Datadog"
+        },
+        {
+          "source": "main",
+          "text": "with error rates in the 60-90% range throughout"
+        },
+        {
+          "source": "main",
+          "text": "Affected services were at times disabled, degraded, or only intermittently available."
+        },
+        {
+          "source": "main",
+          "text": "Alerts (fully recovered at 01:00 UTC)"
+        },
+        {
+          "source": "main",
+          "text": "Infrastructure monitoring (fully recovered at 01:25 UTC)"
+        },
+        {
+          "source": "main",
+          "text": "dashboards successfully refreshed only 10% to 40% of the time"
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "issue a large volume of DNS requests back to the service discovery system"
+        },
+        {
+          "source": "main",
+          "text": "easy way for services to find where their dependencies are"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "When the smaller, latency-measuring cluster was recycled (scaled down and back up again), its nodes were unreachable for enough time for the larger cluster to issue a large volume of DNS requests"
+        },
+        {
+          "source": "main",
+          "text": "The volume of DNS requests was multiplied by 10 in 10 short seconds"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "caused the service discovery cluster to lose its quorum"
+        },
+        {
+          "source": "main",
+          "text": "After local DNS caches expired on all nodes, we faced a “thundering herd” on the service discovery cluster"
+        },
+        {
+          "source": "main",
+          "text": "most of our services could neither reliably find their dependencies nor load their runtime configuration at startup time"
+        },
+        {
+          "source": "main",
+          "text": "each node of the service discovery cluster was already too loaded to properly admit extra ones"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Between September 24, 2020, 14:27 UTC and September 25 00:40 UTC, the US region of Datadog (reachable via https://app.datadoghq.com) experienced a degradation of service"
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The web tier and its API endpoints (fully recovered at 20:18 UTC)"
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Alerts (fully recovered at 01:00 UTC)"
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "APM (fully recovered at 03:00 UTC)"
+        }
+      ]
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "A few minutes after the intake cluster started to show intermittent failures and roughly 20 minutes before we publicly declared an incident, teams triggered an internal one."
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "instead of using a local file for DNS resolution (slow to update reliably but very resilient to failure), the intake cluster started to depend on the local DNS resolver"
+        },
+        {
+          "source": "main",
+          "text": "the conditions were set for an unforeseen failure starting with a routine operation a month later"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "NXDOMAIN answers are not cached by the resolver"
+        },
+        {
+          "source": "main",
+          "text": "causes the requesting client to keep asking at a rapid clip"
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "With service discovery and dynamic configuration down, a lot of the tools we have to mitigate failures became unavailable."
+        }
+      ]
+    }
+  }
+}

@@ -1,11 +1,10 @@
 ---
 id: incident-io-2023-gke-dataplane-tcp-storms
 company: incident.io
-title: GKE Dataplane V2 CPU starvation from concurrent TCP storms
+title: "Too many new connections overloaded the network layer"
 year: 2023
 date: '2023-09-19'
-duration: ~1 week
-duration_minutes: 10080
+duration: "Not stated"
 classes:
   - cascade
   - resource-exhaustion
@@ -15,29 +14,15 @@ patterns:
   - infrastructure-migration-surprise
   - wrong-hypothesis-first
   - node-level-noisy-neighbor
-impact: >-
-  incident.io experienced intermittent Postgres and Memcache connection timeouts
-  across production nodes for approximately one week following their migration
-  to GKE, affecting API response reliability for all customers.
-cause: "Connection pool opened hundreds of new TCP connections a second after GKE move"
-trigger: >-
-  After migrating to GKE, the application's connection pool began opening
-  hundreds of new TCP connections per second — a rate high enough to saturate
-  GKE Dataplane V2's (anetd) connection-tracking CPU budget and drop packets
-  node-wide.
-mechanism: >-
-  Post-migration connection pool churn (hundreds of new connections/s) → GKE
-  Dataplane V2 (anetd) consumed 2–3 vCPUs per node on connection tracking →
-  node-level CPU saturation dropped TCP packets → Postgres and Memcache
-  connections on that node timed out simultaneously, mimicking unrelated
-  failures; a separate runaway query (accidental duplicate joins to an external
-  API) later amplified the churn and prevented the residual timeouts from
-  resolving even after initial pool fixes.
-lesson: >-
-  After migrating to a new cloud platform, probe for hidden per-node networking
-  behaviors (like Dataplane V2 CPU amplification on connection churn) before
-  blaming application-layer connection pools — node-level packet drops can mimic
-  dozens of unrelated app failures at once.
+impact: "Connections from incident.io's app to its database and cache timed out on and off after a move to Google Cloud. The article does not say how many customers noticed."
+cause: "Hundreds of new connections a second likely overloaded a network agent"
+trigger: "After the move to Google Cloud, the app opened hundreds of new database connections every second."
+mechanism: "Google warns that its network agent can use a lot of processor time when many connections open and close quickly. The team believes this made machines drop network traffic for short periods, so unrelated connections failed together. A faulty query that made thousands of extra calls made it worse."
+lesson: "When unrelated things time out together, look at the whole machine and not only the app. Limit how many network calls run at once."
+detection: "An unusually high number of database timeouts led the team to declare an incident."
+contributing_factors:
+  - "The cache kept only 2 idle connections ready, so new ones were opened often."
+  - "Nothing limited how many outside network calls ran at once."
 interview: "If unrelated services time out on one node, check that node's network limits before blaming the application."
 source: 'https://incident.io/blog/clouds-caches-and-connection-conundrums'
 sourceLabel: incident.io Engineering Blog
@@ -47,5 +32,5 @@ source_quote: >-
 archive_url: ''
 date_added: '2026-06-27'
 last_verified: '2026-06-27'
-verified: false
+verified: true
 ---

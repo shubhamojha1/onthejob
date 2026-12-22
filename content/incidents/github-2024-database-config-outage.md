@@ -1,10 +1,10 @@
 ---
 id: github-2024-database-config-outage
 company: GitHub
-title: Config change silenced database health checks for 36 minutes
+title: "A config change took all of GitHub offline"
 year: 2024
 date: '2024-08-14'
-duration: 36 min
+duration: "36 min"
 duration_minutes: 36
 classes:
   - config-change
@@ -14,25 +14,21 @@ patterns:
   - no-staged-config-rollout
   - slow-manual-rollback
   - routing-layer-over-trust
-impact: >-
-  All GitHub.com services were fully inaccessible for all users worldwide for 36
-  minutes on the evening of August 14, 2024.
+impact: "Every GitHub service on GitHub.com was unavailable to all users for 36 minutes. No data was lost or corrupted."
 cause: "Bad configuration change stopped databases answering health checks"
-trigger: >-
-  An erroneous configuration change pushed to GitHub.com databases at 22:59 UTC
-  caused the databases to stop responding to health check pings from the routing
-  service.
-mechanism: >-
-  The bad config caused database hosts to fail health checks → the routing
-  service automatically marked them unhealthy → the production read-only
-  database endpoint was removed from the pool → the application lost access to
-  critical data for read operations → all GitHub.com services went down at 23:02
-  UTC; recovery required manually reverting the config change.
-lesson: >-
-  Database configuration changes need staged rollout and automated fast-rollback
-  — a single bad config push that breaks health check responses can cause the
-  routing layer to simultaneously drop all database hosts, producing a total
-  outage with no code change involved.
+trigger: "A faulty configuration change went out to GitHub's databases."
+mechanism: "The change affected how databases answered health checks from the routing service. The hosts were marked unhealthy, and the address the application uses to read data stopped working. Without that data, every service failed. Engineers fixed it by undoing the change."
+lesson: "Release database configuration in stages, and make undoing it fast. One bad change can make every healthy database look dead."
+timeline:
+  - at: "2024-08-14 22:59"
+    event: "The faulty configuration change was released."
+  - at: "2024-08-14 23:02"
+    event: "All GitHub services became unavailable."
+    failure: true
+  - at: "2024-08-14 23:38"
+    event: "The change was undone and all services recovered."
+contributing_factors:
+  - "Undoing a configuration change was not fast enough."
 interview: "Roll out database configuration gradually so one bad change cannot mark every host unhealthy at once."
 source: >-
   https://github.blog/news-insights/company-news/github-availability-report-august-2024/
@@ -44,5 +40,5 @@ source_quote: >-
 archive_url: ''
 date_added: '2026-06-26'
 last_verified: '2026-06-26'
-verified: false
+verified: true
 ---

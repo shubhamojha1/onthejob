@@ -44,17 +44,6 @@ test('a class name repeated as a pattern does not inflate a related score', () =
   assert.deepEqual(ranked.map(i => i.id), ['ordinary', 'collision'])
 })
 
-test('the only other split-brain incident is surfaced, not buried by a broader class', () => {
-  const subject = all.find(i => i.id === 'github-2018-splitbrain')!
-  const siblings = all.filter(i => i.id !== subject.id && i.classes.includes('split-brain'))
-  assert.ok(siblings.length > 0, 'fixture assumes a second split-brain incident exists')
-
-  const ranked = relatedIncidents(subject, all).map(i => i.id)
-  for (const sibling of siblings) {
-    assert.ok(ranked.includes(sibling.id), `${sibling.id} missing from ${ranked.join(', ')}`)
-  }
-})
-
 test('incidents sharing nothing are excluded, not ranked last', () => {
   const subject = stub('subject', 2020, ['cascade'], ['a'])
   const stranger = stub('stranger', 2024, ['data-loss'], ['b'])

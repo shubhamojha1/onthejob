@@ -1,0 +1,115 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On August 14, between 23:02 and 23:38 UTC, all GitHub services on GitHub.com were inaccessible for all users."
+        },
+        {
+          "source": "main",
+          "text": "GitHub Availability Report: August 2024"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "August 14 23:02 UTC (lasting 36 minutes)"
+        }
+      ]
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "August 14 23:02 UTC (lasting 36 minutes)"
+        },
+        {
+          "source": "main",
+          "text": "all GitHub services on GitHub.com were inaccessible for all users"
+        },
+        {
+          "source": "main",
+          "text": "There was no data loss or corruption during this incident."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "an erroneous configuration change rolled out to GitHub.com databases that impacted the ability of the database to respond to health check pings"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "an erroneous configuration change rolled out to GitHub.com databases"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "impacted the ability of the database to respond to health check pings from the routing service"
+        },
+        {
+          "source": "main",
+          "text": "This led to these database hosts being considered unhealthy and the production read-only database endpoint became inaccessible. As a result, the application could no longer connect to critical data for read operations."
+        },
+        {
+          "source": "main",
+          "text": "all GitHub services on GitHub.com were inaccessible for all users"
+        },
+        {
+          "source": "main",
+          "text": "We mitigated the incident by reverting the configuration change"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 22:59 UTC, an erroneous configuration change rolled out to GitHub.com databases"
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "between 23:02 and 23:38 UTC, all GitHub services on GitHub.com were inaccessible for all users"
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We mitigated the incident by reverting the configuration change"
+        },
+        {
+          "source": "main",
+          "text": "At 23:38 UTC, traffic resumed and all services recovered to full health."
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We are also prioritizing several repair items, such as faster rollback functionality"
+        }
+      ]
+    }
+  }
+}

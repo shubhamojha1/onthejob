@@ -1,0 +1,161 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Starting at 11:49 AM PDT on June 13th, 2023, customers experienced increased error rates and latencies for Lambda function invocations"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Starting at 11:49 AM PDT on June 13th, 2023, customers experienced increased error rates and latencies for Lambda function invocations"
+        },
+        {
+          "source": "main",
+          "text": "all affected services had fully recovered by 3:37 PM PDT"
+        }
+      ],
+      "derived": {
+        "228": "11:49 AM to 3:37 PM PDT"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "within the Northern Virginia (US-EAST-1) Region"
+        },
+        {
+          "source": "main",
+          "text": "Some other AWS services – including Amazon STS, AWS Management Console, Amazon EKS, Amazon Connect, and Amazon EventBridge – also experienced increased error rates and latencies as a result of the degraded Lambda function invocations."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the Lambda Frontend fleet, while adding additional compute capacity to handle the increase in service traffic, crossed a capacity threshold that had previously never been reached within a single cell"
+        },
+        {
+          "source": "main",
+          "text": "This triggered a latent software defect"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "in response to an increase in service traffic, within the normal daily traffic patterns"
+        },
+        {
+          "source": "main",
+          "text": "the Lambda Frontend fleet, while adding additional compute capacity to handle the increase in service traffic, crossed a capacity threshold that had previously never been reached within a single cell"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "caused Lambda Execution Environments to be successfully allocated for incoming requests, but never fully utilized by the Lambda Frontend"
+        },
+        {
+          "source": "main",
+          "text": "function invocations within the affected cell experienced increased error rates and latencies"
+        },
+        {
+          "source": "main",
+          "text": "saw an increase in their event backlog since the events were not being processed"
+        },
+        {
+          "source": "main",
+          "text": "initiated a scale down of the Lambda Frontend fleet to a level that no longer triggered the latent software defect"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 10:01 AM PDT, the Lambda Frontend fleet started scaling in response to an increase in service traffic, within the normal daily traffic patterns"
+        }
+      ],
+      "derived": {
+        "17:01": "10:01 PDT + 7 h"
+      }
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 11:49 AM PDT, the Lambda Frontend fleet"
+        },
+        {
+          "source": "main",
+          "text": "crossed a capacity threshold that had previously never been reached within a single cell"
+        },
+        {
+          "source": "main",
+          "text": "Starting at 11:49 AM PDT on June 13th, 2023, customers experienced increased error rates and latencies for Lambda function invocations"
+        }
+      ],
+      "derived": {
+        "18:49": "11:49 PDT + 7 h"
+      }
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "By 12:26 PM PDT, engineers had identified the latent software defect"
+        }
+      ],
+      "derived": {
+        "19:26": "12:26 PDT + 7 h"
+      }
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "By 1:45 PM PDT, Lambda was fully recovered for synchronous function invocations."
+        }
+      ],
+      "derived": {
+        "20:45": "13:45 PDT + 7 h"
+      }
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "By 3:37 PM PDT, the AWS Lambda service had resumed normal operations, and all services dependent on Lambda were operating normally."
+        },
+        {
+          "source": "main",
+          "text": "Lambda completed processing the backlog of asynchronous events"
+        }
+      ],
+      "derived": {
+        "22:37": "15:37 PDT + 7 h"
+      }
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "ensure that all cells are bounded to a well-tested size to avoid future unexpected scaling issues"
+        }
+      ]
+    }
+  }
+}

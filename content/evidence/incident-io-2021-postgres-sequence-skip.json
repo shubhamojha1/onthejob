@@ -1,0 +1,98 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "July 12, 2021 — 8 min read"
+        },
+        {
+          "source": "main",
+          "text": "The other day, we started getting strange reports from some customers"
+        }
+      ],
+      "derived": {
+        "2021-07-12": "the date of the post, which says the reports came \"the other day\""
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "A significant proportion of incident ID sequences appeared to have suffered the same fate"
+        },
+        {
+          "source": "main",
+          "text": "another customer who had seen their incident IDs jump from #INC-7 to #INC-39"
+        },
+        {
+          "source": "main",
+          "text": "the fact that the difference was consistent with the first report, and was exactly 32"
+        },
+        {
+          "source": "main",
+          "text": "No data had gone missing, or been misattributed, it was confusing for customers"
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the follower (which in many cases had a sequence value up to 32 ahead) became the new primary"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we had upgraded our database recently, which involves spinning up a follower, then promoting it to be the primary"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Postgres pre-allocates 32 numbers in a sequence"
+        },
+        {
+          "source": "main",
+          "text": "follower nodes will see the state \"that would prevail on the primary if it were to crash\", which as above, is likely to be up to 32 ahead of the current sequence value"
+        },
+        {
+          "source": "main",
+          "text": "became the new primary, at which point all sequences essentially jumped 32 values forward"
+        }
+      ]
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we started getting strange reports from some customers of incident.io"
+        },
+        {
+          "source": "main",
+          "text": "appeared to have jumped unexpectedly"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "in this case we leaned on Postgres, specifically Postgres sequences, to control the numeric portion of the ID for us"
+        },
+        {
+          "source": "main",
+          "text": "we want a sequence of IDs that"
+        }
+      ]
+    }
+  }
+}

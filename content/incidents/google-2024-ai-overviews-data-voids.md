@@ -4,22 +4,36 @@ company: Google
 title: "AI Overviews grounded answers in satire and trolls"
 year: 2024
 date: "2024-05-14"
-duration: "~2 weeks to major mitigations"
-duration_minutes: 20160
+duration: "~16 days"
+duration_minutes: 23040
 classes:
   - bad-deploy
 patterns:
   - data-void-grounding
   - untrusted-content-grounding
   - workload-profile-blind-spot
-impact: "Some US Search users received odd, inaccurate, or unhelpful AI Overviews, including answers grounded in satire, sarcastic forum posts, and misleading user-generated advice, even though policy-violating responses were rare overall."
-cause: "Broad launch exposed AI Overviews to queries missing from prelaunch tests"
-trigger: "After red-teaming, typical-query evaluation, and limited traffic tests, Google launched AI Overviews broadly in the US; millions of users then supplied novel and nonsensical queries missing from the prelaunch distribution."
-mechanism: "The model used Google's web rankings for grounding. In a data void, one of the few apparently relevant pages could be satire or a republished joke. Other failures came from sarcastic forum posts, misread webpage language, and questions that should not have triggered an overview."
-lesson: "Evaluate retrieval and generation separately, measure source quality when evidence is sparse, and abstain when the query or evidence is unreliable. Google added nonsense detection, limited satire and user-generated content, restricted weak query classes, retained hard-news restrictions, and strengthened health protections."
+impact: "Some Google searches in the U.S. showed AI answers that were odd, wrong or unhelpful, such as advice to use glue on pizza. Answers that broke Google's content rules were rare."
+cause: "AI answers relied on joke pages and forum posts when good sources were scarce"
+trigger: "Google released AI Overviews to everyone in the U.S. Millions of people then tried searches that testing had not covered."
+mechanism: "AI Overviews write answers from the top web results. For an unusual question, one of the only pages could be a joke that another site had republished, and the answer repeated it. Other wrong answers came from sarcastic forum posts or from misreading a page."
+lesson: "An AI answer is only as good as the page behind it. When good sources are scarce, show ordinary search results instead of a written answer."
+timeline:
+  - at: "2024-05-14"
+    event: "AI Overviews began rolling out to everyone in the U.S."
+    failure: true
+  - at: "2024-05-30"
+    event: "Google explained the errors and said it had made more than a dozen improvements."
+detection: "People shared odd and wrong answers on social media."
+contributing_factors:
+  - "The system was not good enough at spotting nonsense questions and jokes."
+  - "Forum posts could be used for advice even when they were misleading."
 interview: "AI answers depend on the sources they retrieve. Show citations and use normal search when those sources are weak."
 source: "https://blog.google/products-and-platforms/products/search/ai-overviews-update-may-2024/"
 sourceLabel: "Google product incident explanation"
+second_source:
+  url: "https://blog.google/products-and-platforms/products/search/generative-ai-google-search-may-2024/"
+  label: "Google launch post"
+  note: "gives the date AI Overviews began rolling out"
 source_quote: "But some odd, inaccurate or unhelpful AI Overviews certainly did show up."
 archive_url: ""
 date_added: "2026-08-08"

@@ -1,0 +1,182 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "2025-09-12 17:57 | The Tenant API Service becomes overwhelmed as new versions are deploying."
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "2025-09-12 17:57 | The Tenant API Service becomes overwhelmed"
+        },
+        {
+          "source": "main",
+          "text": "2025-09-12 19:12 | The problematic changes to the Tenant API Service are reverted, and Dashboard Availability returns to 100%."
+        }
+      ],
+      "derived": {
+        "75": "17:57 to 19:12 UTC"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The Cloudflare dashboard was severely impacted throughout the full duration of the incident."
+        },
+        {
+          "source": "main",
+          "text": "The Cloudflare API was severely impacted for two periods during the incident when the Tenant API Service was down."
+        },
+        {
+          "source": "main",
+          "text": "the outage did not affect services on Cloudflare’s network"
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This bug caused repeated, unnecessary calls to the Tenant Service API."
+        },
+        {
+          "source": "main",
+          "text": "Tenant Service is part of our API request authorization logic"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This bug caused repeated, unnecessary calls to the Tenant Service API."
+        },
+        {
+          "source": "main",
+          "text": "A new version of the Cloudflare Dashboard is released which contains a bug that will trigger many more calls"
+        },
+        {
+          "source": "main",
+          "text": "This behavior coincided with a service update to the Tenant Service API"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the API call executed many times during a single dashboard render instead of just once"
+        },
+        {
+          "source": "main",
+          "text": "Without Tenant Service, API request authorization can not be evaluated. When authorization evaluation fails, API requests return 5xx status codes."
+        },
+        {
+          "source": "main",
+          "text": "it had an impact on other APIs and the dashboard"
+        },
+        {
+          "source": "main",
+          "text": "When we restarted the Tenant Service, everyone’s dashboard began to re-authenticate with the API. This caused the API to become unstable again"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "2025-09-12 16:32 | A new version of the Cloudflare Dashboard is released which contains a bug"
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "2025-09-12 17:50 | A new version of the Tenant API Service is deployed."
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "2025-09-12 17:57 | The Tenant API Service becomes overwhelmed as new versions are deploying. Dashboard Availability begins to drop"
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "2025-09-12 18:17 | After providing more resources to the Tenant API Service, the Cloudflare API climbs to 98% availability, but the dashboard does not recover."
+        }
+      ]
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "2025-09-12 18:58 | In an attempt to restore dashboard availability, some erroring codepaths were removed"
+        },
+        {
+          "source": "main",
+          "text": "This was ultimately a bad change and causes API Impact again."
+        }
+      ]
+    },
+    "timeline.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "2025-09-12 19:12 | The problematic changes to the Tenant API Service are reverted, and Dashboard Availability returns to 100%."
+        }
+      ]
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our automatic alerting service quickly identified the correct people to join the call and start working on remediation."
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the Tenant Service was not allocated sufficient capacity to handle spikes in load like this"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We’ve been migrating our services over to Argo Rollouts but have not yet updated the Tenant Service to use it."
+        },
+        {
+          "source": "main",
+          "text": "automatically rolls back that service on a detected error"
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "found it difficult to identify which requests were retries vs new requests"
+        }
+      ]
+    }
+  }
+}

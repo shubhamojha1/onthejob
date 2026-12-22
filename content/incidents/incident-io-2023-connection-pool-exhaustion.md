@@ -1,10 +1,10 @@
 ---
 id: incident-io-2023-connection-pool-exhaustion
 company: incident.io
-title: Unnecessary Slack transactions starved database connection pool
+title: "Short transactions used up every database connection"
 year: 2023
-date: '2023-02-01'
-duration: ~2 weeks of intermittent timeouts
+date: "2023-01-15"
+duration: "14 days"
 duration_minutes: 20160
 classes:
   - resource-exhaustion
@@ -14,27 +14,15 @@ patterns:
   - slow-investigation-without-observability
   - whack-a-mole-debugging
   - intermittent-hard-to-reproduce
-impact: >-
-  incident.io's API experienced intermittent 20-second timeouts over two weeks
-  in early 2023, causing customers to see request failures whenever connection
-  pool slots were fully occupied.
-cause: "Each Slack modal submission held a database connection for the whole request"
-trigger: >-
-  Every submission of a Slack modal (the /inc slash command confirmation) was
-  silently opening a database transaction for the full duration of the request,
-  holding a connection pool slot even when no transactional guarantees were
-  needed.
-mechanism: >-
-  High volumes of concurrent Slack modal submissions each held a connection pool
-  slot for their full duration → all available connections were consumed → other
-  API requests queued waiting for a connection → requests hit the 20-second
-  timeout and failed; the intermittent nature made root cause identification
-  difficult across 24 separate fix attempts over two weeks.
-lesson: >-
-  Instrument your database connection pool with per-operation duration metrics
-  before an incident forces you to — connection pool exhaustion from many
-  unnecessary short transactions is invisible without that data, and the root
-  cause will look like a general slowdown with no obvious culprit.
+impact: "Some requests to incident.io's API timed out on and off over two weeks. In one failure, the request had waited almost 20 seconds for a database connection."
+cause: "Unneeded transactions held database connections when Slack forms were sent"
+trigger: "Not one event: every time someone submitted a Slack form, the app opened a database transaction it usually did not need."
+mechanism: "A transaction holds one database connection until it ends. Many short transactions added up until no connections were free, so other requests had to wait and some timed out. No single slow query stood out, and the team made 24 changes before the problem was solved."
+lesson: "Measure how long each operation holds a database connection. Many short holds can use up the pool without any single slow query to blame."
+detection: "The team noticed the slowdowns, a customer reported one, and an error tool showed a burst of errors."
+contributing_factors:
+  - "The team could not see which operations held connections the longest."
+  - "The timeouts did not happen every day, so causes were hard to confirm."
 interview: "Track which endpoints hold database connections and for how long, not only how full the pool is."
 source: 'https://incident.io/blog/database-performance'
 sourceLabel: incident.io Engineering Blog
@@ -44,5 +32,5 @@ source_quote: >-
 archive_url: ''
 date_added: '2026-06-27'
 last_verified: '2026-06-27'
-verified: false
+verified: true
 ---

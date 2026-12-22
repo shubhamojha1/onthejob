@@ -1,0 +1,118 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We recently moved our infrastructure fully into Google Cloud. Most things went very smoothly, but there was one issue we came across last week"
+        },
+        {
+          "source": "main",
+          "text": "September 26, 2023 — 13 min read"
+        }
+      ],
+      "derived": {
+        "2023-09-19": "approximate: the week before the post of September 26"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "a larger-than-normal number of Postgres connection timeouts"
+        },
+        {
+          "source": "main",
+          "text": "Usage of this cache was also experiencing sporadic connection timeout issues."
+        },
+        {
+          "source": "main",
+          "text": "We recently moved our infrastructure fully into Google Cloud."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "When we looked at the number of new connections being opened per second, it was in the hundreds"
+        },
+        {
+          "source": "main",
+          "text": "it's very possible, even likely, that for a couple of seconds the anetd pod was indeed really busy"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We recently moved our infrastructure fully into Google Cloud."
+        },
+        {
+          "source": "main",
+          "text": "When we looked at the number of new connections being opened per second, it was in the hundreds"
+        },
+        {
+          "source": "main",
+          "text": "a larger-than-normal number of Postgres connection timeouts"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "can consume a significant amount of CPU resources, up to two or three vCPUs per instance. This occurs when there's a high volume of TCP connections being opened and closed rapidly on the node."
+        },
+        {
+          "source": "main",
+          "text": "we also see an increase in dropped packets on that node"
+        },
+        {
+          "source": "main",
+          "text": "it's very possible, even likely"
+        },
+        {
+          "source": "main",
+          "text": "we’d been making thousands of duplicate network calls to an external third party"
+        },
+        {
+          "source": "main",
+          "text": "The runaway query incident made things worse"
+        }
+      ]
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The trigger for this incident was a larger-than-normal number of Postgres connection timeouts."
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We were using a default configuration parameter of 2 idle connections"
+        },
+        {
+          "source": "main",
+          "text": "increasing the connection pool size from 2 to 20; therefore massively reducing the number of new connections which need to be opened"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "ensuring more sensible concurrency limits for outbound network calls"
+        }
+      ]
+    }
+  }
+}

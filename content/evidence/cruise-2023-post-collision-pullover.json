@@ -1,0 +1,157 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On October 2, 2023, a Cruise AV, operating in driverless mode, was involved in a collision"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On October 2, 2023, a Cruise AV, operating in driverless mode"
+        },
+        {
+          "source": "main",
+          "text": "On October 26, 2023, Cruise proactively paused operation of its driverless fleet"
+        }
+      ],
+      "derived": {
+        "34560": "October 2 to October 26 is 24 days"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "still made contact with the pedestrian"
+        },
+        {
+          "source": "main",
+          "text": "commanded the AV to attempt to pull over out of traffic, pulling the individual forward"
+        },
+        {
+          "source": "main",
+          "text": "Cruise proactively paused operation of its driverless fleet"
+        },
+        {
+          "source": "main",
+          "text": "This totaled 950 ADS units"
+        },
+        {
+          "source": "main",
+          "text": "Part 573 Safety Recall Report 23E-086"
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The Cruise ADS inaccurately characterized the collision as a lateral collision and commanded the AV to attempt to pull over out of traffic"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "collided with a pedestrian, propelling the pedestrian across their vehicle and onto the ground in the immediate path of the AV"
+        },
+        {
+          "source": "main",
+          "text": "vehicle traveling adjacent to a Cruise AV"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "braked aggressively but still made contact with the pedestrian"
+        },
+        {
+          "source": "main",
+          "text": "After coming to an initial stop, the AV attempted to pull over out of traffic"
+        },
+        {
+          "source": "main",
+          "text": "depends on the characteristics of the collision"
+        },
+        {
+          "source": "main",
+          "text": "The Cruise ADS inaccurately characterized the collision as a lateral collision"
+        },
+        {
+          "source": "main",
+          "text": "onto the ground in the immediate path of the AV"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On October 2, 2023, a Cruise AV, operating in driverless mode, was involved in a collision"
+        },
+        {
+          "source": "main",
+          "text": "Cruise immediately began an investigation of the incident."
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On October 3, 2023, Cruise met with the California Department of Motor Vehicles"
+        },
+        {
+          "source": "main",
+          "text": "Cruise also reported the incident to NHTSA that same day"
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On October 23, 2023, Cruise completed its review"
+        },
+        {
+          "source": "main",
+          "text": "whether and under what circumstances the issue could recur"
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On October 26, 2023, Cruise proactively paused operation of its driverless fleet"
+        }
+      ]
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Submission Date : NOV 07, 2023"
+        },
+        {
+          "source": "main",
+          "text": "Manufacturer Name : Cruise LLC"
+        }
+      ],
+      "derived": {
+        "2023-11-07": "NOV 07, 2023 in the quote"
+      }
+    }
+  }
+}

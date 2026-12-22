@@ -1,11 +1,11 @@
 ---
 id: circleci-2021-backwards-incompatible-schema-change
 company: CircleCI
-title: Backwards-incompatible schema change stalls all job execution
+title: "A database change stopped every CircleCI job"
 year: 2021
 date: '2021-11-08'
-duration: 53 min
-duration_minutes: 53
+duration: "~1 h 29 min"
+duration_minutes: 89
 classes:
   - bad-deploy
   - cascade
@@ -14,25 +14,24 @@ patterns:
   - rollback-makes-it-worse
   - thundering-herd-on-recovery
   - slow-node-provisioning
-impact: >-
-  All job executors were blocked from running customer jobs for roughly 53
-  minutes, with elevated queue times continuing for machine executors for over
-  an hour longer, affecting all CircleCI customers.
-cause: "Schema change made work queued before the deploy unreadable to new code"
-trigger: >-
-  A deploy changed a field type in the distribution service's database schema,
-  and work written before the deploy became unreadable to the new code.
-mechanism: >-
-  The schema change made pre-deploy data fail distribution, so the team rolled
-  back — but the rollback then made post-deploy data unreadable instead, keeping
-  errors flowing; a hotfix let the distributor ignore the field, and manual
-  compute scaling to absorb the resulting thundering herd was slowed because new
-  nodes provisioned too slowly, got marked unhealthy, and were terminated before
-  they could help.
-lesson: >-
-  A rollback is not automatically safe when a schema or format change has
-  already been written to storage in the new shape — verify backward AND forward
-  read compatibility before treating rollback as the safe default.
+impact: "No customer jobs could run for about 53 minutes. Jobs then waited longer than usual in the queue for another 36 minutes."
+cause: "New code could not read job data written before a database change"
+trigger: "A deployment changed the type of a field in the database that hands out jobs. Work queued before the deployment could no longer be read."
+mechanism: "The service that hands out jobs stops when it finds bad data and starts again, so unreadable entries blocked everything. Rolling back made it worse in a new way: jobs saved since the deployment became unreadable instead. A quick fix made the service ignore the field."
+lesson: "Rolling back is not always safe. Once new-format data has been written, the old code must be able to read it too."
+timeline:
+  - at: "2021-11-08 18:50"
+    event: "The database change was deployed and jobs stopped running."
+    failure: true
+  - at: "2021-11-08 19:43"
+    event: "Jobs began running again, but queues were still long (approximate time)."
+  - at: "2021-11-08 20:19"
+    event: "Queue times were back to normal."
+detection: "Engineers immediately saw errors and alerts after the deployment."
+contributing_factors:
+  - "Tests did not catch that the change was unsafe."
+  - "New servers were slow to start, so many were marked unhealthy and shut down."
+  - "A provider limited how quickly machines could be added."
 interview: "Keep database changes readable by both old and new code until the rollout and any rollback are complete."
 source: >-
   https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890
@@ -44,5 +43,5 @@ source_quote: >-
 archive_url: ''
 date_added: '2026-07-04'
 last_verified: '2026-07-04'
-verified: false
+verified: true
 ---

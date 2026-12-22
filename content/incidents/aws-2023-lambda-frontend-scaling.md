@@ -4,7 +4,7 @@ company: AWS
 title: Lambda Frontend Scaling Bug Breaks US-EAST-1
 year: 2023
 date: '2023-06-13'
-duration: 3h 48m
+duration: "3 h 48 min"
 duration_minutes: 228
 classes:
   - cascade
@@ -15,25 +15,25 @@ patterns:
   - cellular-blast-radius-containment
   - downstream-service-cascade
   - async-event-backlog
-impact: >-
-  A latent bug in Lambda's Frontend scaling logic degraded function invocations
-  in one cell of US-EAST-1 for nearly four hours, causing elevated errors and
-  latency across STS, Management Console, EKS cluster provisioning, Connect, and
-  EventBridge.
-cause: "Frontend auto-scaled past a new capacity threshold and hit a dormant bug"
-trigger: >-
-  The Lambda Frontend fleet auto-scaled past a capacity threshold in a single
-  cell that had never been reached before, exposing a dormant software defect.
-mechanism: >-
-  Crossing the new threshold caused execution environments to be allocated but
-  never actually put to use by the Frontend, so no usable capacity existed to
-  serve incoming invocations; synchronous calls errored out while asynchronous
-  and streaming events piled up in a backlog, and dependent AWS services
-  degraded in turn until engineers scaled the fleet back below the threshold.
-lesson: >-
-  Autoscaling systems can hide defects that only trigger past capacity levels
-  never previously exercised in production, so scaling logic must be tested well
-  beyond historical peak, not just up to it.
+impact: "Lambda functions in US-EAST-1 failed more often and ran slowly. Other AWS services that use Lambda, including STS, the Management Console, EKS, Connect and EventBridge, were affected too."
+cause: "Frontend scaled past a size never reached before and hit a hidden bug"
+trigger: "While scaling up for normal daily traffic, the Lambda Frontend crossed a capacity threshold that no single cell had reached before."
+mechanism: "Crossing the threshold set off a hidden bug. Lambda set aside environments to run customer code, but the Frontend never fully used them. New requests in that cell failed or slowed down, and events waiting to be processed piled up. Engineers scaled the Frontend back down to a size that avoided the bug."
+lesson: "Automatic scaling can hide bugs that only appear at sizes never reached before. Test well beyond past peaks, and cap each cell at a size you have tested."
+timeline:
+  - at: "2023-06-13 17:01"
+    event: "The Lambda Frontend began scaling up with normal daily traffic."
+  - at: "2023-06-13 18:49"
+    event: "The Frontend crossed the threshold, and errors and delays began."
+    failure: true
+  - at: "2023-06-13 19:26"
+    event: "Engineers identified the bug."
+  - at: "2023-06-13 20:45"
+    event: "Direct calls to Lambda functions had fully recovered."
+  - at: "2023-06-13 22:37"
+    event: "The backlog was cleared and all dependent services were normal."
+contributing_factors:
+  - "Cells were not all limited to a size that had been tested."
 interview: "Test scaling thresholds like code, and split capacity into independent cells so one scaling failure stays contained."
 source: 'https://aws.amazon.com/message/061323/'
 sourceLabel: AWS post-event summary
@@ -44,5 +44,5 @@ source_quote: >-
 archive_url: ''
 date_added: '2026-07-25'
 last_verified: '2026-07-25'
-verified: false
+verified: true
 ---

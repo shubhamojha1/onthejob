@@ -1,10 +1,10 @@
 ---
 id: github-2020-proxysql-file-descriptor-exhaustion
 company: GitHub
-title: ProxySQL file descriptor limit silently capped by system process manager
+title: "Four GitHub disruptions from one overloaded database"
 year: 2020
 date: '2020-02-19'
-duration: 8h 14min total across 4 events (Feb 19–27)
+duration: "8 h 14 min"
 duration_minutes: 494
 classes:
   - resource-exhaustion
@@ -15,29 +15,25 @@ patterns:
   - master-database-hotspot
   - read-replica-misrouting
   - no-realistic-load-testing
-impact: >-
-  GitHub.com experienced degraded service for a combined 8 hours 14 minutes
-  across four events in late February 2020, with stalled writes on the mysql1
-  cluster affecting all authentication and core services that depended on it.
-cause: "Heavy query hit the primary and overloaded ProxySQL past its connection limit"
-trigger: >-
-  An unexpectedly resource-intensive query was routed to the mysql1 master
-  instead of the read replica pool, spiking load on ProxySQL beyond its
-  effective connection limit — a limit far lower than the team realized.
-mechanism: >-
-  Four distinct events, each with a different proximate trigger, all converged
-  on the same bottleneck: ProxySQL breaking under connection load because its
-  file descriptor limit was silently reduced from 1,073,741,824 to 65,536 by
-  the system process manager. Event 1 (Feb 19): resource-heavy query misrouted
-  to master overloaded ProxySQL. Event 2 (Feb 20): planned master promotion
-  caused unexpected load spike. Event 3 (Feb 25): connections crossed the
-  65,536 ceiling and the silent capping was finally discovered. Event 4 (Feb
-  27): application query changes spiked master load again before the fix was
-  fully in place.
-lesson: >-
-  Your process manager may silently cap OS resource limits like LimitNOFILE to a
-  value orders of magnitude below what you configured — always check the actual
-  ulimits live in production processes, not just the config files.
+impact: "GitHub service was degraded for a total of 8 hours and 14 minutes across four separate events in nine days."
+cause: "Database load spikes overwhelmed ProxySQL, whose file limit was too low"
+trigger: "Each event began differently. In the first, a heavy query meant for the read replicas was sent to the main database by mistake."
+mechanism: "All four events put too much load on one database cluster, mysql1. In the first two, ProxySQL, which shares out database connections, was overloaded. The third passed a connection threshold and showed that its file limit had been cut to 65,536 without warning. In the fourth, new query patterns slowed the cluster itself."
+lesson: "Another program can quietly lower a limit you set. Check the limits on the running process, not only the ones in the config file."
+timeline:
+  - at: "2020-02-19 15:17"
+    event: "A heavy query was sent to the main database by mistake and overloaded ProxySQL."
+    failure: true
+  - at: "2020-02-20 21:31"
+    event: "Planned database maintenance caused a similar failure."
+  - at: "2020-02-25 16:36"
+    event: "Connections passed a critical threshold and writes stalled."
+  - at: "2020-02-27 14:31"
+    event: "Changed query patterns overloaded the main database."
+contributing_factors:
+  - "The process manager cut the file limit from 1,073,741,824 to 65,536 without warning."
+  - "Systems were not tested together at realistic load before full release."
+  - "Much of the core data still sat in one database cluster."
 interview: "Check limits on the running process, not only in configuration, and confirm they remain correct after a restart."
 source: >-
   https://github.blog/news-insights/company-news/february-service-disruptions-post-incident-analysis/
@@ -48,5 +44,5 @@ source_quote: >-
 archive_url: ''
 date_added: '2026-06-27'
 last_verified: '2026-06-27'
-verified: false
+verified: true
 ---

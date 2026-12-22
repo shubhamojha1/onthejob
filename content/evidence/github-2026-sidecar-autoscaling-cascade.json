@@ -1,0 +1,142 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On August 17, 2026, from 13:28–21:15 UTC (7h 47m)"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On August 17, 2026, from 13:28–21:15 UTC (7h 47m)"
+        }
+      ],
+      "derived": {
+        "467": "7 h 47 min"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "GitHub.com experienced elevated errors and latency across Issues, Pull Requests, APIs, Actions, and Copilot. At peak, web/API error rates were approximately 20%, while archive and raw-content downloads reached approximately 50%."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "an Istio sidecar pod reaching its concurrency limits and failing to auto scale correctly because of a misconfigured policy that watched host service but not sidecar limits"
+        },
+        {
+          "source": "main",
+          "text": "due to a new peak in traffic"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "network saturation on load balancers in Central US due to a new peak in traffic"
+        },
+        {
+          "source": "main",
+          "text": "an Istio sidecar pod reaching its concurrency limits and failing to auto scale correctly"
+        },
+        {
+          "source": "main",
+          "text": "our Central US datacenter"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "a misconfigured policy that watched host service but not sidecar limits"
+        },
+        {
+          "source": "main",
+          "text": "four HAProxy nodes exhausted their flow limits, degrading the gateway auth path and causing widespread authentication latency and failures"
+        },
+        {
+          "source": "main",
+          "text": "network saturation on load balancers"
+        },
+        {
+          "source": "main",
+          "text": "optimistic retry logic which overloaded internal load balancers"
+        },
+        {
+          "source": "main",
+          "text": "a latent retry bug in VS Code that amplified traffic by approximately 10x and caused delayed recovery for the Copilot Token Service"
+        },
+        {
+          "source": "main",
+          "text": "GitHub.com experienced elevated errors"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On August 17, 2026, from 13:28–21:15 UTC (7h 47m), GitHub.com experienced elevated errors and latency"
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Most services recovered by 16:36 UTC as our Central US datacenter recovered"
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Actions was degraded until approximately 18:03 UTC"
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Copilot Token Service fully recovered by 21:02"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Complicating factors that impeded recovery included a number of scraping attacks on codeload endpoints."
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "a failed token operation could generate many extra requests and enter a retry loop"
+        },
+        {
+          "source": "main",
+          "text": "Residual Copilot authentication failures continued because client retry behavior amplified load"
+        }
+      ]
+    }
+  }
+}

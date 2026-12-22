@@ -1,0 +1,143 @@
+{
+  "checked": {
+    "main": "2026-12-22",
+    "second": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "criminals assaulted our network with a DDoS attack on March 24"
+        },
+        {
+          "source": "main",
+          "text": "David wrote this on Mar 26 2014"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The main attack lasted a total of an hour and 40 minutes starting at 8:32 central time and ending around 10:12."
+        },
+        {
+          "source": "main",
+          "text": "it wasn’t until 11:08 that access was restored for everyone, everywhere"
+        }
+      ],
+      "derived": {
+        "156": "8:32 to 11:08 central time"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Basecamp and the other services were completely unavailable for 45 minutes, and intermittently up and down or slow for the rest"
+        },
+        {
+          "source": "main",
+          "text": "ending around 10:12"
+        },
+        {
+          "source": "main",
+          "text": "it wasn’t until 11:08 that access was restored for everyone, everywhere"
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The combined flow was in excess of 20Gbps."
+        },
+        {
+          "source": "main",
+          "text": "working with them to remove bogus traffic"
+        }
+      ],
+      "derived": {
+        "20": "20Gbps in the quote",
+        "Gbps": "20Gbps in the quote"
+      }
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "Criminals attacked the Basecamp network with a distributed denial-of-service attack (DDoS) this morning. The attackers tried to extort us for money to make it stop."
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The attack was a combination of SYN flood, DNS reflection, ICMP flooding, and NTP amplification."
+        },
+        {
+          "source": "main",
+          "text": "filtering through a single provider and working with them to remove bogus traffic"
+        },
+        {
+          "source": "main",
+          "text": "Basecamp got put in network quarantine by other providers, so it wasn’t until 11:08 that access was restored for everyone, everywhere"
+        }
+      ],
+      "derived": {
+        "4": "four methods are named in the quote"
+      }
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The main attack lasted a total of an hour and 40 minutes starting at 8:32 central time and ending around 10:12."
+        }
+      ],
+      "derived": {
+        "13:32": "08:32 CDT + 5 h"
+      }
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The main attack lasted a total of an hour and 40 minutes starting at 8:32 central time and ending around 10:12."
+        }
+      ],
+      "derived": {
+        "15:12": "10:12 CDT + 5 h"
+      }
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "it wasn’t until 11:08 that access was restored for everyone, everywhere"
+        }
+      ],
+      "derived": {
+        "16:08": "11:08 CDT + 5 h"
+      }
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "There was a 20-minute delay between our first learning of the attack and reporting it to our customers via Twitter and status."
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the site received more traffic than ever in the past, and it too had availability problems"
+        }
+      ]
+    }
+  }
+}

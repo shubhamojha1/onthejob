@@ -1,0 +1,161 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Last week on Wednesday, January 8th, GitHub experienced an outage of our DNS infrastructure."
+        }
+      ],
+      "derived": {
+        "2014-01-08": "Wednesday, January 8th in the quote; that date was a Wednesday in 2014"
+      }
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "our customers experienced 42 minutes of downtime of services along with an additional 1 hour and 35 minutes of downtime within a subset of repositories"
+        }
+      ],
+      "derived": {
+        "137": "42 minutes plus 1 hour 35 minutes"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "our customers experienced 42 minutes of downtime of services along with an additional 1 hour and 35 minutes of downtime within a subset of repositories"
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "only the authoritative name server was restarted due to a bug in our Puppet manifests"
+        },
+        {
+          "source": "main",
+          "text": "requesting authoritative DNS records from an IP that was no longer serving DNS"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "only the authoritative name server was restarted due to a bug in our Puppet manifests. As a result, our caching name server was requesting authoritative DNS records from an IP that was no longer serving DNS."
+        },
+        {
+          "source": "main",
+          "text": "update the IP addresses our name servers used to send queries and receive responses"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "this query requires a functioning DNS infrastructure to complete successfully"
+        },
+        {
+          "source": "main",
+          "text": "this deployment removed a significant amount of records from our name servers"
+        },
+        {
+          "source": "main",
+          "text": "a subset of our fileservers were actively refusing connections due to what we found out later was memory exhaustion, exacerbated by the spawning of a significant number of processes"
+        },
+        {
+          "source": "main",
+          "text": "The failing fileservers began creating a back pressure in our routing layer that prevented connections to healthy fileservers."
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our rollout began on the afternoon of the 8th at 13:20 PM PST. Changes were deployed to the first DNS server, and an initial verification led us to believe the changes had been rolled out successfully."
+        }
+      ],
+      "derived": {
+        "21:20": "13:20 PST + 8 h"
+      }
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We proceeded to deploy to the second name server at 13:29 PM PST"
+        },
+        {
+          "source": "main",
+          "text": "problems began manifesting nearly immediately"
+        },
+        {
+          "source": "main",
+          "text": "certain DNS queries were timing out"
+        }
+      ],
+      "derived": {
+        "21:29": "13:29 PST + 8 h"
+      }
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our caching and authoritative name servers were reloaded at 13:49 PST, resolving DNS query timeouts. However, we observed that certain queries were now incorrectly returning NXDOMAIN."
+        },
+        {
+          "source": "main",
+          "text": "The missing DNS records were restored"
+        }
+      ],
+      "derived": {
+        "21:49": "13:49 PST + 8 h"
+      }
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Full service was restored for all of our customers by 15:47 PM PST."
+        }
+      ],
+      "derived": {
+        "23:47": "15:47 PST + 8 h"
+      }
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the output from this API call verification was not adequately checked for sanity before being converted into a zone file"
+        },
+        {
+          "source": "main",
+          "text": "our DNS zone files had become corrupted"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we should have seen several protective measures kick in to automatically remove these servers from service. These mechanisms did not fire off as designed"
+        },
+        {
+          "source": "main",
+          "text": "filesevers became so exhausted"
+        }
+      ]
+    }
+  }
+}
