@@ -1,7 +1,7 @@
 /**
  * Split impact copy into plain text and "damage readout" metrics — the
  * durations, percentages, times and counts that carry the blast radius.
- * Used by the impact line on cards/report pages and by scripts/og-cards.ts.
+ * Used by the summary on incident pages.
  */
 
 const METRIC = new RegExp(

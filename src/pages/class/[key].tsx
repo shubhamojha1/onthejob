@@ -9,7 +9,7 @@ import { Band } from '../../components/Band'
 import { Drawing } from '../../components/Drawing'
 import { DRAWINGS } from '../../lib/cells'
 import { IncidentTable } from '../../components/IncidentTable'
-import { SITE_URL as SITE } from '../../lib/site'
+import { SITE_URL as SITE, cardUrl } from '../../lib/site'
 
 interface ClassPageData {
   key: FailureClassKey
@@ -46,11 +46,11 @@ export function Component() {
         <meta property="og:description" content={desc} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE}/class/${key}`} />
-        <meta property="og:image" content={`${SITE}/cards/class-${key}.png`} />
+        <meta property="og:image" content={cardUrl(`cards/class-${key}.png`)} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={desc} />
-        <meta name="twitter:image" content={`${SITE}/cards/class-${key}.png`} />
+        <meta name="twitter:image" content={cardUrl(`cards/class-${key}.png`)} />
       </Head>
 
       <Band>

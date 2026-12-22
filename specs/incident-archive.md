@@ -89,6 +89,8 @@ All new fields start optional, so existing files stay valid.
 - `--failure` red marks failure class labels, duration meters, summary figures
   and `failure: true` timeline entries. Never focus, hover or ordinary links.
 - Graphics are drawn from data or failure behaviour. No images.
+- Link preview images (`scripts/og-cards.ts`) look like the page headers and take
+  their colours from `global.css`. Raise `CARD_VERSION` when their design changes.
 - No gradients, shadows, rounded corners, icons or logos.
 
 ## Invariants
@@ -107,7 +109,6 @@ All new fields start optional, so existing files stay valid.
 - No hydration errors loading a production `/?pattern=` link.
 
 ## Non-goals
-- Social card images (`scripts/og-cards.ts`) keep their current look.
 - Taxonomy changes.
 - Backfilling timelines, detection and contributing factors before launch.
 - Removing npm packages; the user runs any uninstall.
