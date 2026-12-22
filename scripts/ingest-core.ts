@@ -120,7 +120,10 @@ function callClaudeCli(prompt: string): string {
   // wandering off-task (reading/rewriting unrelated incident files) instead of
   // returning bare JSON, which is both the direct cause of "invalid JSON"
   // extraction failures and a live prompt-injection surface.
-  const args = ['-p', '--output-format', 'text', '--tools', '']
+  // A bare '' arg gets dropped by cmd.exe when Node spawns via shell:true
+  // (required for the .cmd shim on Windows), leaving --tools with no value.
+  // '""' survives that quoting on Windows and is equivalent on POSIX.
+  const args = ['-p', '--output-format', 'text', '--tools', NEEDS_SHELL ? '""' : '']
   if (process.env.CLAUDE_CLI_MODEL) args.push('--model', process.env.CLAUDE_CLI_MODEL)
   const res = spawnSync('claude', args, {
     input: prompt,
@@ -246,11 +249,20 @@ function shellSafe(s: string): string {
 }
 
 export function run(file: string, args: string[], opts: { quiet?: boolean } = {}): string {
-  return execFileSync(file, args, {
+  const useShell = NEEDS_SHELL && (file === 'gh' || file === 'claude') // git.exe is a real exe everywhere
+  // With shell:true, Node hands args to cmd.exe as a plain space-joined
+  // string instead of a real argv — it does no quoting of its own. Any arg
+  // with whitespace (a PR title, a label description) then splits into
+  // several of gh's argv entries. shellSafe() already strips quote chars
+  // from free-form values, so a bare wrap is enough — no escaping needed.
+  const finalArgs = useShell
+    ? args.map(a => (a === '' || /\s/.test(a)) ? `"${a}"` : a)
+    : args
+  return execFileSync(file, finalArgs, {
     cwd: ROOT,
     encoding: 'utf-8',
     stdio: ['ignore', 'pipe', opts.quiet ? 'ignore' : 'inherit'],
-    shell: NEEDS_SHELL && (file === 'gh' || file === 'claude'), // git.exe is a real exe everywhere
+    shell: useShell,
   }).toString().trim()
 }
 
