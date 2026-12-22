@@ -72,7 +72,11 @@ async function main(): Promise<void> {
 
     process.stdout.write(`Checking ${id}... `)
     try {
-      const result = await checkSourceUrl(url)
+      // Status-page hosts sometimes drop or time out one request, so try twice.
+      const result = await checkSourceUrl(url).catch(async () => {
+        await new Promise(resume => setTimeout(resume, 2_000))
+        return checkSourceUrl(url)
+      })
       results.push({ id, url, ...result })
       const fallback = result.method === 'GET' ? ' via GET' : ''
       const restricted = ACCESS_RESTRICTED_STATUSES.has(result.status) ? ' protected' : ''
