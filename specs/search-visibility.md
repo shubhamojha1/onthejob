@@ -1,7 +1,7 @@
 # Search visibility
 
 Kind: edge
-Status: agreed (step 2A), 2026-12-22
+Status: agreed (steps 2A and 2B), 2026-12-22
 
 ## Goal
 People and AI assistants find an incident page when they ask about that outage,
@@ -21,9 +21,19 @@ and can tell from the result that it answers their question.
   recorded choice. `llms.txt` lists every incident.
 - `npm run check-pages` enforces this on the built HTML, locally and in CI.
 
+## On-site search
+- The rules live in `src/lib/search-config.ts`. The build and the browser share them.
+- Filler words are ignored. Every other word must match; if nothing has them all,
+  any of them will do.
+- Words that mean the same find the same incidents. Typos are forgiven, except in
+  numbers.
+- Results come best match first until the reader chooses a column.
+- `/?q=facebook` opens the archive with that search.
+- `src/lib/search.test.ts` lists real searches and the incident each must find.
+  When a sensible search fails, add it there first.
+
 ## Non-goals
 - Changing page addresses.
 - Summaries, "How was it fixed?" and an Affected line (step 3).
 - Company pages, `/about` and `/data` (steps 5 and 6). Company pages only for
   companies with two or more incidents.
-- On-site search (step 2B).

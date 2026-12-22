@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Head } from 'vite-react-ssg'
 import type MiniSearch from 'minisearch'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -8,11 +8,13 @@ import { IncidentFilters } from '../components/IncidentFilters'
 import { IncidentTable } from '../components/IncidentTable'
 import { OutageChart } from '../components/OutageChart'
 import tableData from '../generated/incidents-table.json'
-import { getSearchIndex, searchIds } from '../lib/search'
+import { getSearchIndex } from '../lib/search'
+import { searchIds } from '../lib/search-config'
 import { siteData } from '../lib/seo'
 import { SITE_URL, cardUrl } from '../lib/site'
 import { filterRows } from '../lib/table'
 import type { IncidentRow, RowFilters } from '../lib/table'
+import type { Incident } from '../schema/incident'
 
 const rows = tableData as IncidentRow[]
 const companies = [...new Set(rows.map(row => row.company))].sort((a, b) => a.localeCompare(b))
@@ -47,7 +49,7 @@ export function Component() {
   const [params, setParams] = useSearchParams()
   const [query, setQuery] = useState('')
   const [pointedAt, setPointedAt] = useState<string | null>(null)
-  const [searchIndex, setSearchIndex] = useState<MiniSearch | null>(null)
+  const [searchIndex, setSearchIndex] = useState<MiniSearch<Incident> | null>(null)
   // The prerendered page has no query string, so URL filters wait until after mount.
   const [mounted, setMounted] = useState(false)
 
@@ -56,14 +58,37 @@ export function Component() {
     getSearchIndex().then(setSearchIndex).catch(console.error)
   }, [])
 
+  // The search box and ?q= follow each other. Typing reaches the address after a pause.
+  const urlQuery = params.get('q') ?? ''
+  const written = useRef('')
+  useEffect(() => {
+    if (urlQuery === written.current) return
+    written.current = urlQuery
+    setQuery(urlQuery)
+  }, [urlQuery])
+  useEffect(() => {
+    const text = query.trim()
+    if (text === written.current) return
+    const timer = setTimeout(() => {
+      written.current = text
+      setParams(previous => {
+        const next = new URLSearchParams(previous)
+        if (text) next.set('q', text)
+        else next.delete('q')
+        return next
+      }, { replace: true, preventScrollReset: true })
+    }, 300)
+    return () => clearTimeout(timer)
+  }, [query, setParams])
+
   const filters = useMemo(() => (mounted ? readFilters(params) : {}), [mounted, params])
 
   const visible = useMemo(() => {
     const matching = filterRows(rows, filters)
     const text = query.trim()
     if (!text) return matching
-    const ids = searchIndex ? searchIds(searchIndex, text) : null
-    return matching.filter(row => ids?.has(row.id) || matchesText(row, text))
+    if (!searchIndex) return matching.filter(row => matchesText(row, text))
+    return searchIds(searchIndex, text).flatMap(id => matching.find(row => row.id === id) ?? [])
   }, [filters, query, searchIndex])
 
   const matching = useMemo(() => new Set(visible.map(row => row.id)), [visible])
@@ -79,9 +104,10 @@ export function Component() {
 
   function clearFilters() {
     setQuery('')
+    written.current = ''
     setParams(previous => {
       const next = new URLSearchParams(previous)
-      for (const name of ['class', 'company', 'year', 'pattern']) next.delete(name)
+      for (const name of ['q', 'class', 'company', 'year', 'pattern']) next.delete(name)
       return next
     }, { replace: true, preventScrollReset: true })
   }
@@ -125,7 +151,7 @@ export function Component() {
           total={rows.length}
         />
 
-        <IncidentTable rows={visible} longest={longest} onPoint={setPointedAt} />
+        <IncidentTable rows={visible} ranked={query.trim() !== ''} longest={longest} onPoint={setPointedAt} />
 
         <nav className="oj-section oj-class-nav" aria-labelledby="failure-classes">
           <h2 id="failure-classes">Failure classes</h2>
