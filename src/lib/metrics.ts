@@ -8,7 +8,7 @@ const METRIC = new RegExp(
   [
     /\d{1,2}:\d{2}(?::\d{2})?(?:\s?UTC)?/.source, // clock times: 17:57 UTC
     /\$[\d,.]+(?:\s?(?:million|billion|k|M|B))?/.source, // money
-    /\b\d[\d,.]*(?:\s?(?:%|ms|min(?:ute)?s?|h(?:ours?)?|hrs?|sec(?:ond)?s?|days?|weeks?|months?|TB|GB|PB|million|billion|thousand))?\b/.source,
+    /\b\d[\d,.]*(?:%|\s?(?:ms|min(?:ute)?s?|h(?:ours?)?|hrs?|sec(?:ond)?s?|days?|weeks?|months?|TB|GB|PB|million|billion|thousand)\b|\b)/.source,
   ].join('|'),
   'gi',
 )
