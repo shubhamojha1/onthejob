@@ -1,7 +1,7 @@
 ---
 id: github-2026-sidecar-autoscaling-cascade
 company: GitHub
-title: Sidecar autoscaling failure cascades across GitHub
+title: "A missed scaling limit spread failures across GitHub"
 year: 2026
 date: '2026-08-17'
 duration: 7 h 47 min
@@ -13,25 +13,24 @@ classes:
 patterns:
   - slow-autoscaling
   - retry-amplification
-impact: >-
-  During a worldwide disruption of GitHub's collaboration, automation, and
-  authentication services, roughly one in five web or API requests failed at
-  peak, along with about half of archive and raw-file downloads.
-cause: "Traffic peak hit an Istio sidecar limit that autoscaling did not react to"
-trigger: >-
-  A new traffic peak saturated Central US load balancers after an Istio sidecar
-  hit its concurrency limit and an autoscaling policy failed to react to the
-  sidecar's capacity.
-mechanism: >-
-  Sidecar saturation spread until four HAProxy nodes exhausted their flow
-  limits, slowing the shared authentication path and disrupting many GitHub
-  services; optimistic gateway retries increased load, while a latent VS Code
-  retry loop amplified Copilot token traffic by roughly tenfold and prolonged
-  recovery.
-lesson: >-
-  Autoscaling and capacity monitoring must cover service-mesh sidecars and other
-  infrastructure limits, while every retry path needs a bounded budget and
-  backoff so recovery traffic cannot become a second outage.
+impact: "GitHub had errors and delays across Issues, Pull Requests, APIs, Actions and Copilot. At the peak, about 20% of web and API requests failed, as did about 50% of archive and raw file downloads."
+cause: "A traffic peak filled a helper process that automatic scaling did not watch"
+trigger: "Traffic reached a new peak in the Central US datacenter. A helper process, called a sidecar, hit its limit and did not scale up."
+mechanism: "The scaling rule watched the main service but not its sidecar. The failure spread until four load balancer nodes had no capacity left, which slowed sign-in checks across GitHub. Automatic retries added load. A retry bug in VS Code multiplied traffic to one Copilot service by about ten and delayed its recovery."
+lesson: "Automatic scaling must watch every part that can fill up, including helper processes. Limit retries so that recovery traffic does not cause more failures."
+timeline:
+  - at: "2026-08-17 13:28"
+    event: "Errors and delays began across GitHub."
+    failure: true
+  - at: "2026-08-17 16:36"
+    event: "Most services had recovered."
+  - at: "2026-08-17 18:03"
+    event: "Actions had recovered (approximate time)."
+  - at: "2026-08-17 21:02"
+    event: "The Copilot Token Service had fully recovered."
+contributing_factors:
+  - "Automated scraping attacks slowed the recovery."
+  - "One failed sign-in to Copilot could set off many more requests."
 interview: >-
   Scale on every constrained layer, not just the application process. Cap
   retries with budgets and backoff so partial failures do not multiply load.

@@ -4,37 +4,23 @@ company: incident.io
 title: Database upgrade made incident IDs skip 32 numbers
 year: 2021
 date: '2021-07-12'
-duration: < 1 day (investigation and fix)
+duration: "Not stated"
 classes:
   - bad-deploy
-  - automation-misfire
 patterns:
   - follower-promotion-state-divergence
   - wal-preallocation-surprise
   - user-visible-internal-counter
   - missing-upgrade-validation
   - implicit-guarantee-mismatch
-impact: >-
-  Multiple customer organizations saw their incident identifiers jump by up to
-  32 (e.g. from #INC-20 to #INC-52), eroding trust in the numbering system,
-  though no data was lost or misattributed.
-cause: "Promoted follower carried sequence values up to 32 ahead of the old primary"
-trigger: >-
-  A routine database upgrade that spun up a follower node and promoted it to
-  primary — the follower was carrying Postgres sequence values up to 32 ahead of
-  the old primary, because Postgres pre-allocates 32 sequence values before
-  writing them to the WAL.
-mechanism: >-
-  Postgres pre-logs 32 sequence values in advance to avoid logging every single
-  increment → follower nodes always track a state up to 32 ahead of the current
-  committed value → promoting the follower as the new primary during the upgrade
-  made all per-organization incident sequences jump by up to 32 → customers saw
-  large unexpected gaps in their incident numbering.
-lesson: >-
-  Never expose raw Postgres sequences as meaningful user-facing identifiers —
-  sequences do not guarantee gap-free increments and any failover, crash, or
-  upgrade can silently advance them by up to 32; use an explicit MAX+1 approach
-  instead.
+impact: "Incident numbers jumped by 32 for a significant share of customers, for example from #INC-7 to #INC-39. No data was lost, but customers were confused."
+cause: "Promoted database copy had counters up to 32 ahead of the original"
+trigger: "A database upgrade created a copy of the database and promoted it to be the main one."
+mechanism: "Postgres reserves 32 numbers at a time and tells its copies that they are all used. A copy can therefore be up to 32 ahead. When the copy became the main database, each counter carried on from that higher number."
+lesson: "Database sequences do not promise numbers without gaps. If customers see the numbers, assign them in a way that guarantees each is one more than the last."
+detection: "Customers reported that their incident numbers had jumped."
+contributing_factors:
+  - "Customer-facing numbers relied on a database feature that does not prevent gaps."
 interview: "Database sequences prevent duplicate IDs but can leave gaps. Use a counter updated inside the transaction when numbering must be gap-free."
 source: 'https://incident.io/blog/one-two-skip-a-few'
 sourceLabel: incident.io Engineering Blog
@@ -45,5 +31,5 @@ source_quote: >-
 archive_url: ''
 date_added: '2026-06-27'
 last_verified: '2026-06-27'
-verified: false
+verified: true
 ---

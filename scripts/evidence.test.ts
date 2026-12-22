@@ -62,6 +62,9 @@ test('a second source must be listed and from an approved publisher', () => {
   const listed = (url: string) => ({ ...incident, second_source: { url, label: 'Other', note: 'Measurements' } })
   const checked = { ...second, checked: { main: '2026-02-05', second: '2026-02-05' } }
   assert.match(checkEvidence(listed('https://news.test/a'), checked).join(), /news\.test is not an approved publisher/)
+  for (const url of ['https://gist.github.com/someone/1', 'https://gist.github.com/cwebberOps/../someone/1', 'https://blog.cloudflare.com.evil.test/a']) {
+    assert.match(checkEvidence(listed(url), checked).join(), /not an approved publisher/)
+  }
   assert.deepEqual(checkEvidence(listed('https://blog.cloudflare.com/a'), checked), [])
 })
 

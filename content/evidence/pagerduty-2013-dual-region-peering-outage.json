@@ -1,0 +1,217 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "That’s what happened on Saturday, April 13, at around 8:00am Pacific Time."
+        },
+        {
+          "source": "main",
+          "text": "Outage Post-Mortem – April 13, 2013"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 8:18am, our monitoring system detects multiple-provider failure for notifications"
+        },
+        {
+          "source": "main",
+          "text": "At 8:53am, PagerDuty notification dispatch system was able to reach quorum and started to process all queued notifications"
+        }
+      ],
+      "derived": {
+        "35": "8:18 to 8:53 AM Pacific"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "PagerDuty wasn’t able to dispatch notifications for 18 minutes between 8:35am and 8:53am"
+        },
+        {
+          "source": "main",
+          "text": "At 8:18am, our monitoring system detects multiple-provider failure for notifications"
+        },
+        {
+          "source": "main",
+          "text": "most of the notifications are still going through, but with increased latencies and error rates"
+        }
+      ],
+      "derived": {
+        "17": "8:18 to 8:35 AM Pacific"
+      }
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "degradation in a peering point used by two AWS regions"
+        },
+        {
+          "source": "main",
+          "text": "This peering point experienced an outage that resulted in both of our datacenters going offline."
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "connectivity issue begins due to a peering point degrading in Northern California"
+        },
+        {
+          "source": "main",
+          "text": "two of the datacenters shared a common peering point"
+        },
+        {
+          "source": "main",
+          "text": "hosted in three different datacenters"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "something not specifically built into our design was the ability to survive the failure of two datacenters at once"
+        },
+        {
+          "source": "main",
+          "text": "the goal of it being able to survive the outage of an entire datacenter"
+        },
+        {
+          "source": "main",
+          "text": "hosted in three different datacenters"
+        },
+        {
+          "source": "main",
+          "text": "it couldn’t establish quorum due to high network latency"
+        },
+        {
+          "source": "main",
+          "text": "a misconfiguration on our coordinator service prevented us from recovering quickly"
+        }
+      ],
+      "derived": {
+        "1": "\"an entire datacenter\" in the quote"
+      }
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 7:57am, according to AWS, connectivity issue begins due to a peering point degrading in Northern California"
+        }
+      ],
+      "derived": {
+        "14:57": "07:57 PDT + 7 h"
+      }
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 8:11am, PagerDuty on-call engineer is paged about an issue with the one of the nodes in our notification dispatch system"
+        }
+      ],
+      "derived": {
+        "15:11": "08:11 PDT + 7 h"
+      }
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 8:18am, our monitoring system detects multiple-provider failure for notifications"
+        },
+        {
+          "source": "main",
+          "text": "most of the notifications are still going through, but with increased latencies and error rates"
+        }
+      ],
+      "derived": {
+        "15:18": "08:18 PDT + 7 h"
+      }
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 8:35am, PagerDuty completely loses its ability to dispatch notification"
+        }
+      ],
+      "derived": {
+        "15:35": "08:35 PDT + 7 h"
+      }
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 8:53am, PagerDuty notification dispatch system was able to reach quorum and started to process all queued notifications"
+        }
+      ],
+      "derived": {
+        "15:53": "08:53 PDT + 7 h"
+      }
+    },
+    "timeline.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 9:23am, according to AWS, connectivity issue at the Northern California peering point ends"
+        }
+      ],
+      "derived": {
+        "16:23": "09:23 PDT + 7 h"
+      }
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 7:57am, according to AWS, connectivity issue begins"
+        },
+        {
+          "source": "main",
+          "text": "At 8:11am, PagerDuty on-call engineer is paged about an issue with the one of the nodes in our notification dispatch system"
+        }
+      ],
+      "derived": {
+        "14": "7:57 to 8:11 AM Pacific"
+      }
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we didn’t have adequate logging to debug issues within some of our systems"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "most of the failed coordinator processes were restarted manually"
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we didn’t have good visibility into the inter-host connectivity"
+        }
+      ]
+    }
+  }
+}

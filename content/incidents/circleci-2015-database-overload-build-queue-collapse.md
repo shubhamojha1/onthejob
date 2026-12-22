@@ -1,11 +1,11 @@
 ---
 id: circleci-2015-database-overload-build-queue-collapse
 company: CircleCI
-title: Database contention triggers day-long build queue collapse
+title: "An overloaded database froze the build queue again"
 year: 2015
 date: '2015-10-14'
-duration: ~17 h
-duration_minutes: 1020
+duration: "~18 h 3 min"
+duration_minutes: 1083
 classes:
   - cascade
   - resource-exhaustion
@@ -14,26 +14,30 @@ patterns:
   - missing-operational-tooling
   - throttle-misfire
   - manual-state-repair
-impact: >-
-  Linux builds were backed up or completely halted for roughly 17 hours across
-  two days, affecting nearly all CircleCI customers' CI/CD pipelines during peak
-  usage.
-cause: "Peak build demand exposed database contention that blocked dequeuing"
-trigger: >-
-  Rising build demand at peak traffic exposed database contention that prevented
-  builds from being dequeued, and the standard scaling tools had no effect on
-  the growing backlog.
-mechanism: >-
-  Queued database operations backed up faster than mitigation attempts could
-  isolate the cause, forcing a failover to a new primary to kill stuck
-  operations; once builds were flowing again, a separate bug blocked builds from
-  ever reaching the runnable state, and the built-in failure-backoff throttles
-  misfired and slowed recovery further, requiring engineers to build ad hoc
-  tooling live to manually push builds through in batches.
-lesson: >-
-  Investing in architecture to reduce a known failure mode isn't enough — also
-  build and rehearse the operational tooling needed to intervene quickly when
-  that failure mode recurs at larger scale.
+impact: "CircleCI's Linux builds queued up or did not run at all. For a time the company cancelled every build and ran none."
+cause: "Peak demand overloaded the database behind the build queue"
+trigger: "At the busiest time of the week, load on the database grew until builds could no longer leave the queue. No single change was found to explain it."
+mechanism: "Work waiting on the database piled up faster than it cleared, so engineers switched to another primary database to drop it. By 07:00 UTC builds seemed to run normally, but others were stuck and had to be pushed through in batches. Limits meant to slow the system during failures then held back the recovery."
+lesson: "When you know how a system fails, build and practise the tools to step in, as well as improving the design. Building them during an outage costs hours."
+timeline:
+  - at: "2015-10-14 20:17"
+    event: "The build queue was growing even though capacity sat unused."
+    failure: true
+  - at: "2015-10-14 21:02"
+    event: "CircleCI reported the problem on its status page."
+  - at: "2015-10-15 00:11"
+    event: "Engineers switched to a different primary database."
+  - at: "2015-10-15 07:00"
+    event: "Builds seemed to be running normally, and CircleCI said so."
+  - at: "2015-10-15 08:00"
+    event: "Engineers found more builds that were stuck."
+  - at: "2015-10-15 14:20"
+    event: "The last of the leftover builds were run."
+detection: "The operations team noticed that the usual ways of adding capacity had no effect."
+contributing_factors:
+  - "No tools existed for reducing load quickly, so engineers built them during the outage."
+  - "A similar database failure in July had led to design work rather than emergency tools."
+  - "Customers got no updates for three hours overnight."
 interview: "Split heavily used data across isolated stores before one shared database becomes the bottleneck. Build outage tools before you need them."
 source: 'https://status.circleci.com/incidents/8rklh3qqckp1'
 sourceLabel: CircleCI Status
@@ -43,5 +47,5 @@ source_quote: >-
 archive_url: ''
 date_added: '2026-07-04'
 last_verified: '2026-07-04'
-verified: false
+verified: true
 ---

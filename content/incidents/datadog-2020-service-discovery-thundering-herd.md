@@ -1,11 +1,11 @@
 ---
 id: datadog-2020-service-discovery-thundering-herd
 company: Datadog
-title: Service discovery collapse took down all systems for 10 hours
+title: "Restarting a small cluster disrupted Datadog's US region"
 year: 2020
 date: '2020-09-24'
-duration: ~10 h
-duration_minutes: 600
+duration: "12 h 33 min"
+duration_minutes: 753
 classes:
   - thundering-herd
   - cascade
@@ -15,31 +15,26 @@ patterns:
   - hidden-coupling-through-migration
   - no-break-glass-automation
   - quorum-loss-from-overload
-impact: >-
-  The US region of Datadog was degraded for roughly 10 hours on September 24–25,
-  2020, with the web tier hitting 60–90% error rates, leaving customers unable
-  to reliably access dashboards, alerts, APM, or infrastructure monitoring.
-cause: "Cluster recycling set off a DNS query flood from a misconfigured intake cluster"
-trigger: >-
-  A routine recycling of a small latency-measuring cluster caused its service
-  discovery entries to disappear, prompting the intake cluster — which had been
-  silently misconfigured a month earlier to use the local DNS resolver instead
-  of a static file — to flood service discovery with non-cached NXDOMAIN queries
-  at 10× normal volume within seconds.
-mechanism: >-
-  The NXDOMAIN flood overwhelmed the service discovery cluster, which lost
-  quorum → once node-level DNS caches expired, every service across the platform
-  joined a thundering herd hammering the same broken cluster → service discovery
-  could no longer register services or answer queries → services failed to
-  locate dependencies or load runtime config at startup → the web tier sustained
-  60–90% error rates; recovery required manually isolating the cluster,
-  controlling re-admission, and iteratively removing hard dependencies service
-  by service.
-lesson: >-
-  Service discovery and configuration systems must serve stale data gracefully
-  when overloaded rather than failing hard — any system that grapples for a
-  central dependency at startup turns a localized failure into a platform-wide
-  thundering herd.
+impact: "Datadog's US region was degraded, and 60-90% of requests to its website failed. Dashboards, alerts, logs and monitoring were at times slow, unreliable or switched off."
+cause: "A flood of DNS requests broke the system services use to find each other"
+trigger: "Engineers restarted a small cluster that measures delays. While it was gone, a much larger cluster kept asking where it was, raising DNS requests tenfold in ten seconds."
+mechanism: "The flood overwhelmed the cluster that tracks where every service runs. Once saved DNS answers expired, services everywhere asked it at the same time and made things worse. Most services could not find the others they needed or load their settings. Adding servers did not help, because the overloaded ones could not admit new ones."
+lesson: "When a shared directory of services is overloaded, keep using its last known answers. Failing outright turns one local problem into a problem everywhere."
+timeline:
+  - at: "2020-09-24 14:27"
+    event: "The US region began to degrade."
+    failure: true
+  - at: "2020-09-24 20:18"
+    event: "The website and API had fully recovered."
+  - at: "2020-09-25 01:00"
+    event: "Alerts had fully recovered."
+  - at: "2020-09-25 03:00"
+    event: "APM, the last affected product, had fully recovered."
+detection: "Teams opened an internal incident a few minutes after the larger cluster began failing. The public notice came about 20 minutes later."
+contributing_factors:
+  - "A faulty change a month earlier made the larger cluster depend on live DNS answers."
+  - "Answers saying a service does not exist were not saved, so clients kept asking."
+  - "Many of the usual repair tools depended on the system that had failed."
 interview: "Recovery creates its own traffic spike. Reconnect clients gradually so service discovery stays available."
 source: 'https://www.datadoghq.com/blog/2020-09-25-infrastructure-connectivity-issue/'
 sourceLabel: Datadog Engineering Blog
@@ -49,5 +44,5 @@ source_quote: >-
 archive_url: ''
 date_added: '2026-06-27'
 last_verified: '2026-06-27'
-verified: false
+verified: true
 ---

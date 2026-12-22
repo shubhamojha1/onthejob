@@ -4,7 +4,7 @@ company: AWS
 title: Config change killed Seoul region DNS for 84 minutes
 year: 2018
 date: '2018-11-22'
-duration: 1 h 24 min
+duration: "1 h 24 min"
 duration_minutes: 84
 classes:
   - config-change
@@ -14,24 +14,25 @@ patterns:
   - no-minimum-capacity-guardrail
   - missing-removal-throttle
   - regional-blast-radius
-impact: >-
-  EC2 instances in the AWS AP-NORTHEAST-2 (Seoul) region were unable to resolve
-  DNS for 84 minutes, affecting all customers running workloads in that region.
-cause: "DNS config update removed the minimum healthy hosts setting"
-trigger: >-
-  A configuration update to the EC2 DNS resolver fleet incorrectly removed the
-  setting specifying the minimum number of healthy hosts, causing the system to
-  fall back to a dangerously low default value.
-mechanism: >-
-  With the minimum healthy hosts threshold effectively zeroed out, the fleet
-  shed healthy hosts below the capacity needed to serve queries → DNS resolution
-  from within EC2 instances began failing across the entire Seoul region;
-  recovery required manually stopping further host removal and then restoring
-  fleet capacity to prior levels.
-lesson: >-
-  Configuration parameters that control minimum capacity thresholds must have
-  semantic validation — silently defaulting to zero when a floor setting is
-  removed is a single config push away from a regional outage.
+impact: "EC2 instances in the Seoul region could not reliably look up DNS names for 84 minutes. Network connections and DNS lookups outside EC2 were not affected."
+cause: "Config update removed the minimum number of healthy DNS servers"
+trigger: "A configuration update wrongly removed the setting for the minimum number of healthy hosts in the DNS fleet that serves EC2."
+mechanism: "Without the setting, the system used a very low default, so fewer healthy hosts stayed in service. With less capacity, DNS queries from EC2 instances began to fail. Engineers first stopped more hosts being removed, then restored capacity, which took most of the recovery time."
+lesson: "Check that a config change makes sense before applying it. If a minimum capacity setting goes missing, stop the change instead of falling back to a very low default."
+timeline:
+  - at: "2018-11-21 23:19"
+    event: "DNS lookups on EC2 instances began to have problems."
+    failure: true
+  - at: "2018-11-21 23:21"
+    event: "Engineers were alerted."
+  - at: "2018-11-21 23:48"
+    event: "Engineers found the root cause."
+  - at: "2018-11-22 00:43"
+    event: "DNS queries from EC2 instances fully recovered."
+detection: "Engineers were alerted two minutes after the problem began."
+contributing_factors:
+  - "Configuration updates were not checked for whether they made sense."
+  - "Nothing limited how much healthy capacity could be removed each hour."
 interview: "Reject unsafe configuration changes. If a minimum capacity setting is removed, do not silently replace it with a dangerous default."
 source: 'https://aws.amazon.com/message/74876-2/'
 sourceLabel: AWS Post-Event Summary
@@ -42,5 +43,5 @@ source_quote: >-
 archive_url: ''
 date_added: '2026-06-27'
 last_verified: '2026-06-27'
-verified: false
+verified: true
 ---

@@ -1,0 +1,209 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "hope to be operational by morning PST. Posted Jul 07, 2015 - 09:55 UTC"
+        }
+      ],
+      "derived": {
+        "2015-07-07": "Jul 07, 2015 in the quote"
+      }
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "hope to be operational by morning PST. Posted Jul 07, 2015 - 09:55 UTC"
+        },
+        {
+          "source": "main",
+          "text": "Nearly all stuck builds have been cleared, and service has resumed to normal."
+        },
+        {
+          "source": "main",
+          "text": "Posted Jul 08, 2015 - 03:42 UTC"
+        }
+      ],
+      "derived": {
+        "1067": "first status post, 09:55 UTC on 7 July, to 03:42 UTC on 8 July"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we were dequeueing on the order of one build per minute"
+        },
+        {
+          "source": "main",
+          "text": "our build queue was at a complete standstill"
+        },
+        {
+          "source": "main",
+          "text": "We’ve canceled all queued jobs."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "When GitHub's hooks started up again we saw a sustained surge with an arrival rate several multiples of our normal peak."
+        },
+        {
+          "source": "main",
+          "text": "it's built on top of our main database"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we stopped receiving push hooks from GitHub"
+        },
+        {
+          "source": "main",
+          "text": "After an hour or so, GitHub's hooks did come back"
+        },
+        {
+          "source": "main",
+          "text": "we saw a sustained surge with an arrival rate several multiples of our normal peak"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "it's built on top of our main database"
+        },
+        {
+          "source": "main",
+          "text": "going from \"everything is fine\" to \"fully unresponsive\" within 2 minutes"
+        },
+        {
+          "source": "main",
+          "text": "we triggered a stepdown and promoted a secondary. Unfortunately, this didn't work - the new primary was quickly overwhelmed by activity."
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We are experiencing a performance issue on a DB which is affecting the whole platform."
+        },
+        {
+          "source": "main",
+          "text": "hope to be operational by morning PST. Posted Jul 07, 2015 - 09:55 UTC"
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We’re deploying new, better DB hardware, and monitoring as it’s spinning up. We’ve canceled all queued jobs."
+        },
+        {
+          "source": "main",
+          "text": "Will continue to update as more information is available. Posted Jul 07, 2015 - 18:39 UTC"
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We’ve cleared the queue and we are processing builds as they arrive right now"
+        },
+        {
+          "source": "main",
+          "text": "Posted Jul 07, 2015 - 20:45 UTC"
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The switch to the new DB hardware is complete. Builds are running again"
+        },
+        {
+          "source": "main",
+          "text": "Posted Jul 07, 2015 - 22:26 UTC"
+        }
+      ]
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Nearly all stuck builds have been cleared, and service has resumed to normal."
+        },
+        {
+          "source": "main",
+          "text": "Posted Jul 08, 2015 - 03:42 UTC"
+        }
+      ]
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our first indication of a problem was that we stopped receiving push hooks from GitHub."
+        },
+        {
+          "source": "main",
+          "text": "although our queue length was rising, our build capacity was not being fully utilized"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we have been working on new build scheduling infrastructure, but it is not fully deployed"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "having so many more customers than the last time this occurred"
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "it being in the middle of the West-coast daytime, our busiest period of the day"
+        }
+      ]
+    },
+    "contributing_factors.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "when we reduced capacity to throttle the hooks naturally they significantly outnumbered our customer traffic, making it impossible for our customers to reach us"
+        }
+      ]
+    },
+    "contributing_factors.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the builds which failed as result of the stepdown were re-enqueued, driving more DB operations and further growing the build queue"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the service disruption that occurred in the Northern Virginia (US-EAST-1) Region on July 30th, 2024"
+        }
+      ],
+      "derived": {
+        "2024-07-30": "July 30th, 2024 in the quote"
+      }
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Between 2:45 PM PDT and 9:37 PM PDT on July 30th, some AWS services in the Northern Virginia (US-EAST-1) Region experienced increased latencies and elevated error rates."
+        }
+      ],
+      "derived": {
+        "412": "2:45 PM to 9:37 PM PDT"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Between 2:45 PM PDT and 9:37 PM PDT on July 30th, some AWS services in the Northern Virginia (US-EAST-1) Region experienced increased latencies and elevated error rates."
+        },
+        {
+          "source": "main",
+          "text": "The impacted services included CloudWatch Logs, Amazon Data Firehose, the event framework that publishes Amazon S3 events, Amazon Elastic Container Service (ECS), AWS Lambda, Amazon Redshift, and AWS Glue."
+        },
+        {
+          "source": "main",
+          "text": "The backlog of delayed S3 events completed processing at 2:38 AM PDT on August 1st."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the cell management system incorrectly determined that the healthy hosts were unhealthy and began redistributing shards"
+        },
+        {
+          "source": "main",
+          "text": "one of the Kinesis Data Streams cells"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "a routine deployment began in a single availability zone of the Kinesis cell with this novel workload profile. The change did not affect operations, but the act of taking hosts in and out of service triggered the issue"
+        },
+        {
+          "source": "main",
+          "text": "The impacted Kinesis cell had an unusually high number of low throughput shards"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "a small number of hosts received a very large number of these low throughput shards to process"
+        },
+        {
+          "source": "main",
+          "text": "the status messages became very large in size"
+        },
+        {
+          "source": "main",
+          "text": "the cell management system incorrectly determined that the healthy hosts were unhealthy and began redistributing shards"
+        },
+        {
+          "source": "main",
+          "text": "eventually overloaded another component that is used to provision secure connections"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 9:09 AM PDT on July 30th, 2024, a routine deployment began in a single availability zone of the Kinesis cell"
+        }
+      ],
+      "derived": {
+        "16:09": "09:09 PDT + 7 h"
+      }
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "By 2:45 PM PDT, requests made to the impacted Kinesis cell began to experience elevated latency and error rates."
+        }
+      ],
+      "derived": {
+        "21:45": "14:45 PDT + 7 h"
+      }
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 4:25 PM PDT, engineers deployed a change to shed load by reducing incoming stream volume from less time-sensitive internal workloads."
+        }
+      ],
+      "derived": {
+        "23:25": "16:25 PDT + 7 h"
+      }
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "at 5:39 PM PDT, error rates and latencies began to show signs of improvement"
+        }
+      ],
+      "derived": {
+        "00:39": "17:39 PDT + 7 h",
+        "2024-07-31": "17:39 PDT + 7 h"
+      }
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "By 7:21 PM PDT, the vast majority of requests to the Kinesis Data Streams cell were being processed normally."
+        }
+      ],
+      "derived": {
+        "02:21": "19:21 PDT + 7 h",
+        "2024-07-31": "19:21 PDT + 7 h"
+      }
+    },
+    "timeline.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "normal operations by 9:37 PM PDT with the recovery of the cell"
+        },
+        {
+          "source": "main",
+          "text": "The backlog of delayed S3 events completed processing at 2:38 AM PDT on August 1st."
+        }
+      ],
+      "derived": {
+        "04:37": "21:37 PDT + 7 h",
+        "2024-07-31": "21:37 PDT + 7 h"
+      }
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The cell management system focuses on balancing work based on throughput"
+        },
+        {
+          "source": "main",
+          "text": "an unusually high number of low throughput shards which the cell management system did not effectively distribute"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "make use of the impacted Kinesis Data Streams cell and had direct or indirect impact from this event"
+        },
+        {
+          "source": "main",
+          "text": "AWS services often use Kinesis Data Streams"
+        }
+      ]
+    }
+  }
+}

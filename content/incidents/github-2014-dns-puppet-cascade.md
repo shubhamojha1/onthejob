@@ -1,10 +1,10 @@
 ---
 id: github-2014-dns-puppet-cascade
 company: GitHub
-title: Puppet bug corrupted DNS and cascaded into fileserver exhaustion
+title: "A half-applied DNS change took down GitHub"
 year: 2014
 date: '2014-01-08'
-duration: 42 min full outage + 1 h 35 min partial
+duration: "2 h 17 min"
 duration_minutes: 137
 classes:
   - dns-bgp
@@ -16,27 +16,24 @@ patterns:
   - unsanitized-api-output-to-zone-file
   - resource-exhaustion-backpressure
   - no-full-validation-between-deploys
-impact: >-
-  GitHub.com was fully unavailable for 42 minutes on January 8, 2014, with an
-  additional 95 minutes of degraded access for a subset of repositories while
-  fileservers were triaged and restored.
-cause: "Puppet bug left the caching name server querying a dead DNS address"
-trigger: >-
-  A Puppet manifest bug caused only the authoritative name server to restart
-  after a firewall and DNS config change, leaving the caching name server
-  querying an IP that was no longer serving DNS.
-mechanism: >-
-  Caching name server timed out on DNS queries → a triggered deployment
-  attempted to rebuild the zone file via an API call that itself required
-  working DNS → the broken DNS caused the API to return partial data → the zone
-  file was generated with records stripped → mass NXDOMAIN responses;
-  simultaneously the DNS outage caused a process storm on fileservers → memory
-  exhaustion → routing layer back-pressure blocked access to healthy fileservers
-  too.
-lesson: >-
-  Deployment systems that regenerate critical infrastructure config (like DNS
-  zone files) must validate API responses for completeness before applying them
-  — and must never depend on the very service they are rebuilding.
+impact: "GitHub was down for 42 minutes. Some repositories were unavailable for a further 1 hour and 35 minutes."
+cause: "A bug restarted only one type of DNS server, leaving the other out of date"
+trigger: "GitHub changed the addresses its DNS servers use. A bug meant one type of server did not restart, so it kept asking an address that no longer answered."
+mechanism: "DNS queries timed out. A deployment run during the investigation rebuilt the DNS records using a tool that itself needed DNS, so many records were deleted. Meanwhile processes piled up on file servers until some ran out of memory, and those servers then blocked connections to healthy ones."
+lesson: "Check that generated DNS records are complete before using them. A tool that rebuilds DNS must not need working DNS to run."
+timeline:
+  - at: "2014-01-08 21:20"
+    event: "The first DNS server was changed, and initial checks passed."
+  - at: "2014-01-08 21:29"
+    event: "The second DNS server was changed, and problems began almost immediately."
+    failure: true
+  - at: "2014-01-08 21:49"
+    event: "DNS servers were reloaded, which ended the timeouts, but some records were now missing."
+  - at: "2014-01-08 23:47"
+    event: "Service was fully restored."
+contributing_factors:
+  - "The tool did not check its generated DNS records before applying them."
+  - "Safeguards that should have removed failing file servers did not work."
 interview: "Recovery tools must not depend on the system they repair. A DNS repair pipeline still needs to work when DNS is down."
 source: 'https://github.blog/news-insights/the-library/dns-outage-post-mortem/'
 sourceLabel: GitHub Blog
@@ -46,5 +43,5 @@ source_quote: >-
 archive_url: ''
 date_added: '2026-06-27'
 last_verified: '2026-06-27'
-verified: false
+verified: true
 ---

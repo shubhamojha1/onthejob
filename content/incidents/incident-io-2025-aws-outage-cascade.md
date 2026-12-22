@@ -1,11 +1,11 @@
 ---
 id: incident-io-2025-aws-outage-cascade
 company: incident.io
-title: AWS us-east-1 outage cascaded through four hidden third-party dependencies
+title: "An AWS outage hit incident.io through its suppliers"
 year: 2025
 date: '2025-10-20'
-duration: '~10h 30min (07:11–17:37 UTC, multiple services)'
-duration_minutes: 626
+duration: "~10 h 20 min"
+duration_minutes: 620
 classes:
   - dependency
   - cascade
@@ -15,30 +15,31 @@ patterns:
   - deployment-pipeline-dependency
   - dead-tuple-index-bloat
   - compounding-failures
-impact: >-
-  incident.io's on-call notifications were delayed for over two hours, SAML
-  authentication was intermittently unavailable, Scribe's AI note-taker was
-  offline for ~5 hours, and the deployment pipeline was blocked — all driven by
-  AWS us-east-1 dependency propagation through their telecom provider, auth
-  provider, transcription provider, and Docker Hub.
-cause: "AWS us-east-1 outage took down the telecom provider for on-call alerts"
-trigger: >-
-  AWS us-east-1 experienced a major outage at 07:11 UTC, taking down the telecom
-  provider incident.io relied on for SMS and phone call delivery of on-call
-  notifications.
-mechanism: >-
-  Telecom provider failure → SMS/phone notification requests started timing out
-  after retries → notifications shared queue capacity with Email, Slack, and
-  push channels, so all delivery types backed up → team tried to deploy code
-  fixes but their build pipeline implicitly depended on Docker Hub, which runs
-  on AWS and was also down → deployment blocked; in parallel, the escalation
-  worker's Postgres index filled with dead tuples from the burst of activity,
-  making more workers counterproductive rather than helpful.
-lesson: >-
-  Third-party provider risk runs much deeper than your direct dependencies —
-  audit not just which services you integrate with but which cloud provider each
-  one runs on, and verify that your deployment pipeline itself has no implicit
-  dependencies on the same failing infrastructure you need to fix.
+impact: "Phone and text alerts were delayed for about two hours, and other alerts were affected too. Some sign-ins failed, and the Scribe note taker could not join new calls during two periods."
+cause: "AWS outage took down several suppliers that incident.io relied on"
+trigger: "A major AWS outage began at 07:11 UTC. It took down suppliers that incident.io used for phone alerts, sign-in and transcription."
+mechanism: "Phone and text alerts took up to 30 seconds each to fail. They shared capacity with other alerts, so those were held up too. Engineers had a fix ready within ten minutes, but could not release it because their build system needed a file from Docker, which also runs on AWS. Adding workers slowed things further."
+lesson: "Find out which cloud each of your suppliers runs on. Make sure you can still release a fix when that cloud is down."
+timeline:
+  - at: "2025-10-20 07:11"
+    event: "The AWS outage began."
+  - at: "2025-10-20 07:17"
+    event: "Some sign-ins began to have problems."
+    failure: true
+  - at: "2025-10-20 07:21"
+    event: "An on-call engineer was alerted to failing texts and phone calls."
+  - at: "2025-10-20 09:26"
+    event: "The phone and text supplier recovered."
+  - at: "2025-10-20 09:45"
+    event: "Docker partly recovered, so engineers could release code again."
+  - at: "2025-10-20 17:37"
+    event: "The transcription supplier recovered after a second failure."
+detection: "An on-call engineer was alerted to a high rate of failed texts and phone calls."
+contributing_factors:
+  - "Different kinds of alert shared the same capacity."
+  - "Nobody had noticed that releasing code depended on AWS."
+  - "A database index filled with old entries, which slowed the search for the next alert."
+  - "An emergency traffic limit reached only the 10 busiest customers."
 interview: "Keep alerting and deployment fallbacks on independent providers. Otherwise, the same outage can block both paging and the fix."
 source: 'https://incident.io/blog/service-disruption-october-20th-2025'
 sourceLabel: incident.io Engineering Blog
@@ -49,5 +50,5 @@ source_quote: >-
 archive_url: ''
 date_added: '2026-06-27'
 last_verified: '2026-06-27'
-verified: false
+verified: true
 ---

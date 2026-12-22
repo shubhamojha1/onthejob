@@ -1,0 +1,177 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On August 5, some Sonnet 4 requests were misrouted to servers configured for the upcoming 1M token context window."
+        }
+      ],
+      "derived": {
+        "2025-08-05": "August 5 in the quote; the postmortem covers August and September 2025"
+      }
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The first bug was introduced on August 5"
+        },
+        {
+          "source": "main",
+          "text": "Rollout to our first-party platform and Google Cloud's Vertex AI was completed by September 16, and to AWS Bedrock by September 18."
+        }
+      ],
+      "derived": {
+        "63360": "August 5 to September 18 is 44 days"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This bug initially affected 0.8% of requests."
+        },
+        {
+          "source": "main",
+          "text": "At the worst impacted hour on August 31, 16% of Sonnet 4 requests were affected."
+        },
+        {
+          "source": "main",
+          "text": "Approximately 30% of Claude Code users who made requests during this period had at least one message routed to the wrong server type, resulting in degraded responses."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "some Sonnet 4 requests were misrouted to servers configured for the upcoming 1M token context window"
+        },
+        {
+          "source": "main",
+          "text": "the number of short-context requests routed to the 1M context servers"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On August 5, some Sonnet 4 requests were misrouted to servers configured for the upcoming 1M token context window."
+        },
+        {
+          "source": "main",
+          "text": "On August 29, a routine load balancing change unintentionally increased the number of short-context requests routed to the 1M context servers."
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the number of short-context requests routed to the 1M context servers"
+        },
+        {
+          "source": "main",
+          "text": "resulting in degraded responses"
+        },
+        {
+          "source": "main",
+          "text": "once a request was served by the incorrect server, subsequent follow-ups were likely to be served by the same incorrect server"
+        },
+        {
+          "source": "main",
+          "text": "Two more bugs arose from deployments on August 25 and 26."
+        },
+        {
+          "source": "main",
+          "text": "creating confusing and contradictory reports"
+        }
+      ],
+      "derived": {
+        "1000000": "1M in the quote",
+        "million": "1M in the quote"
+      }
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The first bug was introduced on August 5, affecting approximately 0.8% of requests made to Sonnet 4."
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On August 29, a routine load balancing change unintentionally increased the number of short-context requests routed to the 1M context servers."
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At the worst impacted hour on August 31, 16% of Sonnet 4 requests were affected."
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We deployed the fix on September 4."
+        }
+      ]
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "completed by September 16, and to AWS Bedrock by September 18"
+        }
+      ]
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "In early August, a number of users began reporting degraded responses from Claude. These initial reports were difficult to distinguish from normal variation in user feedback."
+        },
+        {
+          "source": "main",
+          "text": "By late August, the increasing frequency and persistence of these reports prompted us to open an investigation"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The evaluations we ran simply didn't capture the degradation users were reporting"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our internal privacy and security controls limit how and when engineers can access user interactions with Claude"
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "When negative reports spiked on August 29, we didn't immediately make the connection to an otherwise standard load balancing change."
+        }
+      ]
+    }
+  }
+}

@@ -1,35 +1,36 @@
 ---
 id: github-2026-abusive-traffic-504
 company: GitHub
-title: Public endpoints overwhelmed by abusive traffic
+title: "Abusive traffic caused errors for signed-out GitHub visitors"
 year: 2026
 date: '2026-06-08'
-duration: ~2 hours
-duration_minutes: 120
+duration: "~2 h 6 min"
+duration_minutes: 126
 classes:
-  - thundering-herd
+  - resource-exhaustion
 patterns:
   - undetected-traffic-surge
   - shared-resource-contention
   - request-queueing-cascade
   - manual-blocking-required
-impact: >-
-  Signed-out users experienced 504 errors (peaking at 34% error rate) for pull
-  requests, issues, and releases across GitHub.com for two hours; authenticated
-  users were unaffected.
-cause: "Surge of abusive traffic hit endpoints used by signed-out users"
-trigger: >-
-  A significant surge in abusive traffic targeting specific GitHub.com endpoints
-  used by unauthenticated users.
-mechanism: >-
-  Abusive traffic to public endpoints overwhelmed request processing capacity,
-  causing legitimate requests to queue beyond timeout thresholds and return
-  gateway timeout errors, degrading service availability for signed-out users
-  across multiple GitHub services.
-lesson: >-
-  Isolate unauthenticated traffic to separate backend resources or rate-limit
-  public endpoints independently to prevent malicious traffic surges from
-  degrading service for authenticated users.
+impact: "About 17% of requests from signed-out visitors to the affected GitHub pages timed out, and 34% at the peak. Some Actions workflows were also affected, but signed-in users were not."
+cause: "Surge of abusive traffic hit pages used by signed-out visitors"
+trigger: "Abusive traffic to certain GitHub.com pages rose sharply."
+mechanism: "The extra traffic left GitHub less able to answer requests from people who were not signed in. Those requests waited in a queue until they passed the time limit and failed. Engineers ended it by finding the pattern and blocking it."
+lesson: "Give public pages their own capacity and limits. Then a flood of abusive traffic cannot crowd out ordinary visitors or automated jobs."
+timeline:
+  - at: "2026-06-08 06:30"
+    event: "Signed-out visitors began getting errors (approximate time)."
+    failure: true
+  - at: "2026-06-08 06:50"
+    event: "Errors peaked at about 34% of requests (approximate time)."
+  - at: "2026-06-08 07:11"
+    event: "GitHub posted its first public notice."
+  - at: "2026-06-08 08:36"
+    event: "Affected services were fully restored."
+contributing_factors:
+  - "Automatic detection and blocking did not stop this kind of traffic."
+  - "Signed-out visitors and automated workflows used the same routes."
 interview: "Give public and signed-in traffic separate capacity and limits, so abuse cannot starve signed-in users."
 source: 'https://www.githubstatus.com/incidents/m7n7sm0sr1pz'
 sourceLabel: GitHub Status Page
@@ -39,5 +40,5 @@ source_quote: >-
 archive_url: ''
 date_added: '2026-07-14'
 last_verified: '2026-07-14'
-verified: false
+verified: true
 ---

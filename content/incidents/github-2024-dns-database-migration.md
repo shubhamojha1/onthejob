@@ -1,11 +1,11 @@
 ---
 id: github-2024-dns-database-migration
 company: GitHub
-title: Database Migration Cascades Into Site-Wide DNS Outage
+title: "A database migration broke one site's DNS"
 year: 2024
 date: '2024-10-11'
-duration: 19 h 12 min
-duration_minutes: 1152
+duration: "~7 h 40 min"
+duration_minutes: 460
 classes:
   - dns-bgp
   - cascade
@@ -16,25 +16,25 @@ patterns:
   - single-site-blast-radius
   - multi-phase-remediation
   - partial-service-degradation
-impact: >-
-  A single-site DNS outage degraded IDE code completions for 4% of Copilot
-  users, delayed 25% of Actions workflows by over 5 minutes, and caused a
-  complete code search outage for roughly 4 hours.
-cause: "Database migration stopped one site's DNS from resolving lookups"
-trigger: >-
-  A database migration at one of GitHub's sites caused the local DNS
-  infrastructure to stop resolving lookups.
-mechanism: >-
-  Engineers' attempts to recover the affected database triggered cascading
-  failures in the site's DNS systems; a first mitigation that repointed the
-  degraded site's DNS to a healthy site restored local resolution but broke
-  return connectivity from healthy sites back to the degraded one, forcing the
-  team to devise and deploy a second, temporary DNS resolution mechanism before
-  full recovery.
-lesson: >-
-  A quick mitigation for a localized infra failure can silently break cross-site
-  connectivity elsewhere, so any DNS or routing fix should be validated for its
-  effect on the broader topology before being treated as the resolution.
+impact: "Code search failed completely for about four hours. Code completions got worse for 4% of Copilot users, and 25% of Actions workflow users had delays of more than five minutes."
+cause: "Database migration stopped one site's DNS from working"
+trigger: "After a database migration, DNS servers at one GitHub site could no longer look up addresses."
+mechanism: "Attempts to recover the database caused further failures in that site's DNS. Pointing the site at another site's DNS fixed connections inside it, but broke connections from healthy sites back to it. Engineers then set up temporary DNS at the site itself, which worked."
+lesson: "Before calling a network fix complete, check traffic in both directions. A fix that works inside one site can cut it off from the others."
+timeline:
+  - at: "2024-10-11 05:59"
+    event: "DNS at one site began failing after the migration."
+  - at: "2024-10-11 17:31"
+    event: "Customers were first affected (approximate time)."
+    failure: true
+  - at: "2024-10-11 18:05"
+    event: "Engineers tried pointing the site at another site's DNS, which did not solve the problem."
+  - at: "2024-10-11 20:52"
+    event: "Engineers began setting up temporary DNS at the affected site."
+  - at: "2024-10-11 22:16"
+    event: "DNS at the site was fully healthy."
+  - at: "2024-10-12 01:11"
+    event: "The last code search problems were fixed."
 interview: "Keep each site's DNS independent from database maintenance, and test that failover still preserves connectivity between sites."
 source: >-
   https://github.blog/news-insights/company-news/github-availability-report-october-2024/
@@ -45,5 +45,5 @@ source_quote: >-
 archive_url: ''
 date_added: '2026-07-25'
 last_verified: '2026-07-25'
-verified: false
+verified: true
 ---

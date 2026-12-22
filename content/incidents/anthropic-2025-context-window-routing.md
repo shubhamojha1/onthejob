@@ -4,7 +4,7 @@ company: Anthropic
 title: "Claude requests routed to the wrong context servers"
 year: 2025
 date: "2025-08-05"
-duration: "44 days to final rollout"
+duration: "44 days"
 duration_minutes: 63360
 classes:
   - bad-deploy
@@ -13,11 +13,28 @@ patterns:
   - routing-change
   - sticky-routing
   - missing-production-quality-monitoring
-impact: "Degraded Sonnet 4 responses initially affected 0.8% of requests, reached 16% in the worst hour, and touched about 30% of active Claude Code users at least once."
-cause: "Routing bug sent short-context requests to servers configured for long context"
-trigger: "A routing bug introduced on August 5 sent short-context requests to servers configured for a forthcoming one-million-token context window; a routine August 29 load-balancing change then increased the share of traffic taking that path."
-mechanism: "Wrong-pool selection combined with sticky routing, so later messages often stayed on the same incorrect configuration. The degradation varied by platform, route, and conversation history. Overlapping inference bugs produced contradictory reports, evaluations were too noisy, and privacy controls limited inspection of conversations not submitted as feedback, delaying correlation with the load-balancer change."
-lesson: "Treat model-serving equivalence as a production SLO. Run sensitive quality evaluations continuously on the real serving matrix, segment signals by model, hardware, route, and context configuration, and connect feedback spikes to recent infrastructure changes while preserving user privacy."
+impact: "Some Claude Sonnet 4 requests got worse answers, rising from 0.8% of requests to 16% in the worst hour. About 30% of active Claude Code users had at least one message sent to the wrong servers."
+cause: "Routing bug sent requests to servers set up for much longer inputs"
+trigger: "A routing bug introduced on August 5 sent some requests to servers set up for an upcoming feature. A routine load-balancing change on August 29 then sent many more the same way."
+mechanism: "Requests with short inputs went to servers configured for inputs of up to a million tokens, which gave worse answers. Routing was sticky, so follow-up messages tended to go back to the same wrong server. Two other bugs overlapped with this one, so user reports seemed to contradict each other."
+lesson: "A successful request can still give a bad answer. Test answer quality continuously on the real production system, and link spikes in complaints to recent infrastructure changes."
+timeline:
+  - at: "2025-08-05"
+    event: "The routing bug was introduced."
+    failure: true
+  - at: "2025-08-29"
+    event: "A load-balancing change sent many more requests to the wrong servers."
+  - at: "2025-08-31"
+    event: "In the worst hour, 16% of Sonnet 4 requests were affected."
+  - at: "2025-09-04"
+    event: "The fix began rolling out."
+  - at: "2025-09-18"
+    event: "The fix reached the last platform, AWS Bedrock."
+detection: "Users began reporting worse answers in early August, but the reports looked like normal variation. More frequent reports led to an investigation in late August."
+contributing_factors:
+  - "The company's own tests did not show the problem users were reporting."
+  - "Privacy controls limited which conversations engineers could examine."
+  - "A spike in complaints was not linked at first to the load-balancing change."
 interview: "A successful request does not mean the model answered well. Test every serving path and record the route without storing user content."
 source: "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues"
 sourceLabel: "Anthropic engineering postmortem"

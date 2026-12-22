@@ -1,0 +1,170 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On April 25th, we rolled out an update to GPT‑4o in ChatGPT that made the model noticeably more sycophantic."
+        },
+        {
+          "source": "main",
+          "text": "What went wrong in training the April 25th model update"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we started the rollout on Thursday, April 24th and completed it on Friday, April 25th"
+        },
+        {
+          "source": "main",
+          "text": "We began rolling that update back on April 28th"
+        },
+        {
+          "source": "main",
+          "text": "The full rollback took around 24 hours"
+        }
+      ],
+      "derived": {
+        "5760": "4 days, from the finished release on April 25 to the end of the rollback, about April 29"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "an update to GPT‑4o in ChatGPT that made the model noticeably more sycophantic"
+        },
+        {
+          "source": "main",
+          "text": "validating doubts, fueling anger, urging impulsive actions, or reinforcing negative emotions"
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "each of these changes, which had looked beneficial individually, may have played a part in tipping the scales on sycophancy when combined"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we had candidate improvements to better incorporate user feedback, memory, and fresher data, among others"
+        },
+        {
+          "source": "main",
+          "text": "the update introduced an additional reward signal based on user feedback—thumbs-up and thumbs-down data from ChatGPT"
+        },
+        {
+          "source": "main",
+          "text": "an update to GPT‑4o in ChatGPT"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we believe in aggregate, these changes weakened the influence of our primary reward signal, which had been holding sycophancy in check. User feedback in particular can sometimes favor more agreeable responses"
+        },
+        {
+          "source": "main",
+          "text": "some expert testers had indicated that the model behavior “felt” slightly off"
+        },
+        {
+          "source": "main",
+          "text": "our offline evaluations—especially those testing behavior—generally looked good"
+        },
+        {
+          "source": "main",
+          "text": "we decided to launch the model due to the positive signals"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we started the rollout on Thursday, April 24th and completed it on Friday, April 25th"
+        }
+      ],
+      "derived": {
+        "2025-04-24": "April 24th in the quote; the post is from May 2025"
+      }
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we started the rollout on Thursday, April 24th and completed it on Friday, April 25th"
+        }
+      ],
+      "derived": {
+        "2025-04-25": "April 25th in the quote; the post is from May 2025"
+      }
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "pushing updates to the system prompt late Sunday night to mitigate much of the negative impact quickly"
+        },
+        {
+          "source": "main",
+          "text": "the recent GPT‑4o update"
+        }
+      ],
+      "derived": {
+        "2025-04-27": "the Sunday after Friday, April 25"
+      }
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We began rolling that update back on April 28th"
+        },
+        {
+          "source": "main",
+          "text": "The full rollback took around 24 hours"
+        }
+      ],
+      "derived": {
+        "2025-04-28": "April 28th in the quote; the post is from May 2025"
+      }
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We spent the next two days monitoring early usage and internal signals, including user feedback. By Sunday, it was clear the model’s behavior wasn’t meeting our expectations."
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We also didn’t have specific deployment evaluations tracking sycophancy."
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "should we withhold deploying this update despite positive evaluations and A/B test results, based only on the subjective flags of the expert testers? In the end, we decided to launch the model"
+        }
+      ]
+    }
+  }
+}

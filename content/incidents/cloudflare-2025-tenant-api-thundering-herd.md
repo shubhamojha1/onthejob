@@ -1,10 +1,10 @@
 ---
 id: cloudflare-2025-tenant-api-thundering-herd
 company: Cloudflare
-title: Dashboard bug overwhelmed auth API for 75 minutes
+title: "A dashboard bug overwhelmed Cloudflare's own API"
 year: 2025
 date: '2025-09-12'
-duration: ~1 h 15 min (two impact windows)
+duration: "1 h 15 min"
 duration_minutes: 75
 classes:
   - thundering-herd
@@ -15,29 +15,30 @@ patterns:
   - thundering-herd-on-restart
   - bad-patch-during-incident
   - missing-staged-rollout
-impact: >-
-  Cloudflare's dashboard was fully unavailable and its APIs experienced two
-  separate periods of severe degradation for roughly 75 minutes, affecting all
-  customers attempting to make configuration changes.
-cause: "Dashboard bug flooded the Tenant Service with calls during a deployment"
-trigger: >-
-  A dashboard release containing a React useEffect bug — an object in the
-  dependency array was recreated on every render, causing the hook to fire an
-  API call on every state change rather than once — was deployed hours before a
-  Tenant Service update, and the two changes combined to overwhelm the Tenant
-  Service at 17:57 UTC.
-mechanism: >-
-  The dashboard's runaway useEffect generated a flood of calls to the Tenant
-  Service → a simultaneous Tenant Service deployment pushed it past capacity →
-  because the Tenant Service gates authorization for all API requests, its
-  failure caused all APIs to return 5xx errors and the dashboard to go dark; a
-  rushed patch at 18:58 introduced a regression causing a second outage before a
-  full revert at 19:12 restored service.
-lesson: >-
-  Services sitting in the critical authorization path for all API requests need
-  staged rollouts with automatic rollback and substantial capacity headroom — a
-  single client-side loop bug can generate enough traffic to collapse
-  authentication for an entire platform.
+impact: "Cloudflare's dashboard was severely affected throughout, and its API during two periods. Traffic through Cloudflare's network was not affected."
+cause: "Dashboard bug flooded a service that every API request depends on"
+trigger: "A new dashboard version called the Tenant Service API far more often than needed. The extra calls coincided with an update to that service."
+mechanism: "Each time the page redrew, the dashboard repeated a call it should have made once. The calls overwhelmed the Tenant Service, which checks whether API requests are allowed, so other APIs returned errors too. When the service restarted, every dashboard signed in again at once and overloaded it again."
+lesson: "Give any service that every request depends on spare capacity, gradual releases and automatic rollback. One bug in a client can be enough to overload it."
+timeline:
+  - at: "2025-09-12 16:32"
+    event: "A dashboard version with the bug was released."
+  - at: "2025-09-12 17:50"
+    event: "A new version of the Tenant Service was deployed."
+  - at: "2025-09-12 17:57"
+    event: "The Tenant Service was overwhelmed and the dashboard began to fail."
+    failure: true
+  - at: "2025-09-12 18:17"
+    event: "With more resources, API availability rose to 98%, but the dashboard did not recover."
+  - at: "2025-09-12 18:58"
+    event: "A change meant to restore the dashboard made the API fail again."
+  - at: "2025-09-12 19:12"
+    event: "That change was reverted and the dashboard fully recovered."
+detection: "Automatic alerts quickly brought in the right people."
+contributing_factors:
+  - "The Tenant Service did not have enough capacity for a spike like this."
+  - "The service had not yet moved to the release system that rolls back automatically."
+  - "Engineers could not easily tell repeated requests from new ones."
 interview: "One client bug can overwhelm a shared service. Limit repeated requests before they reach critical authorization systems."
 source: >-
   https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage/
@@ -48,5 +49,5 @@ source_quote: >-
 archive_url: ''
 date_added: '2026-06-27'
 last_verified: '2026-06-27'
-verified: false
+verified: true
 ---

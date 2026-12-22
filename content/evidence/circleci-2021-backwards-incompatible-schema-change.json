@@ -1,0 +1,146 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "from approximately 18:50 UTC to 19:43 UTC on Monday, November 8, 2021"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "from approximately 18:50 UTC to 19:43 UTC on Monday, November 8, 2021"
+        },
+        {
+          "source": "main",
+          "text": "longer than usual queue times, particularly for machine executors, until 20:19 UTC"
+        }
+      ],
+      "derived": {
+        "89": "18:50 to 20:19 UTC"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Customer jobs were blocked in a “not running” state from approximately 18:50 UTC to 19:43 UTC"
+        },
+        {
+          "source": "main",
+          "text": "longer than usual queue times, particularly for machine executors, until 20:19 UTC"
+        }
+      ],
+      "derived": {
+        "53": "18:50 to 19:43 UTC",
+        "36": "19:43 to 20:19 UTC"
+      }
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "any work from before the deploy caused distribution to fail"
+        },
+        {
+          "source": "main",
+          "text": "we rolled out a deploy to change a field type in our distribution database"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we rolled out a deploy to change a field type in our distribution database. Incoming work received data of the new type, and any work from before the deploy caused distribution to fail."
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "it stops if it finds bad data and tries again from the start"
+        },
+        {
+          "source": "main",
+          "text": "With the revert, the data written between deploys became unreadable and caused distribution to fail."
+        },
+        {
+          "source": "main",
+          "text": "a modification that allowed the distribution system to simply ignore that field"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 18:50, we rolled out a deploy to change a field type in our distribution database."
+        },
+        {
+          "source": "main",
+          "text": "Customer jobs were blocked in a “not running” state from approximately 18:50 UTC"
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "from approximately 18:50 UTC to 19:43 UTC on Monday, November 8, 2021"
+        },
+        {
+          "source": "main",
+          "text": "The disruption continued as customers saw longer than usual queue times"
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "longer than usual queue times, particularly for machine executors, until 20:19 UTC"
+        }
+      ]
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We immediately saw errors and alerts related to the failure, and rolled back the change."
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we’ve identified gaps in our testing strategy"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the new nodes took longer than expected to join the fleet, which led to many of them being marked unhealthy and terminating"
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "provisioned more slowly due to provider rate limiting"
+        }
+      ]
+    }
+  }
+}

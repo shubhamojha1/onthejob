@@ -1,0 +1,171 @@
+{
+  "checked": {
+    "main": "2026-12-22",
+    "second": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "2014-07-07 19:40:00 - Deploy declared complete"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "Total impact: ~2hrs (Graphs indicate that increased maximum latency started at ~21:10)"
+        }
+      ],
+      "derived": {
+        "120": "about 2 hours in minutes"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Approximately two hours after Supermarket became the official community site it started to experience increased latency and intermittent unresponsiveness."
+        },
+        {
+          "source": "main",
+          "text": "An inability to browse cookbooks"
+        },
+        {
+          "source": "main",
+          "text": "Uploading and downloading of cookbooks either broken or extremely latent"
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We ended up in a state where nodes were being taken out of the pool causing a domino effect."
+        },
+        {
+          "source": "main",
+          "text": "The application servers were woefully undersized for the traffic we needed to be able to handle."
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "still wanted to launch as soon as possible and skipped over the load planning step in our haste"
+        },
+        {
+          "source": "main",
+          "text": "The application servers were woefully undersized for the traffic we needed to be able to handle."
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The health check timeouts were set too low to be effective."
+        },
+        {
+          "source": "main",
+          "text": "As one node would be pulled out, the other nodes would see a significant increase in traffic, causing them to time out and fall out of the pool."
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "2014-07-07 19:40:00 - Deploy declared complete"
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "Graphs indicate that increased maximum latency started at ~21:10"
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "2014-07-07 21:26:09 - In #chef, icarus reports that https://supermarket.getchef.com/cookbooks/ant is white paging."
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "2014-07-07 21:38:00 - jtimberman notes that all three servers are out of the ELB"
+        }
+      ]
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "2014-07-07 22:01:00 - Paul Mooring makes the change and bumps the timeout to 25 seconds."
+        }
+      ]
+    },
+    "timeline.5": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "2014-07-07 22:14:00 - Latency starts to decrease"
+        }
+      ]
+    },
+    "timeline.6": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "2014-07-07 23:00:00 - All nodes in pool are now m3.xlarge"
+        }
+      ]
+    },
+    "timeline.7": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "2014-07-07 23:06:00 - Incident resolved 2014-07-07 23:27:00 - jtimberman deploys a change"
+        }
+      ]
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "2014-07-07 21:26:09 - In #chef, icarus reports that https://supermarket.getchef.com/cookbooks/ant is white paging."
+        },
+        {
+          "source": "second",
+          "text": "2014-07-07 21:27:00 - Seth Chisamore reports issues with berkshelf api returning errors."
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The single CPU core of an m3.medium was just not enough CPU to keep up with demand."
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "Discussion around the worker from the community site sync causing a fair amount of traffic because it was connecting to itself"
+        }
+      ]
+    }
+  }
+}

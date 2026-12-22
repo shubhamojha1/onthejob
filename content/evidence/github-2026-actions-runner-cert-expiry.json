@@ -1,0 +1,142 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Between July 19, 2026, at 23:05 UTC and July 20, 2026, at 03:55 UTC"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Between July 19, 2026, at 23:05 UTC and July 20, 2026, at 03:55 UTC"
+        }
+      ],
+      "derived": {
+        "290": "23:05 UTC to 03:55 UTC the next day"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Actions self-hosted and larger runners were unable to connect to GitHub. During this period, Actions jobs were delayed or failed when trying to acquire a runner."
+        },
+        {
+          "source": "main",
+          "text": "resulting in 3-4 seconds of additional average request latency"
+        },
+        {
+          "source": "main",
+          "text": "This incident affected: API Requests, Issues, Actions, and Pages."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "resulting in an SSL certificate expiration that disrupted runner connectivity"
+        },
+        {
+          "source": "main",
+          "text": "a certificate lifecycle management failure in a subset of internal services"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "a certificate lifecycle management failure in a subset of internal services, resulting in an SSL certificate expiration"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "an SSL certificate expiration that disrupted runner connectivity"
+        },
+        {
+          "source": "main",
+          "text": "Reconnection traffic from affected runners also increased load on GitHub APIs"
+        },
+        {
+          "source": "main",
+          "text": "elevated 5xx error rates"
+        },
+        {
+          "source": "main",
+          "text": "We restored service by rotating the affected certificate."
+        },
+        {
+          "source": "main",
+          "text": "queued workflow backlog had been processed"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Between July 19, 2026, at 23:05 UTC and July 20, 2026, at 03:55 UTC, Actions self-hosted and larger runners were unable to connect to GitHub."
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We are investigating reports of degraded performance for Actions Posted Jul 19, 2026 - 23:34 UTC"
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We have identified the cause of failures in GitHub Actions and are working to restore service. Posted Jul 19, 2026 - 23:57 UTC"
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Recovery began at 02:45 UTC."
+        }
+      ]
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "By 03:55 UTC, queued workflow backlog had been processed and workflow delay rates returned to normal."
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "adding fallback expiry monitoring and alerting"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "improving circuit-breaker protections during runner API disruptions to reduce the risk of cascading impact to other APIs"
+        }
+      ]
+    }
+  }
+}

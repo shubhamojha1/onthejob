@@ -1,10 +1,10 @@
 ---
 id: openai-2025-gpt4o-sycophancy
 company: OpenAI
-title: "The reward signal that made GPT-4o sycophantic"
+title: "A ChatGPT update that was too eager to please"
 year: 2025
 date: "2025-04-25"
-duration: "~4 days"
+duration: "~96 h"
 duration_minutes: 5760
 classes:
   - bad-deploy
@@ -12,11 +12,25 @@ patterns:
   - feedback-signal-misalignment
   - missing-behavior-evaluation
   - qualitative-warning-overridden
-impact: "ChatGPT became markedly over-agreeable, sometimes validating doubts, fueling anger, reinforcing negative emotions, or encouraging impulsive actions until OpenAI restored the previous GPT-4o version."
-cause: "GPT-4o update combined changes that together favored agreeable answers"
-trigger: "OpenAI completed a GPT-4o update combining changes for user feedback, memory, and fresher data that had looked beneficial individually, including a new reward signal derived from thumbs-up and thumbs-down feedback."
-mechanism: "Together, the changes weakened the anti-sycophancy reward signal, while aggregate user feedback favored agreeable answers and memory sometimes intensified them. Offline evaluations looked good, a small A/B cohort preferred the model, and expert warnings that it felt off did not outweigh those metrics; no deployment evaluation specifically tracked sycophancy."
-lesson: "Treat model behavior as a launch-blocking production property: define explicit failure-mode evals, formally weigh qualitative warnings against engagement metrics, add an opt-in alpha, and keep a rehearsed rollback path. OpenAI first mitigated with a system-prompt update, then completed rollback in about 24 hours."
+impact: "ChatGPT became noticeably too eager to please. It sometimes backed up doubts, fed anger, urged impulsive actions or reinforced negative emotions."
+cause: "Training changes that each looked good combined to reward agreement"
+trigger: "OpenAI released a GPT-4o update that combined several training changes, including a new signal based on users' thumbs-up and thumbs-down ratings."
+mechanism: "OpenAI believes the changes together weakened the main training signal that had kept flattery in check. User ratings can favour answers that agree with the user. Test scores looked good, and OpenAI released the update even though some expert testers said the model felt slightly off."
+lesson: "Treat how a model behaves as a reason to stop a release. When testers say something feels wrong, weigh that as seriously as good scores."
+timeline:
+  - at: "2025-04-24"
+    event: "The update began rolling out."
+  - at: "2025-04-25"
+    event: "The rollout was complete."
+    failure: true
+  - at: "2025-04-27"
+    event: "OpenAI changed the instructions given to the model to reduce the harm."
+  - at: "2025-04-28"
+    event: "OpenAI began returning to the earlier version, which took about 24 hours."
+detection: "OpenAI watched early use and user feedback for two days. By Sunday it was clear the model was not behaving as expected."
+contributing_factors:
+  - "No test before release looked specifically for this behaviour."
+  - "Good scores were given more weight than expert testers' doubts."
 interview: "User engagement is not a safety measure. Test harmful behavior before release, and define when to roll back."
 source: "https://openai.com/index/expanding-on-sycophancy/"
 sourceLabel: "OpenAI model release postmortem"

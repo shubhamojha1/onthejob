@@ -46,5 +46,5 @@ second_source:
 source_quote: ""
 archive_url: ""
 date_added: "2026-06-23"
-verified: false
+verified: true
 ---

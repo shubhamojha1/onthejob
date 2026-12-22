@@ -1,0 +1,257 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Posted Oct 13, 2017 - 15:54 PDT"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At approximately 14:01, a Redis instance acting as the primary for a highly-available cluster used by our API services was migrated automatically"
+        },
+        {
+          "source": "main",
+          "text": "16:52 - Service is fully restored at this point."
+        }
+      ],
+      "derived": {
+        "171": "14:01 to 16:52 PDT"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "causing a portion of all Discord’s “guilds” to appear offline for users"
+        },
+        {
+          "source": "main",
+          "text": "institute a full service restart, forcing all users to reconnect"
+        },
+        {
+          "source": "main",
+          "text": "reconnecting millions of clients over a period of 20 minutes"
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "was migrated automatically by Google’s Cloud Platform. This migration caused the node to incorrectly drop offline"
+        },
+        {
+          "source": "main",
+          "text": "a Redis instance acting as the primary for a highly-available cluster"
+        },
+        {
+          "source": "main",
+          "text": "the node failure triggered a bug that we’ve known about for sometime"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "a Redis instance acting as the primary for a highly-available cluster used by our API services was migrated automatically by Google’s Cloud Platform. This migration caused the node to incorrectly drop offline"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "trigger known issues with the way our API instances handle Redis failover"
+        },
+        {
+          "source": "main",
+          "text": "14:57 - All previous known issues are resolved and the API returns to a nominal state."
+        },
+        {
+          "source": "main",
+          "text": "the initial failure caused some nodes of other services to behave incorrectly, and eventually caused those nodes to run out of memory and fail"
+        },
+        {
+          "source": "main",
+          "text": "The exact cause of why this initial API partial outage cascaded into a full system failure is not known at this time."
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At approximately 14:01, a Redis instance acting as the primary for a highly-available cluster used by our API services was migrated automatically"
+        },
+        {
+          "source": "main",
+          "text": "This migration caused the node to incorrectly drop offline"
+        }
+      ],
+      "derived": {
+        "21:01": "14:01 PDT + 7 h"
+      }
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "14:15 - The rolling restart of API instances completes"
+        },
+        {
+          "source": "main",
+          "text": "14:16 - Engineers continue to observe abnormal latency on our API endpoints"
+        }
+      ],
+      "derived": {
+        "21:15": "14:15 PDT + 7 h"
+      }
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "14:57 - All previous known issues are resolved and the API returns to a nominal state."
+        },
+        {
+          "source": "main",
+          "text": "A misconfigured edge caching rule for an expensive API route is discovered"
+        },
+        {
+          "source": "main",
+          "text": "The Cassandra cluster is recovered, and resumes normal service."
+        }
+      ],
+      "derived": {
+        "21:57": "14:57 PDT + 7 h"
+      }
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "15:41 - Another anomaly is noticed on monitoring data"
+        }
+      ],
+      "derived": {
+        "22:41": "15:41 PDT + 7 h"
+      }
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "15:46 - A node from the “guilds” cluster is identified to be misbehaving, causing a portion of all Discord’s “guilds” to appear offline"
+        }
+      ],
+      "derived": {
+        "22:46": "15:46 PDT + 7 h"
+      }
+    },
+    "timeline.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "15:55 - Engineers discover that some nodes from another cluster, the “sessions” cluster appear to be misbehaving"
+        }
+      ],
+      "derived": {
+        "22:55": "15:55 PDT + 7 h"
+      }
+    },
+    "timeline.6": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "16:07 - Engineers decide that the best path forward is to institute a full service restart, forcing all users to reconnect"
+        }
+      ],
+      "derived": {
+        "23:07": "16:07 PDT + 7 h"
+      }
+    },
+    "timeline.7": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "16:33 - Service begins to slowly recover"
+        }
+      ],
+      "derived": {
+        "23:33": "16:33 PDT + 7 h"
+      }
+    },
+    "timeline.8": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "16:52 - Service is fully restored at this point."
+        }
+      ],
+      "derived": {
+        "23:52": "16:52 PDT + 7 h"
+      }
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "14:01 - Discord engineers are alerted to anomalies via our real time metrics and monitoring"
+        },
+        {
+          "source": "main",
+          "text": "At approximately 14:01, a Redis instance"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the node failure triggered a bug that we’ve known about for sometime, and something we’ve previously scheduled for fixing in the next few weeks"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "A misconfigured edge caching rule for an expensive API route is discovered, causing clients to aggressively call this route"
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the number of requests to this API endpoint has caused a non-critical Cassandra cluster to fall over under load"
+        }
+      ]
+    },
+    "contributing_factors.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "due to human error, an important API setting for allowing users to quickly and safely reconnect to Discord is improperly set"
+        }
+      ]
+    },
+    "contributing_factors.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We’ve added monitoring around some of the signals that would have alerted us to the cascading failure with enough time for engineers to investigate"
+        }
+      ]
+    }
+  }
+}

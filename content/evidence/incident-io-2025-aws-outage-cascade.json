@@ -1,0 +1,209 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Service disruption on October 20, 2025"
+        },
+        {
+          "source": "main",
+          "text": "One of these happened on Monday, October 20"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our SAML authentication provider was also hosted in AWS and significantly degraded between 07:17 and 09:28 UTC."
+        },
+        {
+          "source": "main",
+          "text": "unavailable between 07:34 to 10:07 UTC and then again between 12:40 to 17:37 UTC"
+        }
+      ],
+      "derived": {
+        "620": "07:17 to 17:37 UTC, from the first affected service to the last"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our telecom provider had an outage between 07:20 and 09:26 UTC, which delayed on-call notification delivery via SMS messages and phone calls."
+        },
+        {
+          "source": "main",
+          "text": "as well as other notification methods including Email, Slack"
+        },
+        {
+          "source": "main",
+          "text": "causing intermittent login failures"
+        },
+        {
+          "source": "main",
+          "text": "Scribe, was unable to join new calls during these windows"
+        },
+        {
+          "source": "main",
+          "text": "unavailable between 07:34 to 10:07 UTC and then again between 12:40 to 17:37 UTC"
+        }
+      ],
+      "derived": {
+        "2": "07:20 to 09:26 UTC; two unavailable windows are given"
+      }
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "AWS had a widely covered major outage in their us-east-1 region"
+        },
+        {
+          "source": "main",
+          "text": "we do depend on third parties for some aspects of our platform, who themselves are hosted in AWS"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "AWS had a widely covered major outage in their us-east-1 region, from 07:11 to 10:53 UTC"
+        },
+        {
+          "source": "main",
+          "text": "Our transcription provider was hosted in AWS"
+        },
+        {
+          "source": "main",
+          "text": "Our SAML authentication provider was also hosted in AWS"
+        },
+        {
+          "source": "main",
+          "text": "Our telecom provider had an outage"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "notification jobs taking up to 30s to process"
+        },
+        {
+          "source": "main",
+          "text": "the senders were sharing capacity between notification queues"
+        },
+        {
+          "source": "main",
+          "text": "Within 10 minutes of the first page, we had two PRs ready to merge"
+        },
+        {
+          "source": "main",
+          "text": "Docker runs their registry on AWS. Our build system needed access to a base image to unblock code changes"
+        },
+        {
+          "source": "main",
+          "text": "Increasing our capacity to work escalations did not result in a net increase in escalation throughput (in fact, it decreased throughput)"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "AWS had a widely covered major outage in their us-east-1 region, from 07:11 to 10:53 UTC"
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our SAML authentication provider was also hosted in AWS and significantly degraded between 07:17 and 09:28 UTC."
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 07:21 UTC, one of our on-call engineers was paged due to high error rates sending SMS messages and making phone calls."
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our telecom provider had an outage between 07:20 and 09:26 UTC"
+        }
+      ]
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "it wasn’t until Docker Hub partially recovered at 09:45 UTC that we were able to capture a base image and get our deployment pipeline working again"
+        }
+      ]
+    },
+    "timeline.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "unavailable between 07:34 to 10:07 UTC and then again between 12:40 to 17:37 UTC"
+        }
+      ]
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "one of our on-call engineers was paged due to high error rates sending SMS messages and making phone calls"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the senders were sharing capacity between notification queues"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Spot the dependency on AWS. Regrettably, we hadn’t noticed it either."
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The index Postgres uses to find the next available escalation to work was filling with dead tuples"
+        },
+        {
+          "source": "main",
+          "text": "it was forced to scan old rows before finding the next escalation candidate"
+        }
+      ]
+    },
+    "contributing_factors.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "limits only being applied to the top 10 organisations by traffic volumes"
+        }
+      ]
+    }
+  }
+}

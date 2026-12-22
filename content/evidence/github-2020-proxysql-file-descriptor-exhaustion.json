@@ -1,0 +1,177 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "2020, February 19 15:17 UTC (lasting for 52 minutes)"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "degraded service for a total of eight hours and 14 minutes over four distinct events"
+        }
+      ],
+      "derived": {
+        "494": "8 h 14 min, the four events added together"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "degraded service for a total of eight hours and 14 minutes over four distinct events"
+        },
+        {
+          "source": "main",
+          "text": "2020, February 19 15:17 UTC"
+        },
+        {
+          "source": "main",
+          "text": "2020, February 27 14:31 UTC"
+        }
+      ],
+      "derived": {
+        "9": "February 19 to 27, counting both days"
+      }
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This pressure overloaded ProxySQL, which is responsible for connection pooling"
+        },
+        {
+          "source": "main",
+          "text": "file descriptor limits on ProxySQL nodes were capped at levels significantly lower than intended"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "over four distinct events"
+        },
+        {
+          "source": "main",
+          "text": "an unexpectedly resource-intensive query began running against our mysql1 database cluster. The intent was to run this load against our read replica pool at a much lower frequency, but we inadvertently sent this traffic to the master of the cluster"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This pressure overloaded ProxySQL, which is responsible for connection pooling"
+        },
+        {
+          "source": "main",
+          "text": "we saw unexpectedly high load which triggered a similar ProxySQL failure"
+        },
+        {
+          "source": "main",
+          "text": "active database connections crossed a critical threshold"
+        },
+        {
+          "source": "main",
+          "text": "our process manager silently reduced our LimitNOFILE setting from 1073741824 to 65536"
+        },
+        {
+          "source": "main",
+          "text": "Application logic changes to database query patterns rapidly increased load on the master of our mysql1 database cluster. This spike slowed down the cluster enough to affect availability for all dependent services."
+        }
+      ],
+      "derived": {
+        "4": "four distinct events",
+        "2": "the first two events, each with its own quote"
+      }
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "2020, February 19 15:17 UTC (lasting for 52 minutes)"
+        },
+        {
+          "source": "main",
+          "text": "we inadvertently sent this traffic to the master of the cluster"
+        },
+        {
+          "source": "main",
+          "text": "This pressure overloaded ProxySQL"
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "2020, February 20 21:31 UTC (lasting for 47 minutes)"
+        },
+        {
+          "source": "main",
+          "text": "as part of a planned master database promotion, we saw unexpectedly high load which triggered a similar ProxySQL failure"
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "2020, February 25 16:36 UTC (lasting for two hours 12 minutes)"
+        },
+        {
+          "source": "main",
+          "text": "active database connections crossed a critical threshold"
+        },
+        {
+          "source": "main",
+          "text": "GitHub.com services were affected by stalled writes"
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "2020, February 27 14:31 UTC (lasting for four hours 23 minutes)"
+        },
+        {
+          "source": "main",
+          "text": "Application logic changes to database query patterns rapidly increased load on the master"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "our process manager silently reduced our LimitNOFILE setting from 1073741824 to 65536"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we need better system integration and performance testing at realistic load levels in some areas before fully deploying to production"
+        }
+      ]
+    },
+    "contributing_factors.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "much of our core dataset still resides within that original cluster"
+        }
+      ]
+    }
+  }
+}

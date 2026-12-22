@@ -1,10 +1,10 @@
 ---
 id: cruise-2023-post-collision-pullover
 company: Cruise
-title: "The collision logic that chose to keep moving"
+title: "A driverless car moved again after hitting a pedestrian"
 year: 2023
 date: "2023-10-02"
-duration: "24 days to fleet pause"
+duration: "24 days"
 duration_minutes: 34560
 classes:
   - automation-misfire
@@ -12,11 +12,23 @@ patterns:
   - misclassification-to-action
   - unsafe-fallback-action
   - rare-scenario-gap
-impact: "A driverless Cruise vehicle pulled a pedestrian forward after contact; Cruise paused its driverless fleet 24 days later and recalled the collision-detection software installed on 950 automated-driving systems."
-cause: "Vehicle misread a pedestrian strike as a lateral collision and pulled over"
-trigger: "A human-driven vehicle struck a pedestrian and propelled the person onto the ground directly in the autonomous vehicle's path, forcing an unusual post-collision decision."
-mechanism: "The Cruise vehicle braked aggressively but still made contact. Its subsystem chose between pulling over and remaining stationary using perceived actors, impact location, and severity; it mischaracterized this as a lateral collision and commanded a pullover while the pedestrian was low beneath its path. Cruise then used historical driving data and simulation to test recurrence."
-lesson: "When perception is uncertain after a collision, the minimum-risk fallback must prevent additional motion. Test rare, high-severity scenarios in simulation, constrain uncertain classifications from authorizing irreversible actuation, and evaluate the complete perception-to-action chain. Cruise's remedy would have kept the vehicle stationary."
+impact: "A driverless Cruise car hit a pedestrian and then pulled the person forward as it tried to pull over. Cruise paused its driverless fleet and recalled software on 950 vehicles."
+cause: "Software mistook the crash for a side impact and tried to pull over"
+trigger: "Another car, driven by a person, hit a pedestrian and threw them into the path of the Cruise car."
+mechanism: "The Cruise car braked hard but still hit the pedestrian, then stopped. Its software chooses between staying still and pulling over, based on what it thinks happened. It wrongly judged this to be a side impact, so it tried to pull over while the person was on the ground in its path."
+lesson: "After a collision, a vehicle that is unsure what happened should stay still. Test rare but serious situations in simulation before release."
+timeline:
+  - at: "2023-10-02"
+    event: "The collision happened, and Cruise began investigating."
+    failure: true
+  - at: "2023-10-03"
+    event: "Cruise discussed the crash with officials and reported it to the federal safety agency."
+  - at: "2023-10-23"
+    event: "Cruise finished reviewing whether it could happen again."
+  - at: "2023-10-26"
+    event: "Cruise paused its driverless fleet."
+  - at: "2023-11-07"
+    event: "Cruise filed the recall report."
 interview: "When the system is uncertain after a collision, keep the vehicle stopped. Prove safer behavior in simulation before returning it to service."
 source: "https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23E086-7725.PDF"
 sourceLabel: "NHTSA Part 573 recall report"

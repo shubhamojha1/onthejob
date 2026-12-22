@@ -1,0 +1,118 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On October 11, 2024, starting at 05:59 UTC, the DNS infrastructure in one of our sites started failing to resolve lookups following a database migration."
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the first customer impact started around 17:31 UTC"
+        },
+        {
+          "source": "main",
+          "text": "Lingering issues with code search were resolved at 01:11 UTC on October 12."
+        }
+      ],
+      "derived": {
+        "460": "17:31 UTC to 01:11 UTC the next day, when customers were affected"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "4% of Copilot users saw degradation in IDE code completions, while 25% of Actions workflow users experienced delays greater than 5 minutes. 100% of the code search requests failed for ~4 hour window."
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the DNS infrastructure in one of our sites started failing to resolve lookups following a database migration"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the DNS infrastructure in one of our sites started failing to resolve lookups following a database migration"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Attempts to recover the database led to cascading failures that impacted the DNS systems for that site."
+        },
+        {
+          "source": "main",
+          "text": "we attempted to resolve the issue by repointing the degraded DNS site to a different site but were unsuccessful. While this mitigation was effective at restoring connectivity within the site, it caused issues with connectivity from healthy sites back to the degraded site"
+        },
+        {
+          "source": "main",
+          "text": "deploying temporary DNS resolution capabilities to the degraded site"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "starting at 05:59 UTC, the DNS infrastructure in one of our sites started failing to resolve lookups following a database migration"
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the first customer impact started around 17:31 UTC"
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Starting at 18:05 UTC, we attempted to resolve the issue by repointing the degraded DNS site to a different site but were unsuccessful."
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "At 20:52 UTC, the team finalized a remediation plan and began the next phase of mitigation by deploying temporary DNS resolution capabilities to the degraded site."
+        }
+      ]
+    },
+    "timeline.4": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "DNS resolution in the degraded site began to recover and was fully healthy at 22:16 UTC"
+        }
+      ]
+    },
+    "timeline.5": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Lingering issues with code search were resolved at 01:11 UTC on October 12."
+        }
+      ]
+    }
+  }
+}

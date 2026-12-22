@@ -4,8 +4,8 @@ company: AWS
 title: Kinesis cell manager mistakes healthy hosts for dead
 year: 2024
 date: '2024-07-30'
-duration: ~7 h
-duration_minutes: 420
+duration: "6 h 52 min"
+duration_minutes: 412
 classes:
   - automation-misfire
   - cascade
@@ -16,29 +16,28 @@ patterns:
   - control-plane-overload
   - shared-internal-dependency
   - load-shedding-as-mitigation
-impact: >-
-  For nearly seven hours in US-EAST-1, an internal Kinesis Data Streams cell
-  degraded, raising latencies and error rates across CloudWatch Logs, S3 event
-  delivery, Data Firehose, ECS, Lambda, Redshift, and Glue, with log backlogs
-  taking until the next day to clear.
-cause: "Routine deployment cycled hosts on a cell with many low-throughput shards"
-trigger: >-
-  A routine single-AZ deployment cycled hosts in and out of service on a
-  recently migrated Kinesis cell whose workload — a huge number of very
-  low-throughput shards — the new cell management system had never balanced
-  before.
-mechanism: >-
-  The cell manager balanced shards by throughput, so it packed the many
-  low-throughput shards onto a few hosts; those hosts' periodic status messages
-  grew so large they could not be processed in time, the manager falsely
-  declared healthy hosts unhealthy and mass-redistributed their shards, and the
-  redistribution spike overloaded the subsystem that provisions secure
-  data-plane connections, impairing the whole cell.
-lesson: >-
-  An automated placement or failover system validated against typical workloads
-  can still misbehave on a skewed profile — test cluster-management automation
-  against shard-count extremes, not just throughput extremes, and cap its
-  reaction rate so a false health signal cannot trigger a redistribution storm.
+impact: "CloudWatch Logs, S3 events, Data Firehose, ECS, Lambda, Redshift and Glue had errors and delays in US-EAST-1. The last delayed S3 events were not delivered until August 1."
+cause: "Kinesis cell manager took healthy hosts for unhealthy and moved their work"
+trigger: "A routine deployment took hosts in and out of service on an internal Kinesis cell with an unusually large number of very quiet shards."
+mechanism: "The cell manager put a very large number of quiet shards on a few hosts. Their status messages grew so big that they arrived late, so the manager took healthy hosts for unhealthy and moved their shards elsewhere. That surge overloaded the component that sets up secure connections."
+lesson: "Test placement and failover systems with unusual workloads, not only typical ones. Limit how fast they can move work, so a false health signal cannot set off a storm of moves."
+timeline:
+  - at: "2024-07-30 16:09"
+    event: "A routine deployment began on the affected Kinesis cell."
+  - at: "2024-07-30 21:45"
+    event: "Requests to the cell began to slow down and fail."
+    failure: true
+  - at: "2024-07-30 23:25"
+    event: "Engineers reduced load from less urgent internal work."
+  - at: "2024-07-31 00:39"
+    event: "Errors and delays began to improve."
+  - at: "2024-07-31 02:21"
+    event: "Most requests to the cell were being processed normally."
+  - at: "2024-07-31 04:37"
+    event: "Affected services were back to normal, though some backlogs remained."
+contributing_factors:
+  - "The cell manager balanced shards by throughput and did not spread the quiet ones well."
+  - "Many AWS services depended on the same internal Kinesis cell."
 interview: "Delayed health reports can make healthy hosts look dead. Limit how quickly automated recovery can move work between hosts."
 source: 'https://aws.amazon.com/message/073024/'
 sourceLabel: AWS post-event summary
@@ -50,5 +49,5 @@ source_quote: >-
 archive_url: ''
 date_added: '2026-07-10'
 last_verified: '2026-07-10'
-verified: false
+verified: true
 ---

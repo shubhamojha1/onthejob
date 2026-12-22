@@ -1,0 +1,125 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Earlier this year, we experienced intermittent timeouts in our application while interacting with our database over a period of two weeks."
+        },
+        {
+          "source": "main",
+          "text": "it’s now been 4 months and we’ve been database timeout free"
+        },
+        {
+          "source": "main",
+          "text": "April 20, 2023 — 12 min read"
+        }
+      ],
+      "derived": {
+        "2023-01-15": "approximate: earlier in 2023 and about four months before April 20 points to January; the day is not known"
+      }
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "intermittent timeouts in our application while interacting with our database over a period of two weeks"
+        }
+      ],
+      "derived": {
+        "20160": "two weeks"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "intermittent timeouts in our application while interacting with our database over a period of two weeks"
+        },
+        {
+          "source": "main",
+          "text": "we did indeed time out on some API requests"
+        },
+        {
+          "source": "main",
+          "text": "this HTTP request had waited almost 20 seconds to get an available connection from the connection pool"
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "an unnecessary transaction we were opening whenever we were handling the submission of a Slack modal"
+        },
+        {
+          "source": "main",
+          "text": "whenever we open a database transaction, a connection pool is held for the lifetime of the transaction"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "an unnecessary transaction we were opening whenever we were handling the submission of a Slack modal"
+        },
+        {
+          "source": "main",
+          "text": "We removed the transaction for most modal submissions"
+        },
+        {
+          "source": "main",
+          "text": "there wasn’t one noticeably slow thing that caused this issue"
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "a connection pool is held for the lifetime of the transaction"
+        },
+        {
+          "source": "main",
+          "text": "it was many short transactions that, when added together, caused us some real problems"
+        },
+        {
+          "source": "main",
+          "text": "If all the available connections are in use, the operation is effectively blocked until it can get a connection."
+        },
+        {
+          "source": "main",
+          "text": "we deployed 24 different performance and observability-focused changes to address the problem"
+        }
+      ]
+    },
+    "detection": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We first looked into these slowdowns after noticing them, receiving a report from a customer, and seeing a flurry of context canceled errors in our error reporting tool"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This would give us the ability to query things like “Which API endpoints are hanging onto database connections for the longest?”."
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "As the timeouts were intermittent and didn’t occur every day, it took a little while to confirm the issue."
+        }
+      ]
+    }
+  }
+}

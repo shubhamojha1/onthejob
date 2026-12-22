@@ -1,0 +1,118 @@
+{
+  "checked": {
+    "main": "2026-12-22"
+  },
+  "claims": {
+    "date": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On June 8, 2026, between approximately 06:30 UTC and 08:36 UTC"
+        }
+      ]
+    },
+    "duration_minutes": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "On June 8, 2026, between approximately 06:30 UTC and 08:36 UTC"
+        }
+      ],
+      "derived": {
+        "126": "06:30 to 08:36 UTC"
+      }
+    },
+    "impact": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "approximately 17% of unauthenticated requests to the affected GitHub.com endpoints returned gateway timeout errors, peaking at roughly 34% of requests"
+        },
+        {
+          "source": "main",
+          "text": "Some GitHub Actions workflows were also affected"
+        },
+        {
+          "source": "main",
+          "text": "signed-in users were not affected"
+        }
+      ]
+    },
+    "cause": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "a significant increase in abusive traffic to specific GitHub.com endpoints. This degraded our ability to respond to unauthenticated requests"
+        }
+      ]
+    },
+    "trigger": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The issue was caused by a significant increase in abusive traffic to specific GitHub.com endpoints."
+        }
+      ]
+    },
+    "mechanism": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This degraded our ability to respond to unauthenticated requests, causing requests to queue beyond timeout thresholds and return gateway timeout errors."
+        },
+        {
+          "source": "main",
+          "text": "identifying the anomalous traffic pattern and applying targeted blocks"
+        }
+      ]
+    },
+    "timeline.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "between approximately 06:30 UTC and 08:36 UTC, signed-out users experienced sustained elevated HTTP 504 errors"
+        }
+      ]
+    },
+    "timeline.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "peaking at roughly 34% of requests at around 06:50 UTC"
+        }
+      ]
+    },
+    "timeline.2": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We are investigating reports of impacted performance for some GitHub services. Posted Jun 08, 2026 - 07:11 UTC"
+        }
+      ]
+    },
+    "timeline.3": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "affected services were fully restored by 08:36 UTC"
+        }
+      ]
+    },
+    "contributing_factors.0": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we are improving automated detection and blocking for these traffic patterns"
+        }
+      ]
+    },
+    "contributing_factors.1": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "evaluating routing changes for endpoints used by both signed-out users and automated workflows"
+        }
+      ]
+    }
+  }
+}
