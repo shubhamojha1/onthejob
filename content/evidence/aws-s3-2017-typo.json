@@ -198,6 +198,42 @@
           "text": "because of a dependency the SHD administration console has on Amazon S3"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "While these subsystems were being restarted, S3 was unable to service requests."
+        },
+        {
+          "source": "main",
+          "text": "Amazon Elastic Compute Cloud (EC2) new instance launches, Amazon Elastic Block Store (EBS) volumes (when data was needed from a S3 snapshot), and AWS Lambda were also impacted"
+        },
+        {
+          "source": "main",
+          "text": "From the beginning of this event until 11:37AM PST, we were unable to update the individual services’ status on the AWS Service Health Dashboard"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The servers that were inadvertently removed supported two other S3 subsystems."
+        },
+        {
+          "source": "main",
+          "text": "Removing a significant portion of the capacity caused each of these systems to require a full restart."
+        },
+        {
+          "source": "main",
+          "text": "S3 has experienced massive growth over the last several years and the process of restarting these services and running the necessary safety checks to validate the integrity of the metadata took longer than expected."
+        },
+        {
+          "source": "main",
+          "text": "we have not completely restarted the index subsystem or the placement subsystem in our larger regions for many years"
+        }
+      ]
     }
   }
 }

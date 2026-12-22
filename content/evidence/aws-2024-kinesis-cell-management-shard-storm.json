@@ -181,6 +181,46 @@
           "text": "AWS services often use Kinesis Data Streams"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Between 2:45 PM PDT and 9:37 PM PDT on July 30th, some AWS services in the Northern Virginia (US-EAST-1) Region experienced increased latencies and elevated error rates."
+        },
+        {
+          "source": "main",
+          "text": "The impacted services included CloudWatch Logs, Amazon Data Firehose, the event framework that publishes Amazon S3 events, Amazon Elastic Container Service (ECS), AWS Lambda, Amazon Redshift, and AWS Glue."
+        },
+        {
+          "source": "main",
+          "text": "The backlog of delayed S3 events completed processing at 2:38 AM PDT on August 1st."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "engineers deployed a change to shed load by reducing incoming stream volume from less time-sensitive internal workloads"
+        },
+        {
+          "source": "main",
+          "text": "adding additional capacity to a subsystem involved in provisioning secure connections"
+        },
+        {
+          "source": "main",
+          "text": "which led to a further reduction in error rates"
+        },
+        {
+          "source": "main",
+          "text": "normal operations by 9:37 PM PDT with the recovery of the cell"
+        },
+        {
+          "source": "main",
+          "text": "restore normal operations to the impacted Kinesis Data Streams cell"
+        }
+      ]
     }
   }
 }

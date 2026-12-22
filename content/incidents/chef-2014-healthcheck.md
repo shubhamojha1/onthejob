@@ -12,10 +12,16 @@ classes:
 patterns:
   - health-check-flapping
   - aggressive-timeout
+summary: "Chef's Supermarket community site became slow and intermittently unresponsive about two hours after it launched in July 2014. Health checks kept removing slow servers from a pool that was too small, which overloaded the rest."
+affected:
+  - "Chef Supermarket"
+  - "cookbook uploads and downloads"
+  - "Berkshelf API"
 impact: "Chef's Supermarket community site became slow and intermittently unresponsive about two hours after launch. Browsing, uploading and downloading cookbooks were all affected."
 cause: "Health checks removed slow servers from an undersized pool, overloading the rest"
 trigger: "The site launched on servers too small for its traffic, after the team skipped load planning to launch sooner."
 mechanism: "Health check timeouts were set too low, so busy servers were taken out of the pool. Each removal sent more traffic to the remaining servers, until they timed out and dropped out as well."
+fix: "Chef added two servers and moved the existing three to a larger size. It also turned off a background job that was adding traffic."
 lesson: "Aggressive health checks turn a latency blip into an outage. Set timeouts comfortably above your real tail latency."
 timeline:
   - at: "2014-07-07 19:40"

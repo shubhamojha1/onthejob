@@ -7,6 +7,8 @@ import type { Evidence } from './lib/evidence'
 const incident = {
   id: 'acme-2026-x', company: 'Acme', title: 'A queue filled up', year: 2026, date: '2026-02-03',
   duration: '1 h 15 min', duration_minutes: 75, classes: ['cascade'], patterns: ['x'],
+  summary: 'Acme failed about 80% of requests in February 2026. A deploy had doubled the traffic.',
+  affected: ['Checkout'], fix: 'Acme undid the deploy.',
   impact: 'About 80% of requests failed.', cause: 'Queue limit was too low',
   trigger: 'A deploy doubled the traffic.', mechanism: 'The queue filled and callers timed out.',
   lesson: 'Set limits from measured load.', interview: 'Measure before setting limits.',
@@ -21,6 +23,8 @@ const evidence: Evidence = {
     duration_minutes: { ...quote('It failed from 10:00 to 11:15 UTC.'), derived: { 75: '10:00 to 11:15 UTC' } },
     impact: quote('We failed 80 percent of all requests.'),
     cause: quote('The queue limit was far too low.'),
+    affected: quote('Customers could not use Checkout at all.'),
+    fix: quote('We rolled back the deploy and traffic recovered.'),
     trigger: quote('A deploy doubled the incoming traffic.'),
     mechanism: quote('Once the queue filled, callers timed out.'),
   },
@@ -94,4 +98,16 @@ test('length, sentence and phrase rules name the field', () => {
     lesson: 'Ironically, it was a safeguard.', contributing_factors: ['One thing. Another thing.'],
   })
   assert.deepEqual(problems.map(problem => problem.split(':')[0]), ['title', 'impact', 'cause', 'contributing_factors.0', 'lesson'])
+})
+
+test('a summary may only use numbers and names the page already proves', () => {
+  assert.deepEqual(
+    checkEvidence({ ...incident, summary: 'Acme failed 90% of requests in March 2026. Shopify was down too.' }, evidence),
+    ['summary: "90" is not in any quote on the page', 'summary: "March" is not in any quote on the page'])
+  assert.deepEqual(checkFormat({ ...incident, summary: 'One sentence.' }), ['summary: needs two or three sentences'])
+})
+
+test('every affected product needs its name in the quote, including the first', () => {
+  assert.deepEqual(checkEvidence({ ...incident, affected: ['Payments', 'Checkout'] }, evidence),
+    ['affected: "Payments" is not in its quote'])
 })

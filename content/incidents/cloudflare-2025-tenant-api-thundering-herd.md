@@ -15,10 +15,15 @@ patterns:
   - thundering-herd-on-restart
   - bad-patch-during-incident
   - missing-staged-rollout
+summary: "Cloudflare's dashboard was badly disrupted for 1 hour 15 minutes in September 2025, and its API during two periods. A bug in a new dashboard version flooded a service that every API request depends on."
+affected:
+  - "Cloudflare dashboard"
+  - "Cloudflare API"
 impact: "Cloudflare's dashboard was severely affected throughout, and its API during two periods. Traffic through Cloudflare's network was not affected."
 cause: "Dashboard bug flooded a service that every API request depends on"
 trigger: "A new dashboard version called the Tenant Service API far more often than needed. The extra calls coincided with an update to that service."
 mechanism: "Each time the page redrew, the dashboard repeated a call it should have made once. The calls overwhelmed the Tenant Service, which checks whether API requests are allowed, so other APIs returned errors too. When the service restarted, every dashboard signed in again at once and overloaded it again."
+fix: "Cloudflare limited requests to the overloaded service and gave it more resources, which brought back most of the API. The dashboard recovered once later changes to that service were undone."
 lesson: "Give any service that every request depends on spare capacity, gradual releases and automatic rollback. One bug in a client can be enough to overload it."
 timeline:
   - at: "2025-09-12 16:32"

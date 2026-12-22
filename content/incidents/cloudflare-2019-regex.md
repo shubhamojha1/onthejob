@@ -13,10 +13,16 @@ patterns:
   - no-staged-rollout
   - removed-safeguard
   - global-blast-radius
+summary: "Sites behind Cloudflare returned 502 errors worldwide for 27 minutes in July 2019, and its traffic fell by 80%. A new firewall rule, sent to every edge server at once, contained a regular expression that used up their CPU."
+affected:
+  - "sites behind Cloudflare"
+  - "Cloudflare Dashboard"
+  - "Cloudflare API"
 impact: "Sites behind Cloudflare returned 502s worldwide and traffic fell by 80%. Customers could not reach Cloudflare's own dashboard or API."
 cause: "WAF rule with a backtracking-prone regex was pushed to every edge server at once"
 trigger: "A new WAF rule to detect XSS attacks was pushed to every edge server worldwide within seconds."
 mechanism: "The rule's regular expression backtracked so heavily that it exhausted every CPU core handling web traffic. A protection that would have helped prevent this had been removed by mistake in a refactor weeks earlier."
+fix: "Cloudflare switched off its web application firewall worldwide, and traffic and CPU use were back to normal within two minutes. It turned the firewall back on after testing a fix in one city."
 lesson: "Config changes need the same staged rollout as code. \"It's just a rule\" is how a global outage starts."
 timeline:
   - at: "2019-07-02 13:31"

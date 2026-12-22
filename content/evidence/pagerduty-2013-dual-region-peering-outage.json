@@ -212,6 +212,34 @@
           "text": "we didn’t have good visibility into the inter-host connectivity"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "PagerDuty wasn’t able to dispatch notifications for 18 minutes between 8:35am and 8:53am"
+        },
+        {
+          "source": "main",
+          "text": "At 8:18am, our monitoring system detects multiple-provider failure for notifications"
+        },
+        {
+          "source": "main",
+          "text": "most of the notifications are still going through, but with increased latencies and error rates"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "PagerDuty notification dispatch system was able to reach quorum and started to process all queued notifications"
+        },
+        {
+          "source": "main",
+          "text": "During the outage, most of the failed coordinator processes were restarted manually."
+        }
+      ]
     }
   }
 }

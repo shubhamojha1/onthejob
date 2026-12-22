@@ -138,6 +138,38 @@
           "text": "publishing a direct link to the special offer ahead of time was a rather bad idea"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "at noon, Allegro went down and was unavailable for twenty minutes"
+        },
+        {
+          "source": "main",
+          "text": "The special offer was to start at noon sharp"
+        },
+        {
+          "source": "main",
+          "text": "finish the transaction afterwards to buyers who managed to buy the phone at the low price"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "before 12:15 we started adding more resources to the cluster"
+        },
+        {
+          "source": "main",
+          "text": "we started shutting down some non-critical services in order to free CPU and memory"
+        },
+        {
+          "source": "main",
+          "text": "the situation was fully under control and Allegro became responsive again"
+        }
+      ]
     }
   }
 }

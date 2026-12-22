@@ -13,10 +13,14 @@ patterns:
   - latent-bug
   - customer-triggered
   - global-blast-radius
+summary: "85% of Fastly's network returned errors worldwide in June 2021. One customer had made a valid configuration change that set off a hidden software bug."
+affected:
+  - "sites delivered by Fastly"
 impact: "85% of Fastly's network returned errors worldwide. Within 49 minutes, 95% of the network was operating normally again."
 cause: "Valid customer configuration change triggered a latent software bug"
 trigger: "A valid customer configuration change triggered a hidden bug from a software deployment that began weeks earlier."
 mechanism: "The bug did nothing until a customer configuration met its specific conditions. When one did, 85% of the network began returning errors."
+fix: "Fastly found the configuration that set off the bug and disabled it, and 95% of its network was normal within 49 minutes. It began rolling out a permanent fix later the same day."
 lesson: "A latent bug can sit quiet until ordinary input you don't control wakes it. That input is part of your test matrix."
 timeline:
   - at: "2021-05-12"

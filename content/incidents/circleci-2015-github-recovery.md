@@ -13,10 +13,15 @@ patterns:
   - recovery-surge
   - queue-collapse
   - upstream-recovery
+summary: "CircleCI's build queue slowed to about one build per minute in July 2015 and then stopped, and all queued jobs were cancelled. GitHub's webhooks had stopped for about an hour, then returned at several times the normal peak rate and locked up the database behind the queue."
+affected:
+  - "builds"
+  - "CircleCI website"
 impact: "CircleCI's build queue slowed to about one build per minute and then came to a standstill. All queued jobs had to be cancelled."
 cause: "A surge of returning GitHub webhooks locked up the database behind the build queue"
 trigger: "GitHub's webhooks stopped arriving for about an hour, then returned at several times CircleCI's normal peak rate."
 mechanism: "The build queue ran on CircleCI's main database. The surge of new builds slowed everything using it, and within two minutes the database went from healthy to unresponsive. Builds could not leave the queue, and switching to a second database server did not help, because it was quickly overwhelmed too."
+fix: "Engineers shut down build machines and ran scripts to empty both build queues, which gave them back control of the database. They then moved it to larger hardware."
 lesson: "Recovery is a traffic event. The herd that hits you when an upstream comes back can be worse than its going down."
 timeline:
   - at: "2015-07-07 09:55"

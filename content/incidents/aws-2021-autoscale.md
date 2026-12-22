@@ -13,10 +13,19 @@ patterns:
   - feedback-loop
   - retry-storm
   - monitoring-shared-fate
+summary: "Many AWS services in us-east-1 had errors and delays for 11 hours 10 minutes in December 2021, including new EC2 launches, API Gateway and console logins. Automated scaling had set off a surge of connections that congested the link to AWS's internal network."
+affected:
+  - "new EC2 launches"
+  - "API Gateway"
+  - "AWS Console"
+  - "EventBridge"
+  - "Fargate"
+  - "Amazon Connect"
 impact: "Many AWS services in us-east-1 had errors and delays, including new EC2 launches, API Gateway and console logins. Customers relying on them were affected too."
 cause: "Automated scaling triggered a connection surge from internal clients"
 trigger: "Automated scaling of a service on the main AWS network triggered unexpected behavior in a large number of clients on the internal network."
 mechanism: "A surge of connections overwhelmed the devices linking the internal and main networks. The delays caused even more connection attempts and retries, which kept the devices congested. Operators also lost real-time monitoring, which made the source harder to find."
+fix: "Engineers moved internal DNS traffic off the congested links, isolated the heaviest traffic, turned off some busy services and added network capacity. AWS also switched off the scaling that started it."
 lesson: "Feedback loops between automated clients and the network they depend on cause congestion collapse. Monitoring must not share fate with the thing it monitors."
 timeline:
   - at: "2021-12-07 15:30"

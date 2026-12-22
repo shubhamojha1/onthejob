@@ -172,6 +172,38 @@
           "text": "When negative reports spiked on August 29, we didn't immediately make the connection to an otherwise standard load balancing change."
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "This bug initially affected 0.8% of requests."
+        },
+        {
+          "source": "main",
+          "text": "At the worst impacted hour on August 31, 16% of Sonnet 4 requests were affected."
+        },
+        {
+          "source": "main",
+          "text": "Approximately 30% of Claude Code users who made requests during this period had at least one message routed to the wrong server type, resulting in degraded responses."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We fixed the routing logic to ensure short- and long-context requests were directed to the correct server pools."
+        },
+        {
+          "source": "main",
+          "text": "We deployed the fix on September 4."
+        },
+        {
+          "source": "main",
+          "text": "Rollout to our first-party platform and Google Cloud's Vertex AI was completed by September 16, and to AWS Bedrock by September 18."
+        }
+      ]
     }
   }
 }

@@ -15,10 +15,14 @@ patterns:
   - master-database-hotspot
   - read-replica-misrouting
   - no-realistic-load-testing
+summary: "GitHub was degraded in four separate events in February 2020, for 8 hours and 14 minutes in total. Spikes in database load overwhelmed ProxySQL, which had been given a far lower limit on open files than intended."
+affected:
+  - "GitHub"
 impact: "GitHub service was degraded for a total of 8 hours and 14 minutes across four separate events in nine days."
 cause: "Database load spikes overwhelmed ProxySQL, whose file limit was too low"
 trigger: "Each event began differently. In the first, a heavy query meant for the read replicas was sent to the main database by mistake."
 mechanism: "All four events put too much load on one database cluster, mysql1. In the first two, ProxySQL, which shares out database connections, was overloaded. The third passed a connection threshold and showed that its file limit had been cut to 65,536 without warning. In the fourth, new query patterns slowed the cluster itself."
+fix: "GitHub does not say exactly how each event ended. It raised ProxySQL's file limit, and days later split a busy table out of the main database, which cut the load there by 20 percent."
 lesson: "Another program can quietly lower a limit you set. Check the limits on the running process, not only the ones in the config file."
 timeline:
   - at: "2020-02-19 15:17"

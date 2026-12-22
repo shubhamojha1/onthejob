@@ -93,6 +93,42 @@
           "text": "we want a sequence of IDs that"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "A significant proportion of incident ID sequences appeared to have suffered the same fate"
+        },
+        {
+          "source": "main",
+          "text": "another customer who had seen their incident IDs jump from #INC-7 to #INC-39"
+        },
+        {
+          "source": "main",
+          "text": "the fact that the difference was consistent with the first report, and was exactly 32"
+        },
+        {
+          "source": "main",
+          "text": "No data had gone missing, or been misattributed, it was confusing for customers"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We’ve since moved to a different approach which enforces the behaviour we want more explicitly when creating incidents"
+        },
+        {
+          "source": "main",
+          "text": "We have a trigger that runs before insert"
+        },
+        {
+          "source": "main",
+          "text": "SELECT COALESCE(MAX(external_id), 0) + 1 FROM incidents WHERE organisation_id = NEW.organisation_id"
+        }
+      ]
     }
   }
 }

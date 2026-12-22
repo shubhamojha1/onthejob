@@ -110,6 +110,34 @@
           "text": "We are also prioritizing several repair items, such as faster rollback functionality"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "August 14 23:02 UTC (lasting 36 minutes)"
+        },
+        {
+          "source": "main",
+          "text": "all GitHub services on GitHub.com were inaccessible for all users"
+        },
+        {
+          "source": "main",
+          "text": "There was no data loss or corruption during this incident."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We mitigated the incident by reverting the configuration change and confirming restored connectivity to our databases."
+        },
+        {
+          "source": "main",
+          "text": "traffic resumed and all services recovered to full health"
+        }
+      ]
     }
   }
 }

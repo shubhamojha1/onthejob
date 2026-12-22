@@ -13,10 +13,16 @@ patterns:
   - automated-failover
   - cross-region
   - async-replication
+summary: "GitHub ran degraded for just over a day in October 2018, showing out-of-date and inconsistent information. A 43-second network cut during maintenance left its East Coast and West Coast databases each holding changes the other did not have."
+affected:
+  - "GitHub"
+  - "webhooks"
+  - "GitHub Pages"
 impact: "GitHub ran degraded for just over a day, showing out-of-date and inconsistent information. Webhooks and Pages builds stopped for most of it."
 cause: "43-second network partition during optical-equipment maintenance"
 trigger: "Maintenance on optical equipment cut the link between the US East Coast network hub and the primary data center for 43 seconds."
 mechanism: "Orchestrator, the automated MySQL failover tool, moved writes to the West Coast. When the link returned, each coast held writes the other lacked, so moving back was unsafe. Cross-country latency then made GitHub unusable for many users."
+fix: "GitHub paused webhooks and Pages builds to protect data, then restored its East Coast databases from backups and let them catch up. Once they matched, it went back to its original setup and started on the queued work."
 lesson: "Automated failover that reacts faster than your network heals can manufacture split-brain. Tune failover to application topology, not just node liveness."
 timeline:
   - at: "2018-10-21 22:52"

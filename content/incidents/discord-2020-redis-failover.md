@@ -13,10 +13,16 @@ patterns:
   - provider-automation
   - failover-bug
   - cascade
+summary: "Some Discord servers appeared offline in October 2017, and then every user was disconnected for a full restart. Google's cloud platform had automatically moved a Redis node, which exposed a failover bug Discord already knew about."
+affected:
+  - "Discord servers"
+  - "Discord API"
+  - "real-time messaging system"
 impact: "Some Discord servers appeared offline, then every user was disconnected for a full restart. Millions of clients reconnected over 20 minutes."
 cause: "Automatic cloud migration took a Redis primary offline and exposed a known failover bug"
 trigger: "Google's cloud platform automatically migrated a Redis node acting as the primary for Discord's API services, and the node dropped offline."
 mechanism: "A known bug made Discord's API handle the Redis failover badly. The API recovered within the hour, but nodes in other services had begun to misbehave, ran out of memory and failed. That spread through the real-time system until engineers restarted everything. Discord did not establish exactly why it spread."
+fix: "Restarting the API servers cleared the first problems. Discord then restarted the whole service, which disconnected everyone, and corrected a setting that was meant to let users reconnect quickly."
 lesson: "Your cloud provider's routine automation, such as migrating a machine, is an event your failover code must survive. Test failover against real triggers, not just clean kills."
 timeline:
   - at: "2017-10-13 21:01"

@@ -12,10 +12,17 @@ patterns:
   - operator-error
   - untested-backups
   - manual-step
+summary: "GitLab.com was down for about 18 hours from the end of January 2017, and six hours of database changes were lost for good. While repairing replication, an engineer deleted the database directory on the primary server, believing it was the secondary."
+affected:
+  - "GitLab.com"
+  - "projects"
+  - "comments"
+  - "new user accounts"
 impact: "GitLab.com was down for about 18 hours. Six hours of database changes were lost for good, affecting roughly 5,000 projects, 5,000 comments and 700 new accounts."
 cause: "Engineer deleted a directory on the primary, believing it was the replica"
 trigger: "While repairing failed replication, an engineer removed the database directory on the primary, believing it was the secondary."
 mechanism: "The normal recovery paths were all broken. Database backups had been failing unnoticed, disk snapshots were not enabled for the database servers, and the secondary had already been wiped. The best copy left was a snapshot an engineer had taken by hand about six hours earlier."
+fix: "GitLab restored the database from a snapshot that an engineer had made by hand about six hours before the outage. Copying it back from the staging server took around 18 hours."
 lesson: "Backups you've never restored are not backups. The deletion is the famous part; the broken recovery path is the real lesson."
 timeline:
   - at: "2017-01-31 17:20"

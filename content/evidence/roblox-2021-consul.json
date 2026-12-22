@@ -292,6 +292,46 @@
           "text": "The caching system’s automated deployment tool was built to support incremental adjustments to large scale deployments"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Roblox experienced a 73-hour outage"
+        },
+        {
+          "source": "main",
+          "text": "Fifty million players regularly use Roblox every day"
+        },
+        {
+          "source": "main",
+          "text": "which ultimately resulted in a complete system outage"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We disabled the streaming feature for all Consul systems"
+        },
+        {
+          "source": "main",
+          "text": "preventing the problematic leaders from staying elected"
+        },
+        {
+          "source": "main",
+          "text": "The cache redeployment process ran into a series of issues"
+        },
+        {
+          "source": "main",
+          "text": "The team needed to restart these services at correct capacity levels"
+        },
+        {
+          "source": "main",
+          "text": "ratcheting up access in roughly 10% increments"
+        }
+      ]
     }
   }
 }

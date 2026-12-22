@@ -246,6 +246,46 @@
           "text": "client caches are cold and clients pull down more data than usual on their first connection to Slack"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the mini-peak at 7am PST — combined with the underlying network problems — led to saturation of our web tier"
+        },
+        {
+          "source": "main",
+          "text": "Slack was slower than normal and error rates were higher, but by around 9:15am PST Slack was degraded, not down."
+        },
+        {
+          "source": "main",
+          "text": "On the first Monday back, client caches are cold"
+        },
+        {
+          "source": "main",
+          "text": "which saturated system resources in our web tier. Slack became unavailable."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Once provision-service was back in operation (around 8:15am PST) we began to see an improvement as healthy instances entered service."
+        },
+        {
+          "source": "main",
+          "text": "by 9:15am PST our web tier had a sufficient number of functioning hosts to serve traffic"
+        },
+        {
+          "source": "main",
+          "text": "AWS engineers were alerted to our packet drops by their own internal monitoring, and increased our TGW capacity manually."
+        },
+        {
+          "source": "main",
+          "text": "our network returned to normal, as did our error rates and latency"
+        }
+      ]
     }
   }
 }

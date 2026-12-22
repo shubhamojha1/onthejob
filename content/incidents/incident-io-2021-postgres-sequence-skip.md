@@ -14,10 +14,14 @@ patterns:
   - user-visible-internal-counter
   - missing-upgrade-validation
   - implicit-guarantee-mismatch
+summary: "Incident numbers jumped by 32 for a significant share of incident.io customers in July 2021, for example from #INC-7 to #INC-39. A database upgrade had promoted a copy whose counters were ahead of the original."
+affected:
+  - "incident numbers"
 impact: "Incident numbers jumped by 32 for a significant share of customers, for example from #INC-7 to #INC-39. No data was lost, but customers were confused."
 cause: "Promoted database copy had counters up to 32 ahead of the original"
 trigger: "A database upgrade created a copy of the database and promoted it to be the main one."
 mechanism: "Postgres reserves 32 numbers at a time and tells its copies that they are all used. A copy can therefore be up to 32 ahead. When the copy became the main database, each counter carried on from that higher number."
+fix: "The team stopped using database counters for these numbers. Each new incident now takes the customer's highest number so far and adds one."
 lesson: "Database sequences do not promise numbers without gaps. If customers see the numbers, assign them in a way that guarantees each is one more than the last."
 detection: "Customers reported that their incident numbers had jumped."
 contributing_factors:

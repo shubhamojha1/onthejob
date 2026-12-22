@@ -137,6 +137,42 @@
           "text": "Residual Copilot authentication failures continued because client retry behavior amplified load"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "GitHub.com experienced elevated errors and latency across Issues, Pull Requests, APIs, Actions, and Copilot. At peak, web/API error rates were approximately 20%, while archive and raw-content downloads reached approximately 50%."
+        },
+        {
+          "source": "main",
+          "text": "SAML/OIDC authentication, SCIM, and Team Sync were also affected"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Pausing HAProxy on those nodes simultaneously produced immediate broad recovery."
+        },
+        {
+          "source": "main",
+          "text": "Some of the failing traffic was moved from Central US to Northern Virginia where it was served successfully"
+        },
+        {
+          "source": "main",
+          "text": "blocking inbound Copilot Token Service token requests at the load balancers with a 403, and then gradually ramping back up traffic per-site"
+        },
+        {
+          "source": "main",
+          "text": "Reducing gateway authentication retries and blocking retry-triggering responses stabilized Copilot Token Service and completed recovery."
+        },
+        {
+          "source": "main",
+          "text": "On August 17, 2026, from 13:28–21:15 UTC (7h 47m), GitHub.com experienced elevated errors"
+        }
+      ]
     }
   }
 }

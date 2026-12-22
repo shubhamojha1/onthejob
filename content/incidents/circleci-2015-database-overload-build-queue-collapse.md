@@ -14,10 +14,14 @@ patterns:
   - missing-operational-tooling
   - throttle-misfire
   - manual-state-repair
+summary: "CircleCI's Linux builds queued up or did not run at all for about 18 hours in October 2015. At the busiest time of the week, load on the database grew until builds could no longer leave the queue."
+affected:
+  - "Linux builds"
 impact: "CircleCI's Linux builds queued up or did not run at all. For a time the company cancelled every build and ran none."
 cause: "Peak demand overloaded the database behind the build queue"
 trigger: "At the busiest time of the week, load on the database grew until builds could no longer leave the queue. No single change was found to explain it."
 mechanism: "Work waiting on the database piled up faster than it cleared, so engineers switched to another primary database to drop it. By 07:00 UTC builds seemed to run normally, but others were stuck and had to be pushed through in batches. Limits meant to slow the system during failures then held back the recovery."
+fix: "Engineers switched to another primary database to clear the stuck operations, which helped for a while. They then pushed waiting builds through in batches, added capacity and corrected code that was slowing the work down."
 lesson: "When you know how a system fails, build and practise the tools to step in, as well as improving the design. Building them during an outage costs hours."
 timeline:
   - at: "2015-10-14 20:17"

@@ -150,6 +150,42 @@
           "text": "flipping our services back on all at once could potentially cause a new round of crashes due to a surge in traffic"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "second",
+          "text": "Facebook and its affiliated services WhatsApp and Instagram were, in fact, all down."
+        },
+        {
+          "source": "main",
+          "text": "the total loss of DNS broke many of the internal tools we’d normally use to investigate and resolve outages like this"
+        },
+        {
+          "source": "main",
+          "text": "Our primary and out-of-band network access was down, so we sent engineers onsite to the data centers to have them debug the issue and restart the systems."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our primary and out-of-band network access was down, so we sent engineers onsite to the data centers to have them debug the issue and restart the systems."
+        },
+        {
+          "source": "main",
+          "text": "Only then could we confirm the issue and bring our backbone back online."
+        },
+        {
+          "source": "main",
+          "text": "flipping our services back on all at once could potentially cause a new round of crashes due to a surge in traffic"
+        },
+        {
+          "source": "main",
+          "text": "bring things back online and carefully manage the increasing loads"
+        }
+      ]
     }
   }
 }

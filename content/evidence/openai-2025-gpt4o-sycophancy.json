@@ -165,6 +165,34 @@
           "text": "should we withhold deploying this update despite positive evaluations and A/B test results, based only on the subjective flags of the expert testers? In the end, we decided to launch the model"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "an update to GPT‑4o in ChatGPT that made the model noticeably more sycophantic"
+        },
+        {
+          "source": "main",
+          "text": "validating doubts, fueling anger, urging impulsive actions, or reinforcing negative emotions"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "We took immediate action by pushing updates to the system prompt late Sunday night to mitigate much of the negative impact quickly, and initiated a full rollback to the previous GPT‑4o version on Monday."
+        },
+        {
+          "source": "main",
+          "text": "The full rollback took around 24 hours"
+        },
+        {
+          "source": "main",
+          "text": "an update to GPT‑4o in ChatGPT that made the model noticeably more sycophantic"
+        }
+      ]
     }
   }
 }

@@ -241,6 +241,46 @@
           "text": "As a result the disks are very slow, resulting in them being the main bottleneck in the restoration process."
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Problem 1: GitLab.com was down for about 18 hours."
+        },
+        {
+          "source": "main",
+          "text": "We also lost some production data that we were eventually unable to recover."
+        },
+        {
+          "source": "main",
+          "text": "Our best estimate is that it affected roughly 5,000 projects, 5,000 comments and 700 new user accounts."
+        },
+        {
+          "source": "main",
+          "text": "A snapshot created manually by one of the engineers roughly 6 hours before the outage."
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we decided to use the LVM snapshot created 6 hours before the outage"
+        },
+        {
+          "source": "main",
+          "text": "A snapshot created manually by one of the engineers roughly 6 hours before the outage."
+        },
+        {
+          "source": "main",
+          "text": "Copying the data from the staging to the production host took around 18 hours."
+        },
+        {
+          "source": "main",
+          "text": "we managed to restore the GitLab.com database without webhooks"
+        }
+      ]
     }
   }
 }

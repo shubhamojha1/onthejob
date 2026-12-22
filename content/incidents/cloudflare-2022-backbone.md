@@ -12,10 +12,14 @@ classes:
   - dns-bgp
 patterns:
   - routing-change
+summary: "19 of Cloudflare's busiest data centers went offline for 1 hour 15 minutes in June 2022, affecting 50% of all requests. A change to its routing policy had withdrawn the routes that lead to them."
+affected:
+  - "traffic through Cloudflare's network"
 impact: "19 of Cloudflare's busiest data centers went offline. They are only 4% of its network, but the outage affected 50% of all requests."
 cause: "Routing-policy change withdrew routes at the busiest data centers"
 trigger: "A change to standardise the BGP information attached to some routes reached Cloudflare's busiest data centers."
 mechanism: "The change reordered a routing policy so that a \"reject\" rule came before the rules for internal routes. Those routes were withdrawn, which cut off direct access to the sites and stopped their servers from reaching customer origins. An internal load balancer failed too, overloading smaller clusters."
+fix: "Engineers used backup procedures to get back into the affected sites, then undid the change. That took longer because some of them overwrote each other's work."
 lesson: "A staged rollout only protects you if an early stage includes the riskiest sites. Here the busiest architecture came last, so the first real test was the outage."
 timeline:
   - at: "2022-06-21 03:56"

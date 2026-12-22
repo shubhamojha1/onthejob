@@ -204,6 +204,54 @@
           "text": "the builds which failed as result of the stepdown were re-enqueued, driving more DB operations and further growing the build queue"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we were dequeueing on the order of one build per minute"
+        },
+        {
+          "source": "main",
+          "text": "our build queue was at a complete standstill"
+        },
+        {
+          "source": "main",
+          "text": "We’ve canceled all queued jobs."
+        },
+        {
+          "source": "main",
+          "text": "making it impossible for our customers to reach us and effectively shutting down our site"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "started killing builder machines"
+        },
+        {
+          "source": "main",
+          "text": "The first script killed the \"usage queue\""
+        },
+        {
+          "source": "main",
+          "text": "The second script killed the \"run queue\""
+        },
+        {
+          "source": "main",
+          "text": "From here on we had control over our DB and the queue, and were able to run builds again."
+        },
+        {
+          "source": "main",
+          "text": "we'd want to be operating on bigger hardware with more headroom"
+        },
+        {
+          "source": "main",
+          "text": "we were able to initiate the switch to the new DB hardware"
+        }
+      ]
     }
   }
 }

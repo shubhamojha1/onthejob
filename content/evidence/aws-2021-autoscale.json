@@ -245,6 +245,54 @@
           "text": "the networking congestion impaired our Service Health Dashboard tooling from appropriately failing over to our standby region"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the networking issues caused impact to a number of AWS Services which in turn impacted customers using these service capabilities"
+        },
+        {
+          "source": "main",
+          "text": "except for launches of new EC2 instances, which recovered by 2:40 PM PST"
+        },
+        {
+          "source": "main",
+          "text": "API Gateway, which is often used to invoke Lambda functions as well as an API management service for customer applications, experienced increased error rates"
+        },
+        {
+          "source": "main",
+          "text": "Customers also experienced login failures to the AWS Console in the impacted region during the event."
+        },
+        {
+          "source": "main",
+          "text": "operators disabled event delivery for EventBridge at 12:35 PM"
+        },
+        {
+          "source": "main",
+          "text": "Fargate experienced increased request load due to the backlog of container instances"
+        },
+        {
+          "source": "main",
+          "text": "when the affected API Gateway fully recovered, Amazon Connect resumed normal operations"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "the teams focused on moving the internal DNS traffic away from the congested network paths"
+        },
+        {
+          "source": "main",
+          "text": "identifying the top sources of traffic to isolate to dedicated network devices, disabling some heavy network traffic services, and bringing additional networking capacity online"
+        },
+        {
+          "source": "main",
+          "text": "We immediately disabled the scaling activities that triggered this event"
+        }
+      ]
     }
   }
 }

@@ -14,10 +14,14 @@ patterns:
   - rollback-makes-it-worse
   - thundering-herd-on-recovery
   - slow-node-provisioning
+summary: "No CircleCI customer jobs could run for about 53 minutes in November 2021, and queues stayed slow for another 36. A deployment had changed the type of a database field, so job data written before it could no longer be read."
+affected:
+  - "customer jobs on every executor"
 impact: "No customer jobs could run for about 53 minutes. Jobs then waited longer than usual in the queue for another 36 minutes."
 cause: "New code could not read job data written before a database change"
 trigger: "A deployment changed the type of a field in the database that hands out jobs. Work queued before the deployment could no longer be read."
 mechanism: "The service that hands out jobs stops when it finds bad data and starts again, so unreadable entries blocked everything. Rolling back made it worse in a new way: jobs saved since the deployment became unreadable instead. A quick fix made the service ignore the field."
+fix: "Undoing the change did not help, because jobs queued since the deployment could then not be read. Engineers instead deployed a version that ignored the changed field."
 lesson: "Rolling back is not always safe. Once new-format data has been written, the old code must be able to read it too."
 timeline:
   - at: "2021-11-08 18:50"

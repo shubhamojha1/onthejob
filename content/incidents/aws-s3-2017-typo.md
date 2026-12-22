@@ -13,10 +13,18 @@ patterns:
   - operator-error
   - slow-restart
   - status-page-dependency
+summary: "Amazon S3 in us-east-1 was down for 4 hours 17 minutes in February 2017, which also disrupted EC2 launches, Lambda and some EBS volumes. An engineer debugging a slow billing system mistyped a command and removed more servers than intended."
+affected:
+  - "S3"
+  - "new EC2 launches"
+  - "EBS"
+  - "Lambda"
+  - "AWS Service Health Dashboard"
 impact: "S3 in us-east-1 was down for hours, disrupting EC2 launches, Lambda and some EBS volumes. AWS could not update its own status dashboard for two hours."
 cause: "Mistyped playbook parameter removed more capacity than intended"
 trigger: "While debugging a slow billing system, an engineer ran a playbook command with a mistyped input and removed more servers than intended."
 mechanism: "The lost servers supported two S3 subsystems, index and placement, and both needed a full restart. Neither had been fully restarted in the larger regions for many years, and it took hours. Other AWS services in the region that rely on S3 were affected too."
+fix: "AWS restarted the two S3 systems that had lost servers and checked that their data was intact. That took longer than expected: S3 had grown a lot, and those systems had not been fully restarted in its larger regions for many years."
 lesson: "Tooling should refuse to remove capacity below safe thresholds. And your status page must never depend on the thing that's down."
 timeline:
   - at: "2017-02-28 17:37"

@@ -114,6 +114,34 @@
           "text": "increasing coverage of rate limit scaling tests to strengthen pre-production validation"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "September 15 17:55 UTC (lasting 25 minutes)"
+        },
+        {
+          "source": "main",
+          "text": "Copilot experienced degraded availability for the majority of the features"
+        },
+        {
+          "source": "main",
+          "text": "limited 100% of requests, returning 403 errors"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "The issue was resolved by reverting the feature flag which resulted in immediate recovery."
+        },
+        {
+          "source": "main",
+          "text": "Copilot experienced degraded availability for the majority of the features"
+        }
+      ]
     }
   }
 }

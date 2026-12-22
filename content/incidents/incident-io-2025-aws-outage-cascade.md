@@ -15,10 +15,16 @@ patterns:
   - deployment-pipeline-dependency
   - dead-tuple-index-bloat
   - compounding-failures
+summary: "Phone and text alerts from incident.io were delayed for about two hours in October 2025, some sign-ins failed, and its Scribe note taker could not join new calls. A major AWS outage had taken down the suppliers behind them."
+affected:
+  - "phone and SMS alerts"
+  - "sign-in"
+  - "Scribe"
 impact: "Phone and text alerts were delayed for about two hours, and other alerts were affected too. Some sign-ins failed, and the Scribe note taker could not join new calls during two periods."
 cause: "AWS outage took down several suppliers that incident.io relied on"
 trigger: "A major AWS outage began at 07:11 UTC. It took down suppliers that incident.io used for phone alerts, sign-in and transcription."
 mechanism: "Phone and text alerts took up to 30 seconds each to fail. They shared capacity with other alerts, so those were held up too. Engineers had a fix ready within ten minutes, but could not release it because their build system needed a file from Docker, which also runs on AWS. Adding workers slowed things further."
+fix: "Phone alerts and sign-in depended on suppliers that recovered during the day. For Scribe, incident.io and its supplier added a way to switch to another AWS region, and it was joining calls again that evening."
 lesson: "Find out which cloud each of your suppliers runs on. Make sure you can still release a fix when that cloud is down."
 timeline:
   - at: "2025-10-20 07:11"

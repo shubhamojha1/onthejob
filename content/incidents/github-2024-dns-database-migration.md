@@ -16,10 +16,16 @@ patterns:
   - single-site-blast-radius
   - multi-phase-remediation
   - partial-service-degradation
+summary: "GitHub's code search failed completely for about four hours in October 2024, and some Copilot and Actions users had problems too. A database migration had stopped DNS from working at one GitHub site."
+affected:
+  - "code search"
+  - "Copilot code completions"
+  - "Actions workflows"
 impact: "Code search failed completely for about four hours. Code completions got worse for 4% of Copilot users, and 25% of Actions workflow users had delays of more than five minutes."
 cause: "Database migration stopped one site's DNS from working"
 trigger: "After a database migration, DNS servers at one GitHub site could no longer look up addresses."
 mechanism: "Attempts to recover the database caused further failures in that site's DNS. Pointing the site at another site's DNS fixed connections inside it, but broke connections from healthy sites back to it. Engineers then set up temporary DNS at the site itself, which worked."
+fix: "Engineers first pointed the site at another site's DNS, but that caused new problems. They then set up temporary DNS servers there, and lookups recovered."
 lesson: "Before calling a network fix complete, check traffic in both directions. A fix that works inside one site can cut it off from the others."
 timeline:
   - at: "2024-10-11 05:59"

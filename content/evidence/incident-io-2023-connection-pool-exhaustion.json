@@ -120,6 +120,34 @@
           "text": "As the timeouts were intermittent and didn’t occur every day, it took a little while to confirm the issue."
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "intermittent timeouts in our application while interacting with our database over a period of two weeks"
+        },
+        {
+          "source": "main",
+          "text": "we did indeed time out on some API requests"
+        },
+        {
+          "source": "main",
+          "text": "this HTTP request had waited almost 20 seconds to get an available connection from the connection pool"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "we noticed an unnecessary transaction we were opening whenever we were handling the submission of a Slack modal"
+        },
+        {
+          "source": "main",
+          "text": "We removed the transaction for most modal submissions, and in cases where we needed transactional guarantees, we added it for those code paths explicitly."
+        }
+      ]
     }
   }
 }

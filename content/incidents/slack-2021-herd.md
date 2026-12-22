@@ -13,10 +13,14 @@ patterns:
   - retry-amplification
   - health-check-flapping
   - slow-autoscaling
+summary: "Slack went down for about two hours in January 2021, on the first working Monday of the year, and then ran slowly. Traffic jumped after the holidays, and part of its AWS network did not scale up fast enough."
+affected:
+  - "Slack"
 impact: "Slack went down on the first working Monday of the year for about two hours. It then ran slowly, with more errors than usual, until its network recovered."
 cause: "Post-holiday traffic spike arrived before AWS Transit Gateways scaled up"
 trigger: "Traffic jumped after the holidays, and one of the AWS Transit Gateways linking Slack's networks did not scale up fast enough and became overloaded."
 mechanism: "Lost packets made web servers wait longer for their backends until the web tier was saturated. Autoscaling then tried to add 1,200 servers in 14 minutes. That overwhelmed the service that prepares new servers, so most of them could not take traffic."
+fix: "Slack repaired the system that sets up new servers, and enough of them joined to handle traffic again. AWS then increased the network capacity by hand, and error rates returned to normal."
 lesson: "Demand can outrun autoscaling. Pre-scale for known surges and make health checks resilient to transient loss so they don't amplify the failure."
 timeline:
   - at: "2021-01-04 14:57"

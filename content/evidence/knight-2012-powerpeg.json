@@ -146,6 +146,18 @@
           "text": "Knight needed clear guidance for its technology personnel as to when to disconnect a malfunctioning system from the market"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "SMARS routed millions of orders into the market over a 45-minute period"
+        },
+        {
+          "source": "main",
+          "text": "Ultimately, Knight lost over $460 million from these unwanted positions."
+        }
+      ]
     }
   }
 }

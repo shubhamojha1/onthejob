@@ -29,9 +29,11 @@ it prints the field, the value and the reason, so it can be fixed by hand.
 - One file per incident: `content/evidence/<id>.json` [proposed]. It maps each
   field to its quotes. It is kept apart so incident files stay readable.
 - Fields that need a quote: `date`, `duration_minutes`, `impact`, `cause`,
-  `trigger`, `mechanism`, `detection`, each `timeline` entry and each
+  `trigger`, `mechanism`, `fix`, `affected`, `detection`, each `timeline` entry and each
   `contributing_factors` entry.
 - `title`, `lesson` and `interview` are our own words and need none [proposed].
+- `summary` only restates the page. Its numbers and names must already be in
+  another field's quotes, or be the incident's own month, year or duration.
 - At ingest: every quote must be word for word in the fetched source.
 - In `npm run check`, without a network: every number in a value must be in
   one of its quotes, and so must every name. Otherwise the evidence file states
@@ -67,6 +69,9 @@ it prints the field, the value and the reason, so it can be fixed by hand.
 | `duration` | Generated from `duration_minutes`, such as `2 h 48 min`. Hours up to 100, so `73 h`, then days, so `14 days`. A "~" marks an approximate source. No minutes reads "Not stated". |
 | `cause` | One line, at most 90 characters, no final full stop. |
 | `impact` | One or two sentences, at most 200 characters [proposed]. |
+| `summary` | Two or three sentences, at most 350 characters. The first says what broke and when. Month and year only, and no month when the date is an estimate. |
+| `affected` | One to eight products or features, by the names people use. Every capitalised word must be in its quote. |
+| `fix` | What ended the incident, at most 300 characters. No plans for later. Left out when the source does not say. |
 | `trigger` | At most 200 characters [proposed]. |
 | `mechanism` | At most 400 characters [proposed]. |
 | `lesson` | At most 250 characters [proposed]. |

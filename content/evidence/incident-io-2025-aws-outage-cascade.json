@@ -204,6 +204,50 @@
           "text": "limits only being applied to the top 10 organisations by traffic volumes"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our telecom provider had an outage between 07:20 and 09:26 UTC, which delayed on-call notification delivery via SMS messages and phone calls."
+        },
+        {
+          "source": "main",
+          "text": "as well as other notification methods including Email, Slack"
+        },
+        {
+          "source": "main",
+          "text": "causing intermittent login failures"
+        },
+        {
+          "source": "main",
+          "text": "Scribe, was unable to join new calls during these windows"
+        },
+        {
+          "source": "main",
+          "text": "unavailable between 07:34 to 10:07 UTC and then again between 12:40 to 17:37 UTC"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Our telecom provider had an outage between 07:20 and 09:26 UTC"
+        },
+        {
+          "source": "main",
+          "text": "Our SAML authentication provider was also hosted in AWS and significantly degraded between 07:17 and 09:28 UTC."
+        },
+        {
+          "source": "main",
+          "text": "We worked closely with our upstream provider and were able to rework our implementation to dynamically transition workloads to a different AWS region in case of failure."
+        },
+        {
+          "source": "main",
+          "text": "By 17:36 UTC, it was in place and Scribe was joining calls consistently"
+        }
+      ]
     }
   }
 }

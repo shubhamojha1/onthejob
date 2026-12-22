@@ -172,6 +172,46 @@
           "text": "much of our core dataset still resides within that original cluster"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "degraded service for a total of eight hours and 14 minutes over four distinct events"
+        },
+        {
+          "source": "main",
+          "text": "2020, February 19 15:17 UTC"
+        },
+        {
+          "source": "main",
+          "text": "2020, February 27 14:31 UTC"
+        },
+        {
+          "source": "main",
+          "text": "GitHub.com services were affected by stalled writes on our mysql1 database cluster"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "file descriptor limits on ProxySQL nodes were capped at levels significantly lower than intended"
+        },
+        {
+          "source": "main",
+          "text": "slowed our ability to change our file limit to 1048576"
+        },
+        {
+          "source": "main",
+          "text": "We shipped a sizable chunk of data partitioning efforts we’ve worked on for the past six months just days after these incidents"
+        },
+        {
+          "source": "main",
+          "text": "These changes reduced load on the mysql1 cluster master by 20 percent"
+        }
+      ]
     }
   }
 }

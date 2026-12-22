@@ -252,6 +252,54 @@
           "text": "We’ve added monitoring around some of the signals that would have alerted us to the cascading failure with enough time for engineers to investigate"
         }
       ]
+    },
+    "affected": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "causing a portion of all Discord’s “guilds” to appear offline for users"
+        },
+        {
+          "source": "main",
+          "text": "institute a full service restart, forcing all users to reconnect"
+        },
+        {
+          "source": "main",
+          "text": "reconnecting millions of clients over a period of 20 minutes"
+        },
+        {
+          "source": "main",
+          "text": "This bug caused the overall integrity of our API service to degrade heavily"
+        },
+        {
+          "source": "main",
+          "text": "a cascading failure through Discord’s real time system"
+        }
+      ]
+    },
+    "fix": {
+      "quotes": [
+        {
+          "source": "main",
+          "text": "Engineers yet again execute a rolling restart of all API instances to resolve latency issues"
+        },
+        {
+          "source": "main",
+          "text": "All previous known issues are resolved and the API returns to a nominal state."
+        },
+        {
+          "source": "main",
+          "text": "the best path forward is to institute a full service restart, forcing all users to reconnect"
+        },
+        {
+          "source": "main",
+          "text": "an important API setting for allowing users to quickly and safely reconnect to Discord is improperly set"
+        },
+        {
+          "source": "main",
+          "text": "This improperly configured API setting is corrected."
+        }
+      ]
     }
   }
 }

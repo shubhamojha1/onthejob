@@ -14,10 +14,14 @@ patterns:
   - no-minimum-capacity-guardrail
   - missing-removal-throttle
   - regional-blast-radius
+summary: "EC2 instances in the AWS Seoul region could not reliably look up DNS names for 84 minutes in November 2018. A configuration update had removed the setting for the minimum number of healthy DNS servers, so too few were left to answer."
+affected:
+  - "DNS lookups from EC2 instances in Seoul"
 impact: "EC2 instances in the Seoul region could not reliably look up DNS names for 84 minutes. Network connections and DNS lookups outside EC2 were not affected."
 cause: "Config update removed the minimum number of healthy DNS servers"
 trigger: "A configuration update wrongly removed the setting for the minimum number of healthy hosts in the DNS fleet that serves EC2."
 mechanism: "Without the setting, the system used a very low default, so fewer healthy hosts stayed in service. With less capacity, DNS queries from EC2 instances began to fail. Engineers first stopped more hosts being removed, then restored capacity, which took most of the recovery time."
+fix: "Engineers stopped any more healthy servers from being removed, then brought the DNS fleet back to its previous size."
 lesson: "Check that a config change makes sense before applying it. If a minimum capacity setting goes missing, stop the change instead of falling back to a very low default."
 timeline:
   - at: "2018-11-21 23:19"
