@@ -45,7 +45,7 @@ interview: "Set acceptable recovery time and data loss, then prove your backups 
 source: "https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/"
 sourceLabel: "GitLab blog"
 source_quote: ""
-archive_url: ""
+archive_url: "https://web.archive.org/web/20250215180901/https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/"
 date_added: "2026-06-23"
 verified: true
 ---

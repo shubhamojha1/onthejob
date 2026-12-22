@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import {
   PENDING_URL_FILE, checkExtraction, checkGhCli, createDraftPr, extractText, fetchPageText, markQueueDone, parseExtraction,
-  saveToArchive, writeIncidentFile,
+  archivedCopyOrBlank, writeIncidentFile,
 } from './ingest-core.js'
 
 const { values, positionals: [file] } = parseArgs({ allowPositionals: true, options: { main: { type: 'string' } } })
@@ -29,7 +29,7 @@ try {
   const { incident, evidence, confidence, tweet } = checkExtraction(extracted, url, sourceText)
   console.log(`${incident.id}: evidence and format checks passed`)
 
-  const path = writeIncidentFile(incident, evidence, await saveToArchive(url))
+  const path = writeIncidentFile(incident, evidence, await archivedCopyOrBlank(url))
   console.log(`Wrote ${path} and its evidence file`)
   markQueueDone(url)
 

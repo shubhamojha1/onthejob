@@ -28,8 +28,7 @@ source_quote: >-
   We don't want to log each fetching of a value from a sequence, so we pre-log a
   few fetches in advance. In the event of crash we can lose (skip over) as many
   values as we pre-logged.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20261101130553/https://incident.io/blog/one-two-skip-a-few"
 date_added: '2026-06-27'
-last_verified: '2026-06-27'
 verified: true
 ---

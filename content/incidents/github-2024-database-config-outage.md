@@ -37,8 +37,7 @@ source_quote: >-
   an erroneous configuration change rolled out to GitHub.com databases that
   impacted the ability of the database to respond to health check pings from the
   routing service
-archive_url: ''
+archive_url: "https://web.archive.org/web/20261115130602/https://github.blog/news-insights/company-news/github-availability-report-august-2024/"
 date_added: '2026-06-26'
-last_verified: '2026-06-26'
 verified: true
 ---

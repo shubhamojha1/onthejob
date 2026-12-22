@@ -23,7 +23,7 @@ import {
   fetchPageText,
   loadExistingSourceUrls,
   markQueueDone,
-  saveToArchive,
+  archivedCopyOrBlank,
   writeIncidentFile,
 } from './ingest-core.js'
 import { verifyGrounding } from './grounding.js'
@@ -79,7 +79,7 @@ try {
 
   // ── Internet Archive ──────────────────────────────────────────────────────
   console.log('\nSaving to Internet Archive ...')
-  const archiveUrl = await saveToArchive(url)
+  const archiveUrl = await archivedCopyOrBlank(url)
   console.log(archiveUrl ? `  → ${archiveUrl}` : '  No archive URL returned — leaving blank')
 
   // ── Write + PR ────────────────────────────────────────────────────────────

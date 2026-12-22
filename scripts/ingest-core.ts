@@ -24,6 +24,7 @@ import {
   EvidenceSchema, checkEvidence, checkFormat, checkQuotes, claimsOf, formatDuration, type Evidence,
 } from './lib/evidence.js'
 import { EVIDENCE_DIR, evidencePath } from './lib/incidents.js'
+import { findArchivedCopy } from './lib/wayback.js'
 
 export const ROOT          = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const INCIDENTS_DIR = resolve(ROOT, 'content/incidents')
@@ -184,7 +185,7 @@ export function checkExtraction(extracted: Record<string, unknown>, url: string,
     : 'Not stated'
 
   const incident = validateIncident(fields, url)
-  const parsed = EvidenceSchema.safeParse({ checked: { main: incident.last_verified }, claims })
+  const parsed = EvidenceSchema.safeParse({ checked: { main: incident.date_added }, claims })
   if (!parsed.success) {
     const issues = parsed.error.issues.map(issue => `  ${issue.path.join('.')}: ${issue.message}`).join('\n')
     throw new IngestError('evidence', `Evidence is malformed:\n${issues}`)
@@ -232,7 +233,6 @@ export function validateIncident(extracted: Record<string, unknown>, url: string
     ...extracted,
     source:        url,
     date_added:    today,
-    last_verified: today,
     verified:      false,
     archive_url:   '',
     second_source: undefined, // added by a person, never by the model
@@ -255,19 +255,9 @@ export function validateIncident(extracted: Record<string, unknown>, url: string
 
 // ── Internet Archive ──────────────────────────────────────────────────────────
 
-export async function saveToArchive(url: string): Promise<string> {
-  try {
-    const archRes = await fetch(`https://web.archive.org/save/${url}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
-      body: new URLSearchParams({ url, capture_all: '1' }),
-      signal: AbortSignal.timeout(60_000),
-    })
-    const loc = archRes.headers.get('Content-Location') ?? archRes.headers.get('Location') ?? ''
-    return loc.startsWith('/') ? `https://web.archive.org${loc}` : loc
-  } catch {
-    return '' // best-effort, blank on failure
-  }
+/** Best effort: a new incident can go ahead without a copy. scripts/archive.ts reports any still missing. */
+export async function archivedCopyOrBlank(url: string): Promise<string> {
+  return findArchivedCopy(url).catch(() => '')
 }
 
 // ── Write incident file ───────────────────────────────────────────────────────

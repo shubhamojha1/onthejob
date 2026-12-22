@@ -40,8 +40,7 @@ sourceLabel: GitHub Blog
 source_quote: >-
   Both name servers received the appropriate configuration changes, but only the
   authoritative name server was restarted due to a bug in our Puppet manifests.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20260804032810/https://github.blog/news-insights/the-library/dns-outage-post-mortem/"
 date_added: '2026-06-27'
-last_verified: '2026-06-27'
 verified: true
 ---

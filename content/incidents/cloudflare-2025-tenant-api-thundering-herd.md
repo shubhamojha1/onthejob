@@ -46,8 +46,7 @@ sourceLabel: Cloudflare Blog
 source_quote: >-
   Because this object was recreated on every state or prop change, React treated
   it as "always new," causing the useEffect to re-run each time.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20261208182551/https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage/"
 date_added: '2026-06-27'
-last_verified: '2026-06-27'
 verified: true
 ---

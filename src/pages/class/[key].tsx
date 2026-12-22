@@ -5,6 +5,7 @@ import { FAILURE_CLASSES, FAILURE_CLASS_KEYS, isFailureClassKey } from '../../..
 import type { FailureClassKey } from '../../../content/taxonomy'
 import type { IncidentRow } from '../../lib/table'
 import tableData from '../../generated/incidents-table.json'
+import { Component as NotFound } from '../404'
 import { Band } from '../../components/Band'
 import { Drawing } from '../../components/Drawing'
 import { DRAWINGS } from '../../lib/cells'
@@ -29,7 +30,10 @@ export async function loader({ params }: LoaderFunctionArgs): Promise<ClassPageD
 }
 
 export function Component() {
-  const { key, incidents, longest } = useLoaderData() as ClassPageData
+  // In the browser, an unknown class has no data file, so there is nothing to show.
+  const data = useLoaderData() as ClassPageData | undefined
+  if (!data) return <NotFound />
+  const { key, incidents, longest } = data
   const meta = FAILURE_CLASSES[key]
 
   const n = incidents.length

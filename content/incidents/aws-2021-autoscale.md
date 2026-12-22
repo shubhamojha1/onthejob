@@ -47,7 +47,7 @@ interview: "Retries can deepen an overload. Wait longer between attempts, spread
 source: "https://aws.amazon.com/message/12721/"
 sourceLabel: "AWS post-event summary"
 source_quote: ""
-archive_url: ""
+archive_url: "https://web.archive.org/web/20261219032033/https://aws.amazon.com/message/12721/"
 date_added: "2026-06-23"
 verified: true
 ---

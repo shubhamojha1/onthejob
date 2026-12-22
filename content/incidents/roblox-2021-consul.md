@@ -49,7 +49,7 @@ interview: "Service discovery can become a single point of failure. Isolate it a
 source: "https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/"
 sourceLabel: "Roblox blog"
 source_quote: ""
-archive_url: ""
+archive_url: "https://web.archive.org/web/20240619072342/https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/"
 date_added: "2026-06-23"
 verified: true
 ---

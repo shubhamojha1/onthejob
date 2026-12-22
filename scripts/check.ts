@@ -30,12 +30,14 @@ const sources = await Promise.all(['test', 'validate', 'prebuild'].map(run))
 if (sources.includes(false)) fail()
 
 // These two read what prebuild wrote. --ignore-scripts skips a second prebuild.
-// Remove the old page first so a stale one cannot pass.
+// Remove the old pages first so a stale one cannot pass.
 rmSync('dist/index.html', { force: true })
+rmSync('dist/404.html', { force: true })
 const outputs = await Promise.all(['typecheck', 'build --ignore-scripts'].map(run))
 if (outputs.includes(false)) fail()
-if (!existsSync('dist/index.html')) {
-  console.error('build produced no dist/index.html')
+for (const page of ['dist/index.html', 'dist/404.html']) {
+  if (existsSync(page)) continue
+  console.error(`build produced no ${page}`)
   fail()
 }
 

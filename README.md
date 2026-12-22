@@ -13,7 +13,7 @@ A curated, searchable index of public engineering postmortems — organized by *
 | `npm run preview` | Serve the production build locally on port 4173 |
 | `npm run validate` | Zod schema check on all incidents (no file generation) |
 | `npm run link-check` | Checks every source with HEAD/minimal GET; rejects missing or failing hosts |
-| `npm run archive` | Saves source URLs to archive.org; writes back `archive_url` fields |
+| `npm run archive` | Fills empty `archive_url` fields with archive.org's newest copy; fails if a source has none |
 | `npm run discover:backfill:dry` | Preview curated-list backfill without changing the queue |
 
 `predev` and `prebuild` are npm lifecycle hooks — the prebuild script runs automatically before `dev` and `build`.
@@ -44,7 +44,6 @@ sourceLabel: "Acme Engineering Blog"
 source_quote: "Optional direct quote from the postmortem."   # optional
 archive_url: ""    # leave blank; populated by `npm run archive`
 date_added: "2026-06-25"   # today's date, YYYY-MM-DD
-last_verified: "2026-06-25"   # optional
 verified: false
 ---
 ```

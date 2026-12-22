@@ -48,9 +48,8 @@
     "source": "https://www.githubstatus.com/incidents/m7n7sm0sr1pz",
     "sourceLabel": "GitHub Status Page",
     "source_quote": "This degraded our ability to respond to unauthenticated requests, causing requests to queue beyond timeout thresholds and return gateway timeout errors.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261121040706/https://www.githubstatus.com/incidents/m7n7sm0sr1pz",
     "date_added": "2026-07-14",
-    "last_verified": "2026-07-14",
     "verified": true
   },
   {
@@ -109,9 +108,8 @@
     "source": "https://www.githubstatus.com/incidents/8vfyvq16hzh9",
     "sourceLabel": "GitHub Status incident report",
     "source_quote": "The incident was caused by a certificate lifecycle management failure in a subset of internal services, resulting in an SSL certificate expiration that disrupted runner connectivity.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261125120855/https://www.githubstatus.com/incidents/8vfyvq16hzh9",
     "date_added": "2026-07-25",
-    "last_verified": "2026-07-25",
     "verified": true
   },
   {
@@ -163,9 +161,8 @@
     "source": "https://www.githubstatus.com/incidents/zkxwbgr0cnmx",
     "sourceLabel": "GitHub Status Page",
     "source_quote": "The immediate cause of the failure was network saturation on load balancers in Central US due to a new peak in traffic.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261121040718/https://www.githubstatus.com/incidents/zkxwbgr0cnmx",
     "date_added": "2026-08-26",
-    "last_verified": "2026-08-26",
     "verified": true
   },
   {
@@ -223,9 +220,8 @@
     "source": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
     "sourceLabel": "Anthropic engineering postmortem",
     "source_quote": "We relied too heavily on noisy evaluations.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261020141707/https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
     "date_added": "2026-08-08",
-    "last_verified": "2026-08-08",
     "verified": true
   },
   {
@@ -289,9 +285,8 @@
     "source": "https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage/",
     "sourceLabel": "Cloudflare Blog",
     "source_quote": "Because this object was recreated on every state or prop change, React treated it as \"always new,\" causing the useEffect to re-run each time.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261208182551/https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage/",
     "date_added": "2026-06-27",
-    "last_verified": "2026-06-27",
     "verified": true
   },
   {
@@ -334,9 +329,8 @@
     "source": "https://github.blog/news-insights/company-news/github-availability-report-september-2025/",
     "sourceLabel": "GitHub availability report",
     "source_quote": "The flag triggered behavior that unintentionally limited 100% of requests.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261115132039/https://github.blog/news-insights/company-news/github-availability-report-september-2025/",
     "date_added": "2026-08-08",
-    "last_verified": "2026-08-08",
     "verified": true
   },
   {
@@ -401,9 +395,8 @@
     "source": "https://incident.io/blog/service-disruption-october-20th-2025",
     "sourceLabel": "incident.io Engineering Blog",
     "source_quote": "It was immediately clear the failing telecom requests, combined with our client retry mechanisms were resulting in notification jobs taking up to 30s to process.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20260618114137/https://incident.io/blog/service-disruption-october-20th-2025",
     "date_added": "2026-06-27",
-    "last_verified": "2026-06-27",
     "verified": true
   },
   {
@@ -455,9 +448,8 @@
     "source": "https://openai.com/index/expanding-on-sycophancy/",
     "sourceLabel": "OpenAI model release postmortem",
     "source_quote": "We also didn’t have specific deployment evaluations tracking sycophancy.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261219065312/https://openai.com/index/expanding-on-sycophancy/",
     "date_added": "2026-08-08",
-    "last_verified": "2026-08-08",
     "verified": true
   },
   {
@@ -520,9 +512,8 @@
     "source": "https://aws.amazon.com/message/073024/",
     "sourceLabel": "AWS post-event summary",
     "source_quote": "When the cell management system did not receive status messages in a timely fashion, the cell management system incorrectly determined that the healthy hosts were unhealthy and began redistributing shards that those hosts had been processing to other hosts.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261217071118/https://aws.amazon.com/message/073024/",
     "date_added": "2026-07-10",
-    "last_verified": "2026-07-10",
     "verified": true
   },
   {
@@ -570,9 +561,8 @@
     "source": "https://github.blog/news-insights/company-news/github-availability-report-august-2024/",
     "sourceLabel": "GitHub Blog — Availability Report August 2024",
     "source_quote": "an erroneous configuration change rolled out to GitHub.com databases that impacted the ability of the database to respond to health check pings from the routing service",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261115130602/https://github.blog/news-insights/company-news/github-availability-report-august-2024/",
     "date_added": "2026-06-26",
-    "last_verified": "2026-06-26",
     "verified": true
   },
   {
@@ -631,9 +621,8 @@
     "source": "https://github.blog/news-insights/company-news/github-availability-report-october-2024/",
     "sourceLabel": "GitHub Availability Report, October 2024",
     "source_quote": "On October 11, 2024, starting at 05:59 UTC, the DNS infrastructure in one of our sites started failing to resolve lookups following a database migration.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261115130925/https://github.blog/news-insights/company-news/github-availability-report-october-2024/",
     "date_added": "2026-07-25",
-    "last_verified": "2026-07-25",
     "verified": true
   },
   {
@@ -682,9 +671,8 @@
       "note": "gives the date AI Overviews began rolling out"
     },
     "source_quote": "But some odd, inaccurate or unhelpful AI Overviews certainly did show up.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261215121212/https://blog.google/products-and-platforms/products/search/ai-overviews-update-may-2024/",
     "date_added": "2026-08-08",
-    "last_verified": "2026-08-08",
     "verified": true
   },
   {
@@ -741,9 +729,8 @@
     "source": "https://aws.amazon.com/message/061323/",
     "sourceLabel": "AWS post-event summary",
     "source_quote": "At 11:49 AM PDT, the Lambda Frontend fleet, while adding additional compute capacity to handle the increase in service traffic, crossed a capacity threshold that had previously never been reached within a single cell.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261130174851/https://aws.amazon.com/message/061323/",
     "date_added": "2026-07-25",
-    "last_verified": "2026-07-25",
     "verified": true
   },
   {
@@ -794,9 +781,8 @@
     "source": "https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23E086-7725.PDF",
     "sourceLabel": "NHTSA Part 573 recall report",
     "source_quote": "After coming to an initial stop, the AV attempted to pull over out of traffic, pulling the individual forward.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261205000437/https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23E086-7725.PDF",
     "date_added": "2026-08-08",
-    "last_verified": "2026-08-08",
     "verified": true
   },
   {
@@ -831,9 +817,8 @@
     "source": "https://incident.io/blog/database-performance",
     "sourceLabel": "incident.io Engineering Blog",
     "source_quote": "It was many short transactions that, when added together, caused us some real problems.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20260617221712/https://incident.io/blog/database-performance",
     "date_added": "2026-06-27",
-    "last_verified": "2026-06-27",
     "verified": true
   },
   {
@@ -868,9 +853,8 @@
     "source": "https://incident.io/blog/clouds-caches-and-connection-conundrums",
     "sourceLabel": "incident.io Engineering Blog",
     "source_quote": "Thanks to an accidental database join, we'd been making thousands of duplicate network calls to an external third party.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261127050556/https://incident.io/blog/clouds-caches-and-connection-conundrums",
     "date_added": "2026-06-27",
-    "last_verified": "2026-06-27",
     "verified": true
   },
   {
@@ -939,7 +923,7 @@
     "source": "https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
     "sourceLabel": "Cloudflare blog",
     "source_quote": "",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20260922124954/https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
     "date_added": "2026-06-23",
     "verified": true
   },
@@ -1014,7 +998,7 @@
     "source": "https://aws.amazon.com/message/12721/",
     "sourceLabel": "AWS post-event summary",
     "source_quote": "",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261219032033/https://aws.amazon.com/message/12721/",
     "date_added": "2026-06-23",
     "verified": true
   },
@@ -1066,9 +1050,8 @@
     "source": "https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890",
     "sourceLabel": "CircleCI Discuss",
     "source_quote": "Customer jobs were blocked in a \"not running\" state from approximately 18:50 UTC to 19:43 UTC on Monday, November 8, 2021, due to a database schema change that was not backwards compatible.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261101131016/https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890",
     "date_added": "2026-07-04",
-    "last_verified": "2026-07-04",
     "verified": true
   },
   {
@@ -1140,7 +1123,7 @@
     "source": "https://www.fastly.com/blog/summary-of-june-8-outage",
     "sourceLabel": "Fastly blog",
     "source_quote": "",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261122041741/https://www.fastly.com/blog/summary-of-june-8-outage",
     "date_added": "2026-06-23",
     "verified": true
   },
@@ -1174,9 +1157,8 @@
     "source": "https://incident.io/blog/one-two-skip-a-few",
     "sourceLabel": "incident.io Engineering Blog",
     "source_quote": "We don't want to log each fetching of a value from a sequence, so we pre-log a few fetches in advance. In the event of crash we can lose (skip over) as many values as we pre-logged.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261101130553/https://incident.io/blog/one-two-skip-a-few",
     "date_added": "2026-06-27",
-    "last_verified": "2026-06-27",
     "verified": true
   },
   {
@@ -1240,7 +1222,7 @@
       "note": "first-hand network measurements; the duration is how long facebook.com could not be found"
     },
     "source_quote": "",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261214041545/https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/",
     "date_added": "2026-06-23",
     "verified": true
   },
@@ -1317,7 +1299,7 @@
     "source": "https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/",
     "sourceLabel": "Roblox blog",
     "source_quote": "",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20240619072342/https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/",
     "date_added": "2026-06-23",
     "verified": true
   },
@@ -1382,7 +1364,7 @@
     "source": "https://slack.engineering/slacks-outage-on-january-4th-2021/",
     "sourceLabel": "Slack Engineering",
     "source_quote": "",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261219035807/https://slack.engineering/slacks-outage-on-january-4th-2021/",
     "date_added": "2026-06-23",
     "verified": true
   },
@@ -1439,9 +1421,8 @@
     "source": "https://www.datadoghq.com/blog/2020-09-25-infrastructure-connectivity-issue/",
     "sourceLabel": "Datadog Engineering Blog",
     "source_quote": "NXDOMAIN answers are not cached by the resolver to quickly propagate service deregistration throughout the infrastructure.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20260308155614/https://www.datadoghq.com/blog/2020-09-25-infrastructure-connectivity-issue/",
     "date_added": "2026-06-27",
-    "last_verified": "2026-06-27",
     "verified": true
   },
   {
@@ -1496,9 +1477,8 @@
     "source": "https://github.blog/news-insights/company-news/february-service-disruptions-post-incident-analysis/",
     "sourceLabel": "GitHub Blog",
     "source_quote": "Because of a system-level limit of 1048576, our process manager silently reduced our LimitNOFILE setting from 1073741824 to 65536.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261003045021/https://github.blog/news-insights/company-news/february-service-disruptions-post-incident-analysis/",
     "date_added": "2026-06-27",
-    "last_verified": "2026-06-27",
     "verified": true
   },
   {
@@ -1576,7 +1556,7 @@
     "source": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
     "sourceLabel": "Cloudflare blog",
     "source_quote": "",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261205175820/https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019",
     "date_added": "2026-06-23",
     "verified": true
   },
@@ -1613,7 +1593,7 @@
     "source": "https://blog.allegro.tech/2018/08/postmortem-why-allegro-went-down.html",
     "sourceLabel": "allegro.tech",
     "source_quote": "",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261029091942/https://blog.allegro.tech/2018/08/postmortem-why-allegro-went-down.html",
     "date_added": "2026-06-23",
     "verified": true
   },
@@ -1668,9 +1648,8 @@
     "source": "https://aws.amazon.com/message/74876-2/",
     "sourceLabel": "AWS Post-Event Summary",
     "source_quote": "The root cause of DNS resolution issues was a configuration update which incorrectly removed the setting that specifies the minimum healthy hosts for the EC2 DNS resolver fleet in the AP-NORTHEAST-2 Region.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20260716060634/https://aws.amazon.com/message/74876-2/",
     "date_added": "2026-06-27",
-    "last_verified": "2026-06-27",
     "verified": true
   },
   {
@@ -1733,7 +1712,6 @@
     "source_quote": "The root cause was that our database hit the ceiling of 2,147,483,647 on our very busy events table.",
     "archive_url": "",
     "date_added": "2026-07-04",
-    "last_verified": "2026-07-04",
     "verified": true
   },
   {
@@ -1816,7 +1794,7 @@
     "source": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/",
     "sourceLabel": "The GitHub Blog",
     "source_quote": "",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261117003053/https://github.blog/news-insights/company-news/oct21-post-incident-analysis/",
     "date_added": "2026-06-23",
     "verified": true
   },
@@ -1875,7 +1853,7 @@
     "source": "https://aws.amazon.com/message/41926/",
     "sourceLabel": "AWS post-event summary",
     "source_quote": "",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261125090723/https://aws.amazon.com/message/41926/",
     "date_added": "2026-06-23",
     "verified": true
   },
@@ -1952,7 +1930,7 @@
     "source": "https://status.discordapp.com/incidents/qk9cdgnqnhcn",
     "sourceLabel": "Discord status",
     "source_quote": "",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20191208211931/https://status.discordapp.com/incidents/qk9cdgnqnhcn",
     "date_added": "2026-06-23",
     "verified": true
   },
@@ -2019,7 +1997,7 @@
     "source": "https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/",
     "sourceLabel": "GitLab blog",
     "source_quote": "",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20250215180901/https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/",
     "date_added": "2026-06-23",
     "verified": true
   },
@@ -2083,9 +2061,8 @@
     "source": "https://status.circleci.com/incidents/8rklh3qqckp1",
     "sourceLabel": "CircleCI Status",
     "source_quote": "In July we had a similar issue with increasing load on the DB turning into queued operations to the point of a catastrophic failure.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20230526072913/https://status.circleci.com/incidents/8rklh3qqckp1",
     "date_added": "2026-07-04",
-    "last_verified": "2026-07-04",
     "verified": true
   },
   {
@@ -2144,7 +2121,7 @@
     "source": "https://circleci.statuspage.io/incidents/hr0mm9xmm3x6",
     "sourceLabel": "CircleCI status",
     "source_quote": "",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20261029220529/https://circleci.statuspage.io/incidents/hr0mm9xmm3x6",
     "date_added": "2026-06-23",
     "verified": true
   },
@@ -2198,9 +2175,8 @@
       "note": "the same-day post; it says the attackers demanded money"
     },
     "source_quote": "Although we were successful at posting information to our status site (which is hosted off site), the site received more traffic than ever in the past, and it too had availability problems.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20260305044913/https://signalvnoise.com/posts/3729-basecamp-network-attack-postmortem",
     "date_added": "2026-06-25",
-    "last_verified": "2026-06-25",
     "verified": true
   },
   {
@@ -2329,9 +2305,8 @@
     "source": "https://github.blog/news-insights/the-library/dns-outage-post-mortem/",
     "sourceLabel": "GitHub Blog",
     "source_quote": "Both name servers received the appropriate configuration changes, but only the authoritative name server was restarted due to a bug in our Puppet manifests.",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20260804032810/https://github.blog/news-insights/the-library/dns-outage-post-mortem/",
     "date_added": "2026-06-27",
-    "last_verified": "2026-06-27",
     "verified": true
   },
   {
@@ -2394,7 +2369,6 @@
     "source_quote": "However, we have since learned that two of the datacenters shared a common peering point.",
     "archive_url": "",
     "date_added": "2026-07-04",
-    "last_verified": "2026-07-04",
     "verified": true
   },
   {
@@ -2442,7 +2416,7 @@
     "source": "https://www.sec.gov/litigation/admin/2013/34-70694.pdf",
     "sourceLabel": "SEC order (34-70694)",
     "source_quote": "",
-    "archive_url": "",
+    "archive_url": "https://web.archive.org/web/20240622204845/https://sec.gov/litigation/admin/2013/34-70694.pdf",
     "date_added": "2026-06-23",
     "verified": true
   }

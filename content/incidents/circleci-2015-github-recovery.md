@@ -40,7 +40,7 @@ interview: "A recovering dependency can create another traffic spike. Limit inco
 source: "https://circleci.statuspage.io/incidents/hr0mm9xmm3x6"
 sourceLabel: "CircleCI status"
 source_quote: ""
-archive_url: ""
+archive_url: "https://web.archive.org/web/20261029220529/https://circleci.statuspage.io/incidents/hr0mm9xmm3x6"
 date_added: "2026-06-23"
 verified: true
 ---

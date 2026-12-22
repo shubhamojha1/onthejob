@@ -42,8 +42,7 @@ sourceLabel: 'GitHub Availability Report, October 2024'
 source_quote: >-
   On October 11, 2024, starting at 05:59 UTC, the DNS infrastructure in one of
   our sites started failing to resolve lookups following a database migration.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20261115130925/https://github.blog/news-insights/company-news/github-availability-report-october-2024/"
 date_added: '2026-07-25'
-last_verified: '2026-07-25'
 verified: true
 ---

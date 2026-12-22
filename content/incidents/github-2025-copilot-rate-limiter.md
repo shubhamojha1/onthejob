@@ -30,8 +30,7 @@ interview: "Activate only complete rate-limit configurations, and test each one 
 source: "https://github.blog/news-insights/company-news/github-availability-report-september-2025/"
 sourceLabel: "GitHub availability report"
 source_quote: "The flag triggered behavior that unintentionally limited 100% of requests."
-archive_url: ""
+archive_url: "https://web.archive.org/web/20261115132039/https://github.blog/news-insights/company-news/github-availability-report-september-2025/"
 date_added: "2026-08-08"
-last_verified: "2026-08-08"
 verified: true
 ---

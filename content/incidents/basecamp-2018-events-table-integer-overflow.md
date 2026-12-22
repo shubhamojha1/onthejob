@@ -44,8 +44,7 @@ second_source:
 source_quote: >-
   The root cause was that our database hit the ceiling of 2,147,483,647 on our
   very busy events table.
-archive_url: ''
+archive_url: ""
 date_added: '2026-07-04'
-last_verified: '2026-07-04'
 verified: true
 ---

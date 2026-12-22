@@ -33,8 +33,7 @@ interview: "When the system is uncertain after a collision, keep the vehicle sto
 source: "https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23E086-7725.PDF"
 sourceLabel: "NHTSA Part 573 recall report"
 source_quote: "After coming to an initial stop, the AV attempted to pull over out of traffic, pulling the individual forward."
-archive_url: ""
+archive_url: "https://web.archive.org/web/20261205000437/https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23E086-7725.PDF"
 date_added: "2026-08-08"
-last_verified: "2026-08-08"
 verified: true
 ---

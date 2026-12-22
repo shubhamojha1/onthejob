@@ -39,7 +39,7 @@ interview: "Block destructive commands that cross a safe limit. Keep status repo
 source: "https://aws.amazon.com/message/41926/"
 sourceLabel: "AWS post-event summary"
 source_quote: ""
-archive_url: ""
+archive_url: "https://web.archive.org/web/20261125090723/https://aws.amazon.com/message/41926/"
 date_added: "2026-06-23"
 verified: true
 ---

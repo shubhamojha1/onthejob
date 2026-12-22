@@ -41,8 +41,7 @@ sourceLabel: GitHub Blog
 source_quote: >-
   Because of a system-level limit of 1048576, our process manager silently
   reduced our LimitNOFILE setting from 1073741824 to 65536.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20261003045021/https://github.blog/news-insights/company-news/february-service-disruptions-post-incident-analysis/"
 date_added: '2026-06-27'
-last_verified: '2026-06-27'
 verified: true
 ---

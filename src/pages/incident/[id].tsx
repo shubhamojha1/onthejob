@@ -5,6 +5,7 @@ import type { LoaderFunctionArgs } from 'react-router-dom'
 import { FAILURE_CLASSES } from '../../../content/taxonomy'
 import type { Incident } from '../../schema/incident'
 import allIncidents from '../../generated/incidents-all.json'
+import { Component as NotFound } from '../404'
 import { Band } from '../../components/Band'
 import { Drawing } from '../../components/Drawing'
 import { DRAWINGS } from '../../lib/cells'
@@ -13,12 +14,12 @@ import { relatedIncidents } from '../../lib/related'
 import { SITE_URL as SITE, cardUrl } from '../../lib/site'
 
 interface IncidentPageData {
-  incident: Incident
+  incident: Incident & { checked: string }
   related: Incident[]
 }
 
 export async function loader({ params }: LoaderFunctionArgs): Promise<IncidentPageData> {
-  const all = allIncidents as Incident[]
+  const all = allIncidents as IncidentPageData['incident'][]
   const incident = all.find(i => i.id === params.id)
   if (!incident) throw new Response('Not found', { status: 404 })
   return {
@@ -28,7 +29,10 @@ export async function loader({ params }: LoaderFunctionArgs): Promise<IncidentPa
 }
 
 export function Component() {
-  const { incident: i, related } = useLoaderData() as IncidentPageData
+  // In the browser, an unknown id has no data file, so there is nothing to show.
+  const data = useLoaderData() as IncidentPageData | undefined
+  if (!data) return <NotFound />
+  const { incident: i, related } = data
 
   const mainClass = FAILURE_CLASSES[i.classes[0]]
   const missing = [
@@ -154,8 +158,7 @@ export function Component() {
             <div className="oj-record">
               {i.verified && (
                 <p>
-                  Checked against the source
-                  {i.last_verified && <> on <time dateTime={i.last_verified}>{i.last_verified}</time></>}.
+                  Checked against the source on <time dateTime={i.checked}>{i.checked}</time>.
                 </p>
               )}
               {missing.length > 0 && <p>Not recorded yet: {missing.join(', ')}.</p>}

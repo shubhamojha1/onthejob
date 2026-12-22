@@ -43,8 +43,7 @@ source_quote: >-
   The incident was caused by a certificate lifecycle management failure in a
   subset of internal services, resulting in an SSL certificate expiration that
   disrupted runner connectivity.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20261125120855/https://www.githubstatus.com/incidents/8vfyvq16hzh9"
 date_added: '2026-07-25'
-last_verified: '2026-07-25'
 verified: true
 ---

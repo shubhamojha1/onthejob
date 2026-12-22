@@ -51,7 +51,7 @@ interview: "Roll out rules gradually, and stop the rollout automatically if CPU 
 source: "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/"
 sourceLabel: "Cloudflare blog"
 source_quote: ""
-archive_url: ""
+archive_url: "https://web.archive.org/web/20261205175820/https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019"
 date_added: "2026-06-23"
 verified: true
 ---

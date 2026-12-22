@@ -40,8 +40,7 @@ source_quote: >-
   Customer jobs were blocked in a "not running" state from approximately 18:50
   UTC to 19:43 UTC on Monday, November 8, 2021, due to a database schema change
   that was not backwards compatible.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20261101131016/https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890"
 date_added: '2026-07-04'
-last_verified: '2026-07-04'
 verified: true
 ---

@@ -40,8 +40,7 @@ source_quote: >-
   The root cause of DNS resolution issues was a configuration update which
   incorrectly removed the setting that specifies the minimum healthy hosts for
   the EC2 DNS resolver fleet in the AP-NORTHEAST-2 Region.
-archive_url: ''
+archive_url: "https://web.archive.org/web/20260716060634/https://aws.amazon.com/message/74876-2/"
 date_added: '2026-06-27'
-last_verified: '2026-06-27'
 verified: true
 ---

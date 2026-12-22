@@ -43,8 +43,7 @@ sourceLabel: PagerDuty blog (archived)
 source_quote: >-
   However, we have since learned that two of the datacenters shared a common
   peering point.
-archive_url: ''
+archive_url: ""
 date_added: '2026-07-04'
-last_verified: '2026-07-04'
 verified: true
 ---
