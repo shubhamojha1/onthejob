@@ -6,7 +6,6 @@ export type InterviewGuideGroup = {
   key: FailureClassKey
   label: string
   description: string
-  color: string
   items: InterviewIndexEntry[]
 }
 
@@ -78,7 +77,6 @@ export function buildInterviewGuide(
         key,
         label: topic.label,
         description: topic.desc,
-        color: topic.color,
         items,
       }
     })

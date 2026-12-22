@@ -1,20 +1,13 @@
 import { Link } from 'react-router-dom'
-import { Masthead } from '../components/Masthead'
+import { Band } from '../components/Band'
 
 export function Component() {
   return (
     <div className="oj-root">
-      <Masthead />
-      <div className="oj-empty" style={{ marginTop: 80, maxWidth: 560, marginLeft: 'auto', marginRight: 'auto' }}>
-        <p>
-          <strong>404 — nothing at this address.</strong>
-          <br />
-          No impact, no trigger, no lesson. The record lives at the homepage.
-        </p>
-        <Link to="/">
-          <button>Back to the record</button>
-        </Link>
-      </div>
+      <Band><h1 className="oj-display">Page not found</h1></Band>
+      <main className="oj-wrap">
+        <p className="oj-filter-status">There is no page at this address. <Link to="/">Go to the incident archive</Link></p>
+      </main>
     </div>
   )
 }

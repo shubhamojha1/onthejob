@@ -8,9 +8,9 @@ declare module '*/incidents-all.json' {
   export default data
 }
 
-declare module '*/incidents-index.json' {
-  import type { Incident } from '../schema/incident'
-  const data: Incident[]
+declare module '*/incidents-table.json' {
+  import type { IncidentRow } from '../lib/table'
+  const data: IncidentRow[]
   export default data
 }
 

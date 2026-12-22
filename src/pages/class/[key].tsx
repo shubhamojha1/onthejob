@@ -1,43 +1,40 @@
-import { useState } from 'react'
-import { Link, useLoaderData, useNavigate } from 'react-router-dom'
+import { Link, useLoaderData } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import type { LoaderFunctionArgs } from 'react-router-dom'
 import { FAILURE_CLASSES, FAILURE_CLASS_KEYS, isFailureClassKey } from '../../../content/taxonomy'
 import type { FailureClassKey } from '../../../content/taxonomy'
-import type { Incident } from '../../schema/incident'
-import incidentsData from '../../generated/incidents-index.json'
-import { Masthead } from '../../components/Masthead'
-import { Card } from '../../components/Card'
+import type { IncidentRow } from '../../lib/table'
+import tableData from '../../generated/incidents-table.json'
+import { Band } from '../../components/Band'
+import { Drawing } from '../../components/Drawing'
+import { DRAWINGS } from '../../lib/cells'
+import { IncidentTable } from '../../components/IncidentTable'
 import { SITE_URL as SITE } from '../../lib/site'
 
 interface ClassPageData {
   key: FailureClassKey
-  incidents: Incident[]
+  incidents: IncidentRow[]
+  longest: number
 }
 
 export async function loader({ params }: LoaderFunctionArgs): Promise<ClassPageData> {
   const { key } = params
   if (!isFailureClassKey(key)) throw new Response('Not found', { status: 404 })
+  const rows = tableData as IncidentRow[]
   return {
     key,
-    incidents: (incidentsData as Incident[]).filter(i => i.classes.includes(key)),
+    longest: Math.max(...rows.map(row => row.duration_minutes ?? 0)),
+    incidents: rows.filter(i => i.classes.includes(key)),
   }
 }
 
 export function Component() {
-  const { key, incidents } = useLoaderData() as ClassPageData
+  const { key, incidents, longest } = useLoaderData() as ClassPageData
   const meta = FAILURE_CLASSES[key]
-  const navigate = useNavigate()
-  const [expanded, setExpanded] = useState<Set<string>>(() => new Set())
 
   const n = incidents.length
   const title = `${meta.label} — ${n} real ${n === 1 ? 'incident' : 'incidents'}`
   const desc = `${meta.desc} ${n} public ${n === 1 ? 'postmortem' : 'postmortems'} in the archive broke this way.`
-
-  // Pattern tags have no page yet, so they fall back to the home feed's filter.
-  function onPattern(pattern: string) {
-    navigate(`/?pattern=${pattern}`)
-  }
 
   return (
     <div className="oj-root">
@@ -56,54 +53,24 @@ export function Component() {
         <meta name="twitter:image" content={`${SITE}/cards/class-${key}.png`} />
       </Head>
 
-      <Masthead />
+      <Band>
+        <Drawing text={DRAWINGS[key]()} />
+        <h1 className="oj-display oj-display-short">{meta.label}</h1>
+        <p className="oj-band-note">{meta.desc}</p>
+      </Band>
 
-      <main className="oj-class-page">
-        <Link to="/" className="oj-back">← All incidents</Link>
+      <main className="oj-wrap">
+        <p className="oj-filter-status">{n} {n === 1 ? 'incident' : 'incidents'}</p>
 
-        <header className="oj-class-head" style={{ '--c': meta.color } as React.CSSProperties}>
-          <p className="oj-section-kicker"><i aria-hidden /> Failure class</p>
-          <h1>{meta.label}</h1>
-          <p className="oj-class-desc">{meta.desc}</p>
-          <p className="oj-class-count">
-            {incidents.length} {incidents.length === 1 ? 'incident' : 'incidents'} on record
-          </p>
-        </header>
+        <IncidentTable key={key} rows={incidents} longest={longest} />
 
-        <div className="oj-feed">
-          {incidents.map(incident => (
-            <div key={incident.id} style={{ paddingBottom: 12 }}>
-              <Card
-                incident={incident}
-                open={expanded.has(incident.id)}
-                onToggleOpen={() => setExpanded(prev => {
-                  const next = new Set(prev)
-                  next.has(incident.id) ? next.delete(incident.id) : next.add(incident.id)
-                  return next
-                })}
-                onPattern={onPattern}
-                linkClasses
-              />
-            </div>
-          ))}
-        </div>
-
-        <nav className="oj-class-nav" aria-label="Other failure classes">
-          <p className="oj-section-kicker">Other failure classes</p>
-          <div>
-            {FAILURE_CLASS_KEYS
-              .filter(k => k !== key)
-              .map(k => (
-                <Link
-                  key={k}
-                  to={`/class/${k}`}
-                  style={{ '--c': FAILURE_CLASSES[k].color } as React.CSSProperties}
-                >
-                  <i aria-hidden />
-                  {FAILURE_CLASSES[k].label}
-                </Link>
-              ))}
-          </div>
+        <nav className="oj-section oj-class-nav" aria-labelledby="other-classes">
+          <h2 id="other-classes">Other failure classes</h2>
+          <ul className="oj-list">
+            {FAILURE_CLASS_KEYS.filter(other => other !== key).map(other => (
+              <li key={other}><Link to={`/class/${other}`}>{FAILURE_CLASSES[other].label}</Link></li>
+            ))}
+          </ul>
         </nav>
       </main>
     </div>
