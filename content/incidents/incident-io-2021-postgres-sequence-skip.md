@@ -5,6 +5,7 @@ title: Database upgrade made incident IDs skip 32 numbers
 year: 2021
 date: '2021-07-12'
 duration: "Not stated"
+kind: incident
 classes:
   - bad-deploy
 patterns:

@@ -7,9 +7,10 @@ import { writeFileSync, mkdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import MiniSearch from 'minisearch'
-import { FAILURE_CLASS_KEYS } from '../content/taxonomy.js'
+import { FAILURE_CLASSES, FAILURE_CLASS_KEYS } from '../content/taxonomy.js'
 import { SITE_URL as SITE } from '../src/lib/site.js'
 import { SEARCH_FIELDS, SEARCH_STORE_FIELDS } from '../src/lib/search-config.js'
+import { classUrl, incidentUrl, searchLine } from '../src/lib/seo.js'
 import { buildRssFeed } from '../src/lib/rss.js'
 import { readEvidence, readIncidentCorpus } from './lib/incidents.js'
 import type { Incident, InterviewIndexEntry } from '../src/schema/incident.js'
@@ -35,10 +36,12 @@ if (errors.length > 0) {
 // Sort newest first, then alphabetically by company
 incidents.sort((a, b) => b.year - a.year || a.company.localeCompare(b.company))
 
+const checkedIncidents = incidents.map(incident => ({ ...incident, checked: readEvidence(incident.id).checked.main }))
+
 // Full data, plus the day the evidence was checked — used by SSG loaders at build time, never shipped to browser
 writeFileSync(
   join(GENERATED_DIR, 'incidents-all.json'),
-  JSON.stringify(incidents.map(incident => ({ ...incident, checked: readEvidence(incident.id).checked.main })), null, 2),
+  JSON.stringify(checkedIncidents, null, 2),
 )
 
 // Table — home, class pages and getStaticPaths. Routes load it on every page, so keep detail text out.
@@ -98,20 +101,33 @@ writeFileSync(
   JSON.stringify(ms.toJSON()),
 )
 
-// Sitemap — homepage + one URL per incident report
+// Sitemap. Each date is the last time the page's evidence was checked, never the build date.
+const newest = (list: { checked: string }[]) => list.map(i => i.checked).sort().at(-1)!
 const sitemap =
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   [
-    `${SITE}/`,
-    `${SITE}/interview`,
-    ...FAILURE_CLASS_KEYS.map(key => `${SITE}/class/${key}`),
-    ...incidents.map(i => `${SITE}/incident/${i.id}`),
+    [`${SITE}/`, newest(checkedIncidents)],
+    [`${SITE}/interview`, newest(checkedIncidents)],
+    ...FAILURE_CLASS_KEYS.map(key => [classUrl(key), newest(checkedIncidents.filter(i => i.classes.includes(key)))]),
+    ...checkedIncidents.map(i => [incidentUrl(i.id), i.checked]),
   ]
-    .map(url => `  <url><loc>${url}</loc></url>`)
+    .map(([url, date]) => `  <url><loc>${url}</loc><lastmod>${date}</lastmod></url>`)
     .join('\n') +
   '\n</urlset>\n'
 writeFileSync(join(ROOT, 'public', 'sitemap.xml'), sitemap)
+
+// A plain list for AI tools that look for one: https://llmstxt.org
+writeFileSync(join(ROOT, 'public', 'llms.txt'), `# Systems Failed
+
+> An archive of ${incidents.length} real engineering incidents. Each page gives the cause, timeline and lessons, checked against the source it links to, usually the company's own postmortem.
+
+## Failure classes
+${FAILURE_CLASS_KEYS.map(key => `- [${FAILURE_CLASSES[key].label}](${classUrl(key)}): ${FAILURE_CLASSES[key].desc}`).join('\n')}
+
+## Incidents
+${incidents.map(i => `- [${searchLine(i)}: ${i.title}](${incidentUrl(i.id)}): ${i.impact}`).join('\n')}
+`)
 
 // RSS — newest additions to the archive, not newest incidents in the world.
 writeFileSync(join(ROOT, 'public', 'feed.xml'), buildRssFeed(incidents, SITE))
@@ -123,4 +139,5 @@ console.log(`  → src/generated/interview-index.json`)
 console.log(`  → public/data/incidents-index.json`)
 console.log(`  → public/data/search-index.json`)
 console.log(`  → public/sitemap.xml`)
+console.log(`  → public/llms.txt`)
 console.log(`  → public/feed.xml`)

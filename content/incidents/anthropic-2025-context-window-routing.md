@@ -5,6 +5,7 @@ title: "Claude requests routed to the wrong context servers"
 year: 2025
 date: "2025-08-05"
 duration: "44 days"
+kind: incident
 duration_minutes: 63360
 classes:
   - bad-deploy

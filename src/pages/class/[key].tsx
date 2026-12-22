@@ -10,7 +10,8 @@ import { Band } from '../../components/Band'
 import { Drawing } from '../../components/Drawing'
 import { DRAWINGS } from '../../lib/cells'
 import { IncidentTable } from '../../components/IncidentTable'
-import { SITE_URL as SITE, cardUrl } from '../../lib/site'
+import { classData, classUrl } from '../../lib/seo'
+import { cardUrl } from '../../lib/site'
 
 interface ClassPageData {
   key: FailureClassKey
@@ -37,24 +38,26 @@ export function Component() {
   const meta = FAILURE_CLASSES[key]
 
   const n = incidents.length
-  const title = `${meta.label} — ${n} real ${n === 1 ? 'incident' : 'incidents'}`
+  const title = `${meta.label}: ${n} real ${n === 1 ? 'incident' : 'incidents'}`
   const desc = `${meta.desc} ${n} public ${n === 1 ? 'postmortem' : 'postmortems'} in the archive broke this way.`
 
   return (
     <div className="oj-root">
       <Head>
         <meta charSet="UTF-8" />
-        <title>{`${title} | systemsfailed.dev`}</title>
+        <title>{title}</title>
+        <link rel="canonical" href={classUrl(key)} />
         <meta name="description" content={desc} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={desc} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${SITE}/class/${key}`} />
+        <meta property="og:url" content={classUrl(key)} />
         <meta property="og:image" content={cardUrl(`cards/class-${key}.png`)} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={desc} />
         <meta name="twitter:image" content={cardUrl(`cards/class-${key}.png`)} />
+        <script type="application/ld+json">{classData(key, incidents)}</script>
       </Head>
 
       <Band>

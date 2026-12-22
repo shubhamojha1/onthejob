@@ -181,6 +181,7 @@ All fields are defined in `src/schema/incident.ts`. The `classes[]` field must u
 | `year` | ✓ | Integer |
 | `date` | ✓ | YYYY-MM-DD |
 | `duration` | ✓ | Generated from `duration_minutes`, e.g. `2 h 48 min` |
+| `kind` | — | `incident` when nothing was down or slow; leave out for an outage |
 | `duration_minutes` | — | Omitted if the source supports none |
 | `cause` | ✓ | One line, up to 90 characters |
 | `timeline`, `detection`, `contributing_factors` | — | Only what the source states |

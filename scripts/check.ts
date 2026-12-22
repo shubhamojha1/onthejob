@@ -49,6 +49,8 @@ if (missing.length > 0) {
   fail()
 }
 
+if (!await run('check-pages')) fail()
+
 const css = readFileSync('src/styles/global.css', 'utf-8')
 const banned = css.match(/gradient|box-shadow|text-shadow|drop-shadow|border-radius:(?!0[;}])[^;}]*/g)
 if (banned) {

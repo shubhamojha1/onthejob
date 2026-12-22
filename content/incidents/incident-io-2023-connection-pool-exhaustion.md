@@ -5,6 +5,7 @@ title: "Short transactions used up every database connection"
 year: 2023
 date: "2023-01-15"
 duration: "14 days"
+kind: incident
 duration_minutes: 20160
 classes:
   - resource-exhaustion

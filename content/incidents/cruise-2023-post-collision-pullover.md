@@ -5,6 +5,7 @@ title: "A driverless car moved again after hitting a pedestrian"
 year: 2023
 date: "2023-10-02"
 duration: "24 days"
+kind: incident
 duration_minutes: 34560
 classes:
   - automation-misfire
