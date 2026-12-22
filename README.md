@@ -49,7 +49,7 @@ verified: false
 ---
 ```
 
-3. Run `npm run dev` (or `npm run prebuild`). The prebuild script validates the new file against the Zod schema and fails loudly if anything is wrong. On success it regenerates the JSON index and search index — the new card appears on the home page and gets its own prerendered page at `/incident/<id>`.
+3. Run `npm run dev` (or `npm run prebuild`). The prebuild script validates the new file against the Zod schema and fails loudly if anything is wrong. On success it regenerates the JSON index and search index — the incident appears in the homepage table and gets its own prerendered page at `/incident/<id>`.
 
 ### Valid failure classes
 

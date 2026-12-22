@@ -9,7 +9,7 @@ import { IncidentTable } from '../components/IncidentTable'
 import { OutageChart } from '../components/OutageChart'
 import tableData from '../generated/incidents-table.json'
 import { getSearchIndex, searchIds } from '../lib/search'
-import { SITE_URL } from '../lib/site'
+import { SITE_URL, cardUrl } from '../lib/site'
 import { filterRows } from '../lib/table'
 import type { IncidentRow, RowFilters } from '../lib/table'
 
@@ -95,12 +95,12 @@ export function Component() {
         <meta property="og:description" content={DESC} />
         <meta property="og:site_name" content="Systems Failed" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content={`${SITE_URL}/og-image.png`} />
+        <meta property="og:image" content={cardUrl('og-image.png')} />
         <meta property="og:url" content={SITE_URL} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={TITLE} />
         <meta name="twitter:description" content={DESC} />
-        <meta name="twitter:image" content={`${SITE_URL}/og-image.png`} />
+        <meta name="twitter:image" content={cardUrl('og-image.png')} />
         <meta name="twitter:creator" content="@claudeabuser" />
       </Head>
 

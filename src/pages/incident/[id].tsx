@@ -10,7 +10,7 @@ import { Drawing } from '../../components/Drawing'
 import { DRAWINGS } from '../../lib/cells'
 import { splitMetrics } from '../../lib/metrics'
 import { relatedIncidents } from '../../lib/related'
-import { SITE_URL as SITE } from '../../lib/site'
+import { SITE_URL as SITE, cardUrl } from '../../lib/site'
 
 interface IncidentPageData {
   incident: Incident
@@ -39,7 +39,7 @@ export function Component() {
 
   const ogTitle = `${i.title} — ${i.company} (${i.year})`
   const ogDesc = i.impact
-  const ogImage = `${SITE}/cards/${i.id}.png`
+  const ogImage = cardUrl(`cards/${i.id}.png`)
 
   return (
     <div className="oj-root">
