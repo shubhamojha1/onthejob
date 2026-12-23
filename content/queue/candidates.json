@@ -558,5 +558,19 @@
     "source_feed": "cloudflare-blog",
     "date_found": "2026-12-19",
     "status": "new"
+  },
+  {
+    "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
+    "discovered_title": "How we built UDP flood protection for Cloudflare Realtime",
+    "source_feed": "cloudflare-blog",
+    "date_found": "2026-12-23",
+    "status": "new"
+  },
+  {
+    "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+    "discovered_title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+    "source_feed": "cloudflare-blog",
+    "date_found": "2026-12-23",
+    "status": "new"
   }
 ]
