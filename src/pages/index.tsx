@@ -129,7 +129,7 @@ export function Component() {
         <meta name="twitter:title" content={TITLE} />
         <meta name="twitter:description" content={DESC} />
         <meta name="twitter:image" content={cardUrl('og-image.png')} />
-        <meta name="twitter:creator" content="@claudeabuser" />
+        <meta name="twitter:creator" content="@shubhamcooks" />
         <script type="application/ld+json">{siteData(DESC)}</script>
       </Head>
 
@@ -172,7 +172,7 @@ export function Component() {
         </p>
         <p>
           Maintained by <a href="https://shubham-ojha.com" target="_blank" rel="noreferrer">Shubham Ojha</a>.
-          Send incidents to <a href="https://x.com/claudeabuser" target="_blank" rel="noreferrer">@claudeabuser</a>.{' '}
+          Send incidents to <a href="https://x.com/shubhamcooks" target="_blank" rel="noreferrer">@shubhamcooks</a>.{' '}
           <a href="https://www.linkedin.com/in/shubhamojha1/" target="_blank" rel="noreferrer">LinkedIn</a>.{' '}
           <a href="/feed.xml">RSS feed</a>.
         </p>
