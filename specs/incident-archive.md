@@ -90,7 +90,8 @@ All new fields start optional, so existing files stay valid.
 ## Visual rules
 - IBM Plex Mono: IDs, dates, durations and timestamps. Public Sans: everything
   read, at strongly different sizes.
-- One cobalt band in both themes. Light puts it on pale blue paper, dark on navy.
+- One cobalt band in both themes. Dark, on navy, is the default whatever the system
+  setting. Light, on pale blue paper, is the reader's choice and is remembered.
   Switching fades the page colours together over half a second.
 - One muted tone for secondary text and one tone for rules.
 - `--failure` red marks failure class labels, duration meters, summary figures
