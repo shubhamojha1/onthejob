@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { InterviewIndexEntry } from '../../schema/incident'
-import { buildInterviewGuide } from './guide'
+import { loadIncidentCorpus } from '../../../scripts/lib/incidents'
+import { buildInterviewGuide, findCase } from './guide'
 
 const entries: InterviewIndexEntry[] = [
   {
@@ -82,4 +83,20 @@ test('search treats natural spacing and kebab-case patterns as equivalent', () =
 
   assert.equal(guide.incidentCount, 1)
   assert.deepEqual(guide.groups.map(group => group.key), ['cascade', 'dependency'])
+})
+
+test('an incident link opens that incident under its main class', () => {
+  const corpus = loadIncidentCorpus()
+  const { groups } = buildInterviewGuide(corpus)
+  for (const incident of corpus) {
+    const found = findCase(groups, incident.id)
+    assert.equal(found?.group.key, incident.classes[0])
+    assert.equal(found?.group.items[found.index].id, incident.id)
+  }
+})
+
+test('an unknown or missing incident opens nothing', () => {
+  const { groups } = buildInterviewGuide(entries)
+  assert.equal(findCase(groups, 'no-such-incident'), null)
+  assert.equal(findCase(groups, null), null)
 })

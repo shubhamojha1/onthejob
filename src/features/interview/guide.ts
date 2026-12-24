@@ -54,6 +54,18 @@ function entryMatches(entry: InterviewIndexEntry, tokens: string[][]) {
   ].join(' '), tokens)
 }
 
+/** Where an incident appears under its main class, or null for an unknown ID. */
+export function findCase(
+  groups: InterviewGuideGroup[],
+  id: string | null,
+): { group: InterviewGuideGroup; index: number } | null {
+  for (const group of groups) {
+    const index = group.items.findIndex(item => item.id === id && item.classes[0] === group.key)
+    if (index >= 0) return { group, index }
+  }
+  return null
+}
+
 export function buildInterviewGuide(
   entries: InterviewIndexEntry[],
   rawQuery = '',

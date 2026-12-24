@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import { useLoaderData, Link } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import type { LoaderFunctionArgs } from 'react-router-dom'
@@ -8,6 +7,8 @@ import allIncidents from '../../generated/incidents-all.json'
 import { Component as NotFound } from '../404'
 import { Band } from '../../components/Band'
 import { Drawing } from '../../components/Drawing'
+import { IncidentEnding } from '../../components/IncidentEnding'
+import { Section } from '../../components/Section'
 import { DRAWINGS } from '../../lib/cells'
 import { splitMetrics } from '../../lib/metrics'
 import { relatedIncidents } from '../../lib/related'
@@ -138,20 +139,6 @@ export function Component() {
 
           <Section title="Lessons"><p>{i.lesson}</p></Section>
 
-          {related.length > 0 && (
-            <Section title="Failed the same way">
-              <ul className="oj-columns oj-related">
-                {related.map(other => (
-                  <li key={other.id}>
-                    <Link to={`/incident/${other.id}`}>{other.title}</Link>
-                    {other.cause && <p>{other.cause}</p>}
-                    <p className="oj-data">{other.company}, {other.date}</p>
-                  </li>
-                ))}
-              </ul>
-            </Section>
-          )}
-
           <Section title="Patterns">
             <ul className="oj-inline-list oj-data">
               {i.patterns.map(pattern => (
@@ -182,17 +169,9 @@ export function Component() {
               <p>ID <span className="oj-data">{i.id}</span></p>
             </div>
           </Section>
+
+          <IncidentEnding id={i.id} related={related} />
         </main>
       </div>
-  )
-}
-
-/** Heading on the left edge, content beside it. */
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="oj-section">
-      <h2>{title}</h2>
-      <div>{children}</div>
-    </section>
   )
 }

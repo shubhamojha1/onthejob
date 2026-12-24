@@ -10,18 +10,28 @@ as a postmortem.
 Items marked [proposed] were Claude's calls, approved by the user with this spec.
 
 ## Homepage
-- Colour band: site header, heading, and a chart with one tower of blocks per
+- Colour band: site header, featured incidents, and a chart with one tower of blocks per
   incident, oldest to newest. Height is duration on a log scale. An unknown
   duration is one row of hollow blocks, never an invented height.
 - Towers react calmly to the pointer: blocks shift slightly, the tower stretches
-  a little, and both glide back without wobbling. Its incident is named beside the heading, where it stays so the
+  a little, and both glide back without wobbling. Its incident takes the place of the caption, where it stays so the
   link can be reached. Clicking a tower opens it; on touch, sliding explores and
   the named link opens.
 - "Start a cascade" knocks every tower down in turn; they rebuild themselves.
 - Pointing at a table row raises its tower. Towers outside the filters fade.
 - The chart is one tab stop with arrow keys. With reduced motion set, nothing
   moves. The canvas stops drawing when it is at rest.
-- Below: filters, table, plain footer. No CTAs, stats, featured card or intro.
+- The band shows one featured incident at a time: title, `cause` and a "Read it"
+  button. `FEATURED_INCIDENTS` in `src/lib/site.ts` lists them by hand, because the
+  newest five are often one company and repeat the first rows of the table.
+- They fade from one to the next every 5 seconds. Pointing at the text or tabbing
+  into it holds it; a marker or Pause stops it. With reduced motion set, only the
+  markers change it. The height never changes.
+- The chart supports it at full height, with one small caption. The featured
+  incident's tower turns solid white and stretches, and its year is marked, unless the reader points at another tower
+  or filters.
+- Below: filters, table, email follow box, failure classes, plain footer. No
+  other CTAs, stats, cards or intro.
 - Every incident is in the prerendered HTML. No row cap, no virtualizer.
 - Columns: date, incident (title, then cause), failure class, company, duration
   (with a small bar on the same log scale). The slug is on the incident page.
@@ -50,12 +60,14 @@ puts its heading in a left column and its content beside it, in this order:
 | Root cause           | `trigger`, then `mechanism`             |
 | Contributing factors | `contributing_factors` (new)            |
 | Lessons              | `lesson`                                |
-| Failed the same way  | three most related incidents            |
 | Patterns             | `patterns`                              |
 | Sources              | `source`, `archive_url`, date the evidence was checked, ID |
+| Failed the same way  | three most related incidents            |
+| Interview prep       | link to `/interview?incident=<id>`      |
+| Follow               | email follow box                        |
 
-`interview` appears only on the Interview prep page: an incident page is about
-the incident. Trigger and mechanism sit side by side. Figures in the summary are red.
+The `interview` text appears only on the Interview prep page: an incident page is
+about the incident, and ends with a link to its talking point. Trigger and mechanism sit side by side. Figures in the summary are red.
 A new section with no data is left out, and one line under Sources names what is
 missing: "Not recorded yet: timeline, detection."
 
@@ -83,8 +95,9 @@ All new fields start optional, so existing files stay valid.
 ## Visual rules
 - IBM Plex Mono: IDs, dates, durations and timestamps. Public Sans: everything
   read, at strongly different sizes.
-- Light: vermilion band on cool pale paper. Dark: its opposite, a cobalt band on
-  navy. Switching fades every colour together over half a second.
+- One cobalt band in both themes. Dark, on navy, is the default whatever the system
+  setting. Light, on pale blue paper, is the reader's choice and is remembered.
+  Switching fades the page colours together over half a second.
 - One muted tone for secondary text and one tone for rules.
 - `--failure` red marks failure class labels, duration meters, summary figures
   and `failure: true` timeline entries. Never focus, hover or ordinary links.
@@ -130,6 +143,12 @@ All new fields start optional, so existing files stay valid.
 8. [edge] Backfill from sources in small batches; user reviews each batch.
 
 ## Decisions
+- 2026-12-24: one brand colour. Cobalt replaces vermilion, so both themes, the link
+  previews and the icon match. The featured incident and the chart competed for
+  attention, so the chart lost its own headline. Its towers keep their full height.
+- 2026-12-24: the homepage gave a new visitor no place to start, and incident
+  pages ended without a next step. The user approved a featured incident, a follow
+  box and links to Interview prep, which the first version of this spec ruled out.
 - 2026-12-22: the first build (two neutrals, slug-led table) felt lifeless. The
   user picked the outage-chart direction from mockups; it replaces those rules.
 - The ID is the existing slug, not a short number such as `SF-0041`: it matches

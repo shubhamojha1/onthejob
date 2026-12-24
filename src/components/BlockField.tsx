@@ -9,7 +9,6 @@ const STAGGER_MS = 5      // per column, so a knock travels across the picture
 const DOWN_MS = 650
 const RECOVER_MS = 900    // time for the last column to bounce back up
 const FRAME_MS = 1000 / 60
-const THEME_FADE_MS = 600 // a little longer than the colour transition in global.css
 
 export interface BlockFieldHandle {
   /** Knocks the blocks down, starting at a column, and lets them stand up again. */
@@ -21,18 +20,18 @@ interface Props {
   text: string
   /** Tower charts only: the tower to stretch and brighten. */
   active?: number | null
-  /** Tower charts only: towers to fade, by position. */
-  dimmed?: boolean[]
+  /** Tower charts only: opacity of each tower, by position. */
+  opacity?: number[]
 }
 
 /** Decorative canvas. Anything it shows must also exist as text or links on the page. */
-export const BlockField = forwardRef<BlockFieldHandle, Props>(function BlockField({ text, active = null, dimmed }, ref) {
+export const BlockField = forwardRef<BlockFieldHandle, Props>(function BlockField({ text, active = null, opacity }, ref) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const props = useRef({ active, dimmed })
+  const props = useRef({ active, opacity })
   const controls = useRef<{ wake: () => void; knock: (column: number) => void }>()
 
-  props.current = { active, dimmed }
-  useEffect(() => controls.current?.wake(), [active, dimmed])
+  props.current = { active, opacity }
+  useEffect(() => controls.current?.wake(), [active, opacity])
   useImperativeHandle(ref, () => ({ knock: column => controls.current?.knock(column) }), [])
 
   useEffect(() => {
@@ -48,7 +47,6 @@ export const BlockField = forwardRef<BlockFieldHandle, Props>(function BlockFiel
     const alphas: number[] = Array(Math.ceil(columns / TOWER_PITCH)).fill(1)
     let pointer: { x: number; y: number } | null = null
     let knocked: { column: number; at: number; building?: boolean } | null = null
-    let colourUntil = 0
     let frame = 0
     let last = 0
     let owed = 0
@@ -61,7 +59,7 @@ export const BlockField = forwardRef<BlockFieldHandle, Props>(function BlockFiel
 
     function draw() {
       const styles = getComputedStyle(canvas)
-      const { active: activeTower, dimmed: dimmedTowers } = props.current
+      const { active: activeTower, opacity: wantedOpacity } = props.current
       const gap = layout.pitchX > 5 ? 1.5 : 0.5
       const width = layout.pitchX - gap
       const height = layout.pitchY - gap
@@ -77,7 +75,7 @@ export const BlockField = forwardRef<BlockFieldHandle, Props>(function BlockFiel
 
       let fading = false
       alphas.forEach((from, tower) => {
-        const wanted = dimmedTowers?.[tower] ? 0.25 : 1
+        const wanted = wantedOpacity?.[tower] ?? 1
         const next = reduced.matches || Math.abs(wanted - from) < 0.02 ? wanted : from + (wanted - from) * 0.14
         if (next !== wanted) fading = true
         alphas[tower] = next
@@ -124,7 +122,7 @@ export const BlockField = forwardRef<BlockFieldHandle, Props>(function BlockFiel
       last = now
       const fading = draw()
       if (knocked && now - knocked.at > columns * STAGGER_MS + DOWN_MS + RECOVER_MS) knocked = null
-      if (moving || fading || knocked || now < colourUntil) frame = requestAnimationFrame(tick)
+      if (moving || fading || knocked) frame = requestAnimationFrame(tick)
     }
 
     function wake() {
@@ -165,8 +163,6 @@ export const BlockField = forwardRef<BlockFieldHandle, Props>(function BlockFiel
     controls.current = { wake, knock }
     const resizing = new ResizeObserver(resize)
     resizing.observe(area)
-    const theming = new MutationObserver(() => { colourUntil = performance.now() + THEME_FADE_MS; wake() })
-    theming.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
     area.addEventListener('pointermove', track)
     area.addEventListener('pointerleave', release)
     area.addEventListener('pointercancel', release)
@@ -182,7 +178,6 @@ export const BlockField = forwardRef<BlockFieldHandle, Props>(function BlockFiel
     return () => {
       cancelAnimationFrame(frame)
       resizing.disconnect()
-      theming.disconnect()
       area.removeEventListener('pointermove', track)
       area.removeEventListener('pointerleave', release)
       area.removeEventListener('pointercancel', release)

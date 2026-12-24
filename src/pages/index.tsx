@@ -4,6 +4,8 @@ import type MiniSearch from 'minisearch'
 import { Link, useSearchParams } from 'react-router-dom'
 import { FAILURE_CLASSES, FAILURE_CLASS_KEYS, isFailureClassKey } from '../../content/taxonomy'
 import { Band } from '../components/Band'
+import { FeaturedIncidents } from '../components/FeaturedIncidents'
+import { FollowBox } from '../components/FollowBox'
 import { IncidentFilters } from '../components/IncidentFilters'
 import { IncidentTable } from '../components/IncidentTable'
 import { OutageChart } from '../components/OutageChart'
@@ -11,7 +13,7 @@ import tableData from '../generated/incidents-table.json'
 import { getSearchIndex } from '../lib/search'
 import { searchIds } from '../lib/search-config'
 import { siteData } from '../lib/seo'
-import { SITE_URL, cardUrl } from '../lib/site'
+import { FEATURED_INCIDENTS, SITE_URL, cardUrl } from '../lib/site'
 import { filterRows } from '../lib/table'
 import type { IncidentRow, RowFilters } from '../lib/table'
 import type { Incident } from '../schema/incident'
@@ -21,6 +23,12 @@ const companies = [...new Set(rows.map(row => row.company))].sort((a, b) => a.lo
 const years = [...new Set(rows.map(row => row.year))].sort((a, b) => b - a)
 
 const longest = Math.max(...rows.map(row => row.duration_minutes ?? 0))
+
+const featured = FEATURED_INCIDENTS.map(id => {
+  const row = rows.find(row => row.id === id)
+  if (!row) throw new Error(`FEATURED_INCIDENTS in src/lib/site.ts: no incident "${id}"`)
+  return row
+})
 
 const TITLE = 'Systems Failed: engineering incident archive'
 const DESC =
@@ -48,6 +56,7 @@ function matchesText(row: IncidentRow, query: string): boolean {
 export function Component() {
   const [params, setParams] = useSearchParams()
   const [query, setQuery] = useState('')
+  const [featuredIndex, setFeaturedIndex] = useState(0)
   const [pointedAt, setPointedAt] = useState<string | null>(null)
   const [searchIndex, setSearchIndex] = useState<MiniSearch<Incident> | null>(null)
   // The prerendered page has no query string, so URL filters wait until after mount.
@@ -134,7 +143,14 @@ export function Component() {
       </Head>
 
       <Band>
-        <OutageChart rows={rows} longest={longest} matching={matching} pointedAt={pointedAt} />
+        <FeaturedIncidents incidents={featured} current={featuredIndex} onChange={setFeaturedIndex} />
+        <OutageChart
+          rows={rows}
+          longest={longest}
+          matching={matching}
+          featured={featured[featuredIndex].id}
+          pointedAt={pointedAt}
+        />
       </Band>
 
       <main className="oj-wrap">
@@ -152,6 +168,8 @@ export function Component() {
         />
 
         <IncidentTable rows={visible} ranked={query.trim() !== ''} longest={longest} onPoint={setPointedAt} />
+
+        <FollowBox placement="home" />
 
         <nav className="oj-section oj-class-nav" aria-labelledby="failure-classes">
           <h2 id="failure-classes">Failure classes</h2>

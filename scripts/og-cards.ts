@@ -18,7 +18,7 @@ const ART_TOP = 48
 const ART_HEIGHT = 240
 
 const css = readFileSync('src/styles/global.css', 'utf-8')
-/** The light theme's colours, which come first in the stylesheet. */
+/** The band's colours, which are the same in both themes. */
 function colour(name: string): string {
   const value = css.match(new RegExp(`--${name}:(#[0-9a-f]{6})`))?.[1]
   if (!value) throw new Error(`global.css has no --${name}`)

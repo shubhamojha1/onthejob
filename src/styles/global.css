@@ -7,40 +7,25 @@
 @tailwind base;
 
 /*
- * Light is vermilion; dark is its opposite, cobalt. The colours are registered as
- * real colours so the whole page, canvas included, fades between themes together.
+ * One cobalt band in both themes; only the page under it changes. Dark is the default.
+ * The colours that change are registered as real colours, so they fade together.
  * --failure marks failure data only: never focus, hover or ordinary links.
  */
-@property --paper{syntax:'<color>'; inherits:true; initial-value:#eef1f2}
-@property --panel{syntax:'<color>'; inherits:true; initial-value:#ffffff}
-@property --ink{syntax:'<color>'; inherits:true; initial-value:#13202a}
-@property --muted{syntax:'<color>'; inherits:true; initial-value:#55646f}
-@property --rule{syntax:'<color>'; inherits:true; initial-value:#cbd3d7}
-@property --failure{syntax:'<color>'; inherits:true; initial-value:#b92a17}
-@property --band{syntax:'<color>'; inherits:true; initial-value:#e8412a}
-@property --band-ink{syntax:'<color>'; inherits:true; initial-value:#1c0d0a}
-@property --cell-solid{syntax:'<color>'; inherits:true; initial-value:#fff8f4}
-@property --cell-dense{syntax:'<color>'; inherits:true; initial-value:#ffd0c1}
-@property --cell-light{syntax:'<color>'; inherits:true; initial-value:#ff9d85}
-@property --cell-empty{syntax:'<color>'; inherits:true; initial-value:#c9301b}
+@property --paper{syntax:'<color>'; inherits:true; initial-value:#10152a}
+@property --panel{syntax:'<color>'; inherits:true; initial-value:#1a213d}
+@property --ink{syntax:'<color>'; inherits:true; initial-value:#eceffb}
+@property --muted{syntax:'<color>'; inherits:true; initial-value:#a0aacb}
+@property --rule{syntax:'<color>'; inherits:true; initial-value:#2b3458}
+@property --failure{syntax:'<color>'; inherits:true; initial-value:#ff9a86}
 :root{
-  color-scheme:light;
-  --paper:#eef1f2;
-  --panel:#ffffff;
-  --ink:#13202a;
-  --muted:#55646f;
-  --rule:#cbd3d7;
-  --failure:#b92a17;
-  --band:#e8412a;
-  --band-ink:#1c0d0a;
-  --cell-solid:#fff8f4;
-  --cell-dense:#ffd0c1;
-  --cell-light:#ff9d85;
-  --cell-empty:#c9301b;
+  --band:#2a45e0;
+  --band-ink:#ffffff;
+  --cell-solid:#ffffff;
+  --cell-dense:#bcc7ff;
+  --cell-light:#8294ff;
+  --cell-empty:#4f67f2;
   --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
   --sans:'Public Sans',system-ui,sans-serif;
-}
-html[data-theme='dark']{
   color-scheme:dark;
   --paper:#10152a;
   --panel:#1a213d;
@@ -48,15 +33,18 @@ html[data-theme='dark']{
   --muted:#a0aacb;
   --rule:#2b3458;
   --failure:#ff9a86;
-  --band:#2a45e0;
-  --band-ink:#ffffff;
-  --cell-solid:#ffffff;
-  --cell-dense:#bcc7ff;
-  --cell-light:#8294ff;
-  --cell-empty:#4f67f2;
+}
+html[data-theme='light']{
+  color-scheme:light;
+  --paper:#f1f3fb;
+  --panel:#ffffff;
+  --ink:#10152a;
+  --muted:#535d7e;
+  --rule:#cbd1e6;
+  --failure:#b92a17;
 }
 @media (prefers-reduced-motion:no-preference){
-  html[data-theme]{transition:--paper .5s ease, --panel .5s ease, --ink .5s ease, --muted .5s ease, --rule .5s ease, --failure .5s ease, --band .5s ease, --band-ink .5s ease, --cell-solid .5s ease, --cell-dense .5s ease, --cell-light .5s ease, --cell-empty .5s ease}
+  html[data-theme]{transition:--paper .5s ease, --panel .5s ease, --ink .5s ease, --muted .5s ease, --rule .5s ease, --failure .5s ease}
 }
 
 body{background:var(--paper)}
@@ -78,8 +66,11 @@ body{background:var(--paper)}
 .oj-root .oj-mast a{text-decoration:none}
 .oj-root .oj-mast nav a:hover,.oj-root .oj-mast nav a[aria-current],.oj-mast button:hover{text-decoration:underline; text-underline-offset:4px}
 .oj-root .oj-wordmark{font-weight:600}
-.oj-mast nav{display:flex; flex-wrap:wrap; gap:0 28px}
+.oj-mast nav{display:flex; flex-wrap:wrap; align-items:center; gap:0 28px}
 .oj-mast a,.oj-mast button{display:inline-flex; align-items:center; gap:8px}
+
+.oj-root .oj-mast .oj-mast-button{padding:6px 12px; border:1px solid currentColor}
+.oj-root .oj-mast .oj-mast-button:hover{background:var(--band-ink); color:var(--band)}
 
 /* Header icons: small versions of the block graphics. They move once, on load or hover. */
 .oj-icon{flex:none; fill:currentColor; overflow:visible}
@@ -110,22 +101,54 @@ html[data-theme=light] .oj-icon-theme .in-moon,html[data-theme=dark] .oj-icon-th
 .oj-search-line{display:block; margin-bottom:10px; font-size:clamp(17px,1.6vw,21px); line-height:1.3; font-weight:600; letter-spacing:0}
 .oj-band-note{max-width:68ch; margin-top:14px}
 
+/* Homepage hero */
+.oj-hero{display:grid; padding:14px 0 10px}
+.oj-hero-slides{display:grid; grid-area:1/1}
+.oj-hero article{grid-area:1/1; display:flex; flex-direction:column; align-items:flex-start; opacity:0; visibility:hidden}
+.oj-hero article.is-current{opacity:1; visibility:visible}
+.oj-hero h2{margin-top:6px; font-size:clamp(34px,3.6vw,50px); line-height:1.02; letter-spacing:-.03em; text-wrap:balance}
+.oj-hero-cause{ margin:12px 0 18px; font-size:clamp(17px,1.5vw,20px); line-height:1.4}
+/* At the bottom, so the button stays put whatever the text above it. The controls share its row. */
+.oj-hero .oj-button{margin-top:auto}
+.oj-hero-controls{grid-area:1/1; place-self:end; display:flex; align-items:center; height:44px; font-size:15px}
+.oj-hero-controls .oj-text-button{width:4em; text-align:right}
+.oj-marker{padding:10px 4px}
+.oj-marker::before{content:''; display:block; width:16px; height:16px; background:var(--cell-light)}
+.oj-marker[aria-current=true]::before{background:var(--cell-solid)}
+.oj-marker:not([aria-current=true]):hover::before{background:var(--cell-dense)}
+@media (prefers-reduced-motion:no-preference){
+  /* The old one leaves before the new one arrives, so their text never overlaps. */
+  .oj-hero article{transition:opacity .3s, visibility 0s .3s}
+  .oj-hero article.is-current{transition:opacity .4s .3s, visibility 0s .3s}
+}
+.oj-button{margin-top:18px}
+.oj-button{display:inline-flex; align-items:center; justify-content:center; height:44px; padding:0 22px; background:var(--ink); color:var(--paper); font-weight:600}
+.oj-root a.oj-button{text-decoration:none}
+.oj-root .oj-button:hover{text-decoration:underline; text-underline-offset:4px}
+.oj-band .oj-button{background:var(--band-ink); color:var(--band)}
+
+/* Follow box: under the homepage table and at the end of an incident */
+.oj-follow{display:flex; align-items:flex-end; gap:8px; max-width:460px}
+.oj-follow label{flex:1; min-width:0}
+.oj-follow label span{display:block; margin-bottom:4px; font-size:15px}
+.oj-root .oj-follow input{height:44px}
+
 /* Block graphics */
 .oj-blocks{display:block; width:100%; pointer-events:none}
 .oj-drawing{cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:pan-y}
-.oj-chart-head{display:grid; grid-template-columns:auto minmax(300px,1fr); align-items:end; gap:8px 56px}
-.oj-root .oj-chart-head h1{font-size:clamp(38px,4.8vw,66px)}
-.oj-readout{min-height:5.1em; display:flex; flex-direction:column; justify-content:flex-end}
-.oj-root .oj-readout a,.oj-readout-lead{display:block; font-size:22px; line-height:1.25; letter-spacing:-.012em}
-.oj-readout p{font-size:15px}
-.oj-readout .oj-readout-lead{font-size:22px}
-.oj-readout .oj-data{margin-top:4px; font-size:13px}
+/* The caption, or the incident being pointed at. Fixed height, so the chart never jumps. */
+.oj-chart-head{height:50px; display:flex; flex-direction:column; justify-content:flex-end}
+.oj-chart-head h1{font-size:15px}
+.oj-chart-head a{overflow:hidden; font-size:20px; line-height:1.3; letter-spacing:-.012em; text-overflow:ellipsis; white-space:nowrap}
+.oj-chart-head .oj-data{font-size:13px}
 .oj-chart{position:relative; touch-action:pan-y}
 /* Real links laid over the canvas, one per tower. */
 .oj-chart-links{position:absolute; inset:0; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr)}
 .oj-chart-foot{display:flex; align-items:baseline; gap:24px; margin-top:8px; font-size:15px}
 .oj-years{position:relative; flex:1; height:1.5em; font:400 12px/1.5 var(--mono)}
 .oj-years span{position:absolute}
+/* The year of the tower that stands out. */
+.oj-years .is-lit{z-index:1; margin-left:-3px; padding:0 3px; background:var(--band-ink); color:var(--band); font-weight:600}
 
 /* Filters */
 .oj-filters{display:grid; grid-template-columns:1.6fr 1.2fr 1.2fr .8fr; gap:8px 12px; padding-top:20px}
@@ -233,7 +256,6 @@ html[data-theme=light] .oj-icon-theme .in-moon,html[data-theme=dark] .oj-icon-th
   .oj-table .oj-col-class{order:-1; flex:0 0 100%; width:auto}
   .oj-table .oj-col-duration{width:auto}
   .oj-meter{display:none}
-  .oj-chart-head{grid-template-columns:minmax(0,1fr)}
   .oj-chart-foot{justify-content:flex-end}
   .oj-chart-foot button{padding:8px 0}
   .oj-years{display:none}
@@ -241,8 +263,9 @@ html[data-theme=light] .oj-icon-theme .in-moon,html[data-theme=dark] .oj-icon-th
   .oj-section{grid-template-columns:minmax(0,1fr); row-gap:8px; padding:20px 0 24px}
 }
 @media (max-width:640px){
-  .oj-mast nav{gap:0 16px; font-size:14px}
+  .oj-mast nav{gap:0 12px; font-size:14px}
   .oj-mast nav a,.oj-mast nav button{gap:5px}
+  .oj-root .oj-mast .oj-mast-button{padding:8px}
   .oj-timeline li{grid-template-columns:minmax(0,1fr)}
   .oj-columns{grid-auto-flow:row}
   .oj-inline-list li{padding:4px 0}

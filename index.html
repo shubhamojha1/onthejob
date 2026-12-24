@@ -3,22 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="systemsfailed.dev" href="/feed.xml" />
-    <meta name="theme-color" content="#e8412a" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#2a45e0" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#2a45e0" />
   </head>
   <body>
     <script>
-      // Resolve theme before first paint: stored choice, else OS preference
+      // Resolve theme before first paint: dark, unless the reader chose light
+      document.documentElement.dataset.theme = 'dark'
       try {
         var q = new URLSearchParams(location.search).get('theme')
         var t = q === 'light' || q === 'dark' ? q : localStorage.getItem('sf-theme')
-        if (t !== 'light' && t !== 'dark') {
-          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-        }
-        document.documentElement.dataset.theme = t
+        if (t === 'light') document.documentElement.dataset.theme = t
       } catch (e) {}
     </script>
     <div id="root"></div>
