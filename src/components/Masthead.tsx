@@ -18,7 +18,7 @@ export function Masthead() {
       </Link>
       <nav aria-label="Primary navigation">
         <NavLink to="/" end><BlockIcon name="archive" />Archive</NavLink>
-        <NavLink to="/interview"><BlockIcon name="interview" />Interview prep</NavLink>
+        <NavLink to="/interview" className="oj-mast-button"><BlockIcon name="interview" />Interview prep</NavLink>
         <ThemeToggle />
       </nav>
     </header>

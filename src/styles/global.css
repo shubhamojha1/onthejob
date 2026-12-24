@@ -78,8 +78,11 @@ body{background:var(--paper)}
 .oj-root .oj-mast a{text-decoration:none}
 .oj-root .oj-mast nav a:hover,.oj-root .oj-mast nav a[aria-current],.oj-mast button:hover{text-decoration:underline; text-underline-offset:4px}
 .oj-root .oj-wordmark{font-weight:600}
-.oj-mast nav{display:flex; flex-wrap:wrap; gap:0 28px}
+.oj-mast nav{display:flex; flex-wrap:wrap; align-items:center; gap:0 28px}
 .oj-mast a,.oj-mast button{display:inline-flex; align-items:center; gap:8px}
+
+.oj-root .oj-mast .oj-mast-button{padding:6px 12px; border:1px solid currentColor}
+.oj-root .oj-mast .oj-mast-button:hover{background:var(--band-ink); color:var(--band)}
 
 /* Header icons: small versions of the block graphics. They move once, on load or hover. */
 .oj-icon{flex:none; fill:currentColor; overflow:visible}
@@ -258,8 +261,9 @@ html[data-theme=light] .oj-icon-theme .in-moon,html[data-theme=dark] .oj-icon-th
   .oj-section{grid-template-columns:minmax(0,1fr); row-gap:8px; padding:20px 0 24px}
 }
 @media (max-width:640px){
-  .oj-mast nav{gap:0 16px; font-size:14px}
+  .oj-mast nav{gap:0 12px; font-size:14px}
   .oj-mast nav a,.oj-mast nav button{gap:5px}
+  .oj-root .oj-mast .oj-mast-button{padding:8px}
   .oj-timeline li{grid-template-columns:minmax(0,1fr)}
   .oj-columns{grid-auto-flow:row}
   .oj-inline-list li{padding:4px 0}
