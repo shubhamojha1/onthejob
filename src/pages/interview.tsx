@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import interviewEntries from '../generated/interview-index.json'
@@ -6,6 +6,8 @@ import { buildInterviewGuide } from '../features/interview/guide'
 import type { InterviewGuideGroup } from '../features/interview/guide'
 import type { InterviewIndexEntry } from '../schema/incident'
 import { Band } from '../components/Band'
+import { track } from '../lib/analytics'
+import type { AnalyticsEvents } from '../lib/analytics'
 import { siteData } from '../lib/seo'
 import { SITE_URL as SITE, cardUrl } from '../lib/site'
 const TITLE = 'Interview prep: system design lessons from real outages'
@@ -27,6 +29,16 @@ export function Component() {
     const target = document.getElementById(window.location.hash.slice(1))
     if (target?.tagName === 'DETAILS') (target as HTMLDetailsElement).open = true
   }, [])
+
+  // Counted once per visit to this page: the first topic a reader opens.
+  const started = useRef(false)
+  function trackStart(group: InterviewGuideGroup, index: number, startedFrom: AnalyticsEvents['interview_start']['started_from']) {
+    if (started.current) return
+    started.current = true
+    track('interview_start', {
+      failure_class: group.key, incident_id: group.items[index].id, started_from: startedFrom,
+    })
+  }
 
   function updateQuery(nextQuery: string) {
     setActiveCaseByTopic({})
@@ -100,6 +112,8 @@ export function Component() {
               onChange={event => {
                 const key = event.currentTarget.value
                 if (!key) return
+                const group = allGuide.groups.find(group => group.key === key)
+                if (group) trackStart(group, 0, 'topic')
                 jumpToTopic(key)
                 event.currentTarget.value = ''
               }}
@@ -142,7 +156,13 @@ export function Component() {
                 if (query.trim() && !event.currentTarget.open) event.currentTarget.open = true
               }}
             >
-              <summary>
+              <summary
+                onClick={event => {
+                  // Still closed here when this click opens it.
+                  const topic = event.currentTarget.parentElement as HTMLDetailsElement
+                  if (!topic.open) trackStart(group, activeIndex, 'topic')
+                }}
+              >
                 <h2 className="oj-failure">{group.label}</h2>{' '}
                 <span className="oj-data">({group.items.length})</span>
               </summary>

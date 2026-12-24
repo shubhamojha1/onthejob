@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
+import { track } from '../lib/analytics'
 import { TOWER_PITCH, towers } from '../lib/cells'
 import { sortRows } from '../lib/table'
 import type { IncidentRow } from '../lib/table'
@@ -43,6 +44,10 @@ export function OutageChart({ rows, longest, matching, pointedAt }: Props) {
     if (bars[index] && index !== active) point(index)
   }
 
+  function trackClick(id: string) {
+    track('incident_click', { incident_id: id, placement: 'chart' })
+  }
+
   function moveFocus(event: KeyboardEvent) {
     const next = {
       ArrowLeft: tabStop - 1, ArrowRight: tabStop + 1, Home: 0, End: bars.length - 1,
@@ -59,7 +64,7 @@ export function OutageChart({ rows, longest, matching, pointedAt }: Props) {
         <div className="oj-readout">
           {incident ? (
             <>
-              <Link to={`/incident/${incident.id}`}>{incident.title}</Link>
+              <Link to={`/incident/${incident.id}`} onClick={() => trackClick(incident.id)}>{incident.title}</Link>
               <p className="oj-data">{incident.company}, {incident.date}, {incident.duration}</p>
             </>
           ) : (
@@ -89,6 +94,7 @@ export function OutageChart({ rows, longest, matching, pointedAt }: Props) {
           <Link
             key={bar.id}
             to={`/incident/${bar.id}`}
+            onClick={() => trackClick(bar.id)}
             aria-label={`${bar.title}. ${bar.company}, ${bar.date}, ${bar.duration}`}
             tabIndex={index === tabStop ? 0 : -1}
             onFocus={() => { point(index); setTabStop(index) }}

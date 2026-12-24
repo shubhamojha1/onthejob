@@ -18,6 +18,12 @@ A curated, searchable index of public engineering postmortems — organized by *
 
 `predev` and `prebuild` are npm lifecycle hooks — the prebuild script runs automatically before `dev` and `build`.
 
+## Analytics
+
+Google Analytics loads only when `VITE_GA_ID` (the `G-…` measurement ID) is set at build time, and
+only on `www.systemsfailed.dev`. Events are listed in `src/lib/analytics.ts`. In the GA4 web stream,
+turn off "Page changes based on browser history events": the site sends its own page views.
+
 ## Adding a new incident
 
 1. Create `content/incidents/<id>.md` — the filename becomes the incident ID (lowercase, hyphens only).

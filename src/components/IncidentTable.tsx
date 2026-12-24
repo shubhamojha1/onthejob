@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FAILURE_CLASSES } from '../../content/taxonomy'
+import { track } from '../lib/analytics'
 import { durationLevel } from '../lib/cells'
 import { sortRows } from '../lib/table'
 import type { IncidentRow, SortDirection, SortKey } from '../lib/table'
@@ -124,7 +125,12 @@ export function IncidentTable({ rows, ranked = false, longest, onPoint }: Props)
             >
               <td role="cell" className="oj-col-date"><time dateTime={row.date}>{row.date}</time></td>
               <th role="rowheader" scope="row" className="oj-col-title">
-                <Link to={`/incident/${row.id}`}>{row.title}</Link>
+                <Link
+                  to={`/incident/${row.id}`}
+                  onClick={() => track('incident_click', { incident_id: row.id, placement: 'table' })}
+                >
+                  {row.title}
+                </Link>
                 <p>{row.cause ?? row.trigger}</p>
               </th>
               <td role="cell" className="oj-col-class oj-failure">

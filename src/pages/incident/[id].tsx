@@ -8,6 +8,7 @@ import allIncidents from '../../generated/incidents-all.json'
 import { Component as NotFound } from '../404'
 import { Band } from '../../components/Band'
 import { Drawing } from '../../components/Drawing'
+import { track } from '../../lib/analytics'
 import { DRAWINGS } from '../../lib/cells'
 import { splitMetrics } from '../../lib/metrics'
 import { relatedIncidents } from '../../lib/related'
@@ -143,7 +144,12 @@ export function Component() {
               <ul className="oj-columns oj-related">
                 {related.map(other => (
                   <li key={other.id}>
-                    <Link to={`/incident/${other.id}`}>{other.title}</Link>
+                    <Link
+                      to={`/incident/${other.id}`}
+                      onClick={() => track('incident_click', { incident_id: other.id, placement: 'related' })}
+                    >
+                      {other.title}
+                    </Link>
                     {other.cause && <p>{other.cause}</p>}
                     <p className="oj-data">{other.company}, {other.date}</p>
                   </li>
