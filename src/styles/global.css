@@ -102,10 +102,26 @@ html[data-theme=light] .oj-icon-theme .in-moon,html[data-theme=dark] .oj-icon-th
 .oj-band-note{max-width:68ch; margin-top:14px}
 
 /* Homepage hero */
-.oj-hero{padding:14px 0 10px}
+.oj-hero{display:grid; padding:14px 0 10px}
+.oj-hero-slides{display:grid; grid-area:1/1}
+.oj-hero article{grid-area:1/1; display:flex; flex-direction:column; align-items:flex-start; opacity:0; visibility:hidden}
+.oj-hero article.is-current{opacity:1; visibility:visible}
 .oj-hero h2{margin-top:6px; font-size:clamp(34px,3.6vw,50px); line-height:1.02; letter-spacing:-.03em; text-wrap:balance}
-.oj-hero-cause{max-width:62ch; margin-top:12px; font-size:clamp(17px,1.5vw,20px); line-height:1.4}
-.oj-hero .oj-button{margin-top:18px}
+.oj-hero-cause{ margin:12px 0 18px; font-size:clamp(17px,1.5vw,20px); line-height:1.4}
+/* At the bottom, so the button stays put whatever the text above it. The controls share its row. */
+.oj-hero .oj-button{margin-top:auto}
+.oj-hero-controls{grid-area:1/1; place-self:end; display:flex; align-items:center; height:44px; font-size:15px}
+.oj-hero-controls .oj-text-button{width:4em; text-align:right}
+.oj-marker{padding:10px 4px}
+.oj-marker::before{content:''; display:block; width:16px; height:16px; background:var(--cell-light)}
+.oj-marker[aria-current=true]::before{background:var(--cell-solid)}
+.oj-marker:not([aria-current=true]):hover::before{background:var(--cell-dense)}
+@media (prefers-reduced-motion:no-preference){
+  /* The old one leaves before the new one arrives, so their text never overlaps. */
+  .oj-hero article{transition:opacity .3s, visibility 0s .3s}
+  .oj-hero article.is-current{transition:opacity .4s .3s, visibility 0s .3s}
+}
+.oj-button{margin-top:18px}
 .oj-button{display:inline-flex; align-items:center; justify-content:center; height:44px; padding:0 22px; background:var(--ink); color:var(--paper); font-weight:600}
 .oj-root a.oj-button{text-decoration:none}
 .oj-root .oj-button:hover{text-decoration:underline; text-underline-offset:4px}
@@ -131,6 +147,8 @@ html[data-theme=light] .oj-icon-theme .in-moon,html[data-theme=dark] .oj-icon-th
 .oj-chart-foot{display:flex; align-items:baseline; gap:24px; margin-top:8px; font-size:15px}
 .oj-years{position:relative; flex:1; height:1.5em; font:400 12px/1.5 var(--mono)}
 .oj-years span{position:absolute}
+/* The year of the tower that stands out. */
+.oj-years .is-lit{z-index:1; margin-left:-3px; padding:0 3px; background:var(--band-ink); color:var(--band); font-weight:600}
 
 /* Filters */
 .oj-filters{display:grid; grid-template-columns:1.6fr 1.2fr 1.2fr .8fr; gap:8px 12px; padding-top:20px}

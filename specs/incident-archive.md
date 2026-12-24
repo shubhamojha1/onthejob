@@ -10,7 +10,7 @@ as a postmortem.
 Items marked [proposed] were Claude's calls, approved by the user with this spec.
 
 ## Homepage
-- Colour band: site header, featured incident, and a chart with one tower of blocks per
+- Colour band: site header, featured incidents, and a chart with one tower of blocks per
   incident, oldest to newest. Height is duration on a log scale. An unknown
   duration is one row of hollow blocks, never an invented height.
 - Towers react calmly to the pointer: blocks shift slightly, the tower stretches
@@ -21,10 +21,15 @@ Items marked [proposed] were Claude's calls, approved by the user with this spec
 - Pointing at a table row raises its tower. Towers outside the filters fade.
 - The chart is one tab stop with arrow keys. With reduced motion set, nothing
   moves. The canvas stops drawing when it is at rest.
-- The band has one message: the featured incident's title, its `cause` and a
-  "Read it" button. The chart supports it at full height, with one
-  small caption. The featured tower stands out until the reader points
-  at a tower or filters.
+- The band shows one featured incident at a time: title, `cause` and a "Read it"
+  button. `FEATURED_INCIDENTS` in `src/lib/site.ts` lists them by hand, because the
+  newest five are often one company and repeat the first rows of the table.
+- They fade from one to the next every 8 seconds. Pointing at the text or tabbing
+  into it holds it; a marker or Pause stops it. With reduced motion set, only the
+  markers change it. The height never changes.
+- The chart supports it at full height, with one small caption. The featured
+  incident's tower and year stand out, unless the reader points at another tower
+  or filters.
 - Below: filters, table, email follow box, failure classes, plain footer. No
   other CTAs, stats, cards or intro.
 - Every incident is in the prerendered HTML. No row cap, no virtualizer.

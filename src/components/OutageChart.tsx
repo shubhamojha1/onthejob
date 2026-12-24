@@ -16,7 +16,7 @@ interface Props {
   longest: number
   /** IDs matching the current filters; the other towers fade. */
   matching: Set<string>
-  /** Its tower stands out until the reader points at one or filters. */
+  /** Its tower stands out, unless the reader is pointing at one or filtering. */
   featured: string
   /** Incident pointed at in the table, so its tower can answer. */
   pointedAt: string | null
@@ -35,11 +35,13 @@ export function OutageChart({ rows, longest, matching, featured, pointedAt }: Pr
 
   const fromTable = pointedAt === null ? -1 : bars.findIndex(bar => bar.id === pointedAt)
   const incident = fromTable >= 0 ? bars[fromTable] : shown === null ? null : bars[shown]
-  const untouched = incident === null && matching.size === bars.length
-  const opacity = useMemo(() => bars.map(bar => {
+  const pointing = active !== null || fromTable >= 0
+  const showFeatured = !pointing && matching.size === bars.length
+  const opacity = useMemo(() => bars.map((bar, index) => {
     if (!matching.has(bar.id)) return FILTERED_OUT
-    return untouched && bar.id !== featured ? BEHIND_FEATURED : 1
-  }), [bars, matching, featured, untouched])
+    return showFeatured && bar.id !== featured && index !== shown ? BEHIND_FEATURED : 1
+  }), [bars, matching, featured, showFeatured, shown])
+  const litYear = pointing ? incident?.year : showFeatured ? bars.find(bar => bar.id === featured)?.year : undefined
   const columns = bars.length * TOWER_PITCH - 1
 
   function point(index: number) {
@@ -110,7 +112,7 @@ export function OutageChart({ rows, longest, matching, featured, pointedAt }: Pr
       <div className="oj-chart-foot">
         <div className="oj-years" aria-hidden>
           {bars.map((bar, index) => (index === 0 || bars[index - 1].year !== bar.year) && (
-            <span key={bar.id} style={{ left: `${((index * TOWER_PITCH) / columns) * 100}%` }}>
+            <span key={bar.id} className={bar.year === litYear ? 'is-lit' : undefined} style={{ left: `${((index * TOWER_PITCH) / columns) * 100}%` }}>
               ’{String(bar.year).slice(2)}
             </span>
           ))}
