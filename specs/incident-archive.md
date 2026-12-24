@@ -24,11 +24,11 @@ Items marked [proposed] were Claude's calls, approved by the user with this spec
 - The band shows one featured incident at a time: title, `cause` and a "Read it"
   button. `FEATURED_INCIDENTS` in `src/lib/site.ts` lists them by hand, because the
   newest five are often one company and repeat the first rows of the table.
-- They fade from one to the next every 8 seconds. Pointing at the text or tabbing
+- They fade from one to the next every 5 seconds. Pointing at the text or tabbing
   into it holds it; a marker or Pause stops it. With reduced motion set, only the
   markers change it. The height never changes.
 - The chart supports it at full height, with one small caption. The featured
-  incident's tower and year stand out, unless the reader points at another tower
+  incident's tower turns solid white and stretches, and its year is marked, unless the reader points at another tower
   or filters.
 - Below: filters, table, email follow box, failure classes, plain footer. No
   other CTAs, stats, cards or intro.

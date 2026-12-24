@@ -9,7 +9,7 @@ import { BlockField } from './BlockField'
 import type { BlockFieldHandle } from './BlockField'
 
 const FILTERED_OUT = 0.25
-const BEHIND_FEATURED = 0.65
+const BEHIND_FEATURED = 0.55
 
 interface Props {
   rows: IncidentRow[]
@@ -41,7 +41,9 @@ export function OutageChart({ rows, longest, matching, featured, pointedAt }: Pr
     if (!matching.has(bar.id)) return FILTERED_OUT
     return showFeatured && bar.id !== featured && index !== shown ? BEHIND_FEATURED : 1
   }), [bars, matching, featured, showFeatured, shown])
-  const litYear = pointing ? incident?.year : showFeatured ? bars.find(bar => bar.id === featured)?.year : undefined
+  // The featured tower gets the same treatment as one being pointed at.
+  const lit = fromTable >= 0 ? fromTable : active ?? (showFeatured ? bars.findIndex(bar => bar.id === featured) : null)
+  const litYear = lit === null ? undefined : bars[lit].year
   const columns = bars.length * TOWER_PITCH - 1
 
   function point(index: number) {
@@ -94,7 +96,7 @@ export function OutageChart({ rows, longest, matching, featured, pointedAt }: Pr
         onBlur={() => setActive(null)}
         onKeyDown={moveFocus}
       >
-        <BlockField ref={field} text={text} active={fromTable >= 0 ? fromTable : active} opacity={opacity} />
+        <BlockField ref={field} text={text} active={lit} opacity={opacity} />
         <div className="oj-chart-links">
         {bars.map((bar, index) => (
           <Link

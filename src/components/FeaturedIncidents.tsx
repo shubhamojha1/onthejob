@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { track } from '../lib/analytics'
 import type { IncidentRow } from '../lib/table'
 
-const SHOW_MS = 8000
+const SHOW_MS = 5000
 
 interface Props {
   incidents: IncidentRow[]
