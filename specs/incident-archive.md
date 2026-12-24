@@ -22,8 +22,8 @@ Items marked [proposed] were Claude's calls, approved by the user with this spec
 - The chart is one tab stop with arrow keys. With reduced motion set, nothing
   moves. The canvas stops drawing when it is at rest.
 - The band has one message: the featured incident's title, its `cause` and a
-  "Read it" button. The chart supports it at half the height of a class drawing,
-  with one small caption. The featured tower stands out until the reader points
+  "Read it" button. The chart supports it at full height, with one
+  small caption. The featured tower stands out until the reader points
   at a tower or filters.
 - Below: filters, table, email follow box, failure classes, plain footer. No
   other CTAs, stats, cards or intro.
@@ -140,7 +140,7 @@ All new fields start optional, so existing files stay valid.
 ## Decisions
 - 2026-12-24: one brand colour. Cobalt replaces vermilion, so both themes, the link
   previews and the icon match. The featured incident and the chart competed for
-  attention, so the chart became smaller and lost its own headline.
+  attention, so the chart lost its own headline. Its towers keep their full height.
 - 2026-12-24: the homepage gave a new visitor no place to start, and incident
   pages ended without a next step. The user approved a featured incident, a follow
   box and links to Interview prep, which the first version of this spec ruled out.

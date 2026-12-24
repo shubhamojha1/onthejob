@@ -8,8 +8,6 @@ import type { IncidentRow } from '../lib/table'
 import { BlockField } from './BlockField'
 import type { BlockFieldHandle } from './BlockField'
 
-/** Half the height of the class drawings, so the chart stays below the featured incident. */
-const LEVELS = 12
 const FILTERED_OUT = 0.25
 const BEHIND_FEATURED = 0.45
 
@@ -27,7 +25,7 @@ interface Props {
 /** One tower per incident, oldest to newest. The table below holds the same data as text. */
 export function OutageChart({ rows, longest, matching, featured, pointedAt }: Props) {
   const bars = useMemo(() => sortRows(rows, 'date', 'asc'), [rows])
-  const text = useMemo(() => towers(bars, longest, LEVELS), [bars, longest])
+  const text = useMemo(() => towers(bars, longest), [bars, longest])
   const [active, setActive] = useState<number | null>(null)
   // Stays after the pointer leaves, so its link can be reached.
   const [shown, setShown] = useState<number | null>(null)

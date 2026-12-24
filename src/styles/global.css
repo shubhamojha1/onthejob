@@ -103,7 +103,7 @@ html[data-theme=light] .oj-icon-theme .in-moon,html[data-theme=dark] .oj-icon-th
 
 /* Homepage hero */
 .oj-hero{padding:14px 0 10px}
-.oj-hero h2{max-width:20em; margin-top:6px; font-size:clamp(34px,4.6vw,62px); line-height:1.02; letter-spacing:-.03em; text-wrap:balance}
+.oj-hero h2{margin-top:6px; font-size:clamp(34px,3.6vw,50px); line-height:1.02; letter-spacing:-.03em; text-wrap:balance}
 .oj-hero-cause{max-width:62ch; margin-top:12px; font-size:clamp(17px,1.5vw,20px); line-height:1.4}
 .oj-hero .oj-button{margin-top:18px}
 .oj-button{display:inline-flex; align-items:center; justify-content:center; height:44px; padding:0 22px; background:var(--ink); color:var(--paper); font-weight:600}
