@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { track } from '../lib/analytics'
-import { BUTTONDOWN_USERNAME } from '../lib/site'
 import type { Incident } from '../schema/incident'
 import { FollowBox } from './FollowBox'
 import { Section } from './Section'
@@ -35,7 +34,7 @@ export function IncidentEnding({ id, related }: { id: string; related: Incident[
         </p>
       </Section>
 
-      {BUTTONDOWN_USERNAME && <Section title="Follow"><FollowBox placement="incident" /></Section>}
+      <FollowBox placement="incident" />
     </>
   )
 }

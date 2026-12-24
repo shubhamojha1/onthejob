@@ -8,7 +8,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import MiniSearch from 'minisearch'
 import { FAILURE_CLASSES, FAILURE_CLASS_KEYS } from '../content/taxonomy.js'
-import { FEATURED_INCIDENT, SITE_URL as SITE } from '../src/lib/site.js'
+import { SITE_URL as SITE } from '../src/lib/site.js'
 import { SEARCH_OPTIONS } from '../src/lib/search-config.js'
 import { classUrl, incidentUrl, searchLine } from '../src/lib/seo.js'
 import { buildRssFeed } from '../src/lib/rss.js'
@@ -61,18 +61,6 @@ const tableRows: IncidentRow[] = incidents.map(incident => ({
 writeFileSync(
   join(GENERATED_DIR, 'incidents-table.json'),
   JSON.stringify(tableRows, null, 2),
-)
-
-// Homepage hero — one incident, so the summaries of the others stay out of the homepage bundle.
-const featured = incidents.find(incident => incident.id === FEATURED_INCIDENT)
-if (!featured?.summary) {
-  console.error(`\nFEATURED_INCIDENT "${FEATURED_INCIDENT}" does not exist or has no summary.\n`)
-  process.exit(1)
-}
-const { id, title, company, date, duration, summary } = featured
-writeFileSync(
-  join(GENERATED_DIR, 'featured.json'),
-  JSON.stringify({ id, title, company, date, duration, summary }, null, 2),
 )
 
 // Interview guide — only the fields needed by /interview.
@@ -143,7 +131,6 @@ writeFileSync(join(ROOT, 'public', 'feed.xml'), buildRssFeed(incidents, SITE))
 console.log(`\n✓ Built index: ${incidents.length} incidents`)
 console.log(`  → src/generated/incidents-all.json`)
 console.log(`  → src/generated/incidents-table.json`)
-console.log(`  → src/generated/featured.json`)
 console.log(`  → src/generated/interview-index.json`)
 console.log(`  → public/data/incidents-index.json`)
 console.log(`  → public/data/search-index.json`)

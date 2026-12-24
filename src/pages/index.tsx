@@ -5,6 +5,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { FAILURE_CLASSES, FAILURE_CLASS_KEYS, isFailureClassKey } from '../../content/taxonomy'
 import { Band } from '../components/Band'
 import { FeaturedIncident } from '../components/FeaturedIncident'
+import { FollowBox } from '../components/FollowBox'
 import { IncidentFilters } from '../components/IncidentFilters'
 import { IncidentTable } from '../components/IncidentTable'
 import { OutageChart } from '../components/OutageChart'
@@ -12,7 +13,7 @@ import tableData from '../generated/incidents-table.json'
 import { getSearchIndex } from '../lib/search'
 import { searchIds } from '../lib/search-config'
 import { siteData } from '../lib/seo'
-import { SITE_URL, cardUrl } from '../lib/site'
+import { FEATURED_INCIDENT, SITE_URL, cardUrl } from '../lib/site'
 import { filterRows } from '../lib/table'
 import type { IncidentRow, RowFilters } from '../lib/table'
 import type { Incident } from '../schema/incident'
@@ -22,6 +23,8 @@ const companies = [...new Set(rows.map(row => row.company))].sort((a, b) => a.lo
 const years = [...new Set(rows.map(row => row.year))].sort((a, b) => b - a)
 
 const longest = Math.max(...rows.map(row => row.duration_minutes ?? 0))
+
+const featured = rows.find(row => row.id === FEATURED_INCIDENT)!
 
 const TITLE = 'Systems Failed: engineering incident archive'
 const DESC =
@@ -135,8 +138,14 @@ export function Component() {
       </Head>
 
       <Band>
-        <FeaturedIncident total={rows.length} />
-        <OutageChart rows={rows} longest={longest} matching={matching} pointedAt={pointedAt} />
+        <FeaturedIncident incident={featured} />
+        <OutageChart
+          rows={rows}
+          longest={longest}
+          matching={matching}
+          featured={featured.id}
+          pointedAt={pointedAt}
+        />
       </Band>
 
       <main className="oj-wrap">
@@ -154,6 +163,8 @@ export function Component() {
         />
 
         <IncidentTable rows={visible} ranked={query.trim() !== ''} longest={longest} onPoint={setPointedAt} />
+
+        <FollowBox placement="home" />
 
         <nav className="oj-section oj-class-nav" aria-labelledby="failure-classes">
           <h2 id="failure-classes">Failure classes</h2>

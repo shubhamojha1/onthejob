@@ -24,8 +24,8 @@ export function durationLevel(minutes: number | undefined, longest: number, leve
 
 type Grid = string[][]
 
-function emptyGrid(columns = DRAWING_COLUMNS): Grid {
-  return Array.from({ length: DRAWING_ROWS }, () => Array<string>(columns).fill('.'))
+function emptyGrid(columns = DRAWING_COLUMNS, rows = DRAWING_ROWS): Grid {
+  return Array.from({ length: rows }, () => Array<string>(columns).fill('.'))
 }
 
 function toText(grid: Grid): string {
@@ -43,13 +43,13 @@ function shade(grid: Grid, x: number, y: number, step: 1 | -1, depth: number) {
 }
 
 /** One tower per incident, in the order given. An unknown duration is a single "?" row. */
-export function towers(rows: Pick<IncidentRow, 'duration_minutes'>[], longest: number): string {
-  const grid = emptyGrid(rows.length * TOWER_PITCH - 1)
+export function towers(rows: Pick<IncidentRow, 'duration_minutes'>[], longest: number, levels = DRAWING_ROWS): string {
+  const grid = emptyGrid(rows.length * TOWER_PITCH - 1, levels)
   rows.forEach((row, index) => {
-    const level = durationLevel(row.duration_minutes, longest, DRAWING_ROWS)
+    const level = durationLevel(row.duration_minutes, longest, levels)
     for (let x = index * TOWER_PITCH; x < index * TOWER_PITCH + TOWER_WIDTH; x++) {
-      if (level === null) grid[DRAWING_ROWS - 1][x] = '?'
-      else shade(grid, x, DRAWING_ROWS - level, 1, level)
+      if (level === null) grid[levels - 1][x] = '?'
+      else shade(grid, x, levels - level, 1, level)
     }
   })
   return toText(grid)

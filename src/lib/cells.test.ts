@@ -26,3 +26,10 @@ test('every drawing fills the same grid, and no two are alike', () => {
     assert.ok(lines.every(line => line.length === DRAWING_COLUMNS), key)
   }
 })
+
+test('towers can be drawn at a smaller height', () => {
+  const text = towers([{ duration_minutes: 10 }, { duration_minutes: 1000 }, {}], 1000, 12).split('\n')
+  assert.equal(text.length, 12)
+  assert.equal(text[0], '....@@@....')
+  assert.equal(text[11], '@@@.:::.???')
+})

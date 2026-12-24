@@ -14,12 +14,6 @@ declare module '*/incidents-table.json' {
   export default data
 }
 
-declare module '*/featured.json' {
-  import type { Incident } from '../schema/incident'
-  const data: Pick<Incident, 'id' | 'title' | 'company' | 'date' | 'duration'> & { summary: string }
-  export default data
-}
-
 declare module '*/interview-index.json' {
   import type { InterviewIndexEntry } from '../schema/incident'
   const data: InterviewIndexEntry[]
