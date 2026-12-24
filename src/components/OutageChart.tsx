@@ -9,7 +9,7 @@ import { BlockField } from './BlockField'
 import type { BlockFieldHandle } from './BlockField'
 
 const FILTERED_OUT = 0.25
-const BEHIND_FEATURED = 0.45
+const BEHIND_FEATURED = 0.65
 
 interface Props {
   rows: IncidentRow[]
