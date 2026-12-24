@@ -10,7 +10,7 @@ as a postmortem.
 Items marked [proposed] were Claude's calls, approved by the user with this spec.
 
 ## Homepage
-- Colour band: site header, heading, and a chart with one tower of blocks per
+- Colour band: site header, featured incident, heading, and a chart with one tower of blocks per
   incident, oldest to newest. Height is duration on a log scale. An unknown
   duration is one row of hollow blocks, never an invented height.
 - Towers react calmly to the pointer: blocks shift slightly, the tower stretches
@@ -21,7 +21,9 @@ Items marked [proposed] were Claude's calls, approved by the user with this spec
 - Pointing at a table row raises its tower. Towers outside the filters fade.
 - The chart is one tab stop with arrow keys. With reduced motion set, nothing
   moves. The canvas stops drawing when it is at rest.
-- Below: filters, table, plain footer. No CTAs, stats, featured card or intro.
+- Above the chart, in the band: one featured incident with its summary and a
+  "Read it" button, one link to Interview prep, and the email follow box.
+- Below: filters, table, plain footer. No other CTAs, stats, cards or intro.
 - Every incident is in the prerendered HTML. No row cap, no virtualizer.
 - Columns: date, incident (title, then cause), failure class, company, duration
   (with a small bar on the same log scale). The slug is on the incident page.
@@ -130,6 +132,9 @@ All new fields start optional, so existing files stay valid.
 8. [edge] Backfill from sources in small batches; user reviews each batch.
 
 ## Decisions
+- 2026-12-24: the homepage gave a new visitor no place to start, and incident
+  pages ended without a next step. The user approved a featured incident, a follow
+  box and links to Interview prep, which the first version of this spec ruled out.
 - 2026-12-22: the first build (two neutrals, slug-led table) felt lifeless. The
   user picked the outage-chart direction from mockups; it replaces those rules.
 - The ID is the existing slug, not a short number such as `SF-0041`: it matches

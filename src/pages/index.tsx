@@ -4,6 +4,7 @@ import type MiniSearch from 'minisearch'
 import { Link, useSearchParams } from 'react-router-dom'
 import { FAILURE_CLASSES, FAILURE_CLASS_KEYS, isFailureClassKey } from '../../content/taxonomy'
 import { Band } from '../components/Band'
+import { FeaturedIncident } from '../components/FeaturedIncident'
 import { IncidentFilters } from '../components/IncidentFilters'
 import { IncidentTable } from '../components/IncidentTable'
 import { OutageChart } from '../components/OutageChart'
@@ -134,6 +135,7 @@ export function Component() {
       </Head>
 
       <Band>
+        <FeaturedIncident total={rows.length} />
         <OutageChart rows={rows} longest={longest} matching={matching} pointedAt={pointedAt} />
       </Band>
 
