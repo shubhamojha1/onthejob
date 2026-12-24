@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import interviewEntries from '../generated/interview-index.json'
-import { buildInterviewGuide } from '../features/interview/guide'
+import { buildInterviewGuide, findCase } from '../features/interview/guide'
 import type { InterviewGuideGroup } from '../features/interview/guide'
 import type { InterviewIndexEntry } from '../schema/incident'
 import { Band } from '../components/Band'
@@ -25,9 +25,17 @@ export function Component() {
   const { groups, incidentCount: matchCount } = guide
 
   useEffect(() => {
-    if (!window.location.hash.startsWith('#topic-')) return
-    const target = document.getElementById(window.location.hash.slice(1))
-    if (target?.tagName === 'DETAILS') (target as HTMLDetailsElement).open = true
+    // Choosing a class adds its hash, so the hash is newer than ?incident= when both are there.
+    if (window.location.hash.startsWith('#topic-')) {
+      const target = document.getElementById(window.location.hash.slice(1))
+      if (target?.tagName === 'DETAILS') (target as HTMLDetailsElement).open = true
+      return
+    }
+    const linked = findCase(allGuide.groups, new URLSearchParams(window.location.search).get('incident'))
+    if (!linked) return
+    setActiveCaseByTopic({ [linked.group.key]: linked.index })
+    trackStart(linked.group, linked.index, 'incident_link')
+    showTopic(linked.group.key)
   }, [])
 
   // Counted once per visit to this page: the first topic a reader opens.
@@ -58,11 +66,16 @@ export function Component() {
 
   function jumpToTopic(key: string) {
     updateQuery('')
+    showTopic(key, () => window.history.replaceState(null, '', `#topic-${key}`))
+  }
+
+  /** Opens a topic and moves to it, once the page has rendered it. */
+  function showTopic(key: string, onShown?: () => void) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const target = document.getElementById(`topic-${key}`)
       if (!target) return
       if (target.tagName === 'DETAILS') (target as HTMLDetailsElement).open = true
-      window.history.replaceState(null, '', `#topic-${key}`)
+      onShown?.()
       target.focus({ preventScroll: true })
       target.scrollIntoView({
         behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',

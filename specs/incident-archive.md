@@ -52,12 +52,14 @@ puts its heading in a left column and its content beside it, in this order:
 | Root cause           | `trigger`, then `mechanism`             |
 | Contributing factors | `contributing_factors` (new)            |
 | Lessons              | `lesson`                                |
-| Failed the same way  | three most related incidents            |
 | Patterns             | `patterns`                              |
 | Sources              | `source`, `archive_url`, date the evidence was checked, ID |
+| Failed the same way  | three most related incidents            |
+| Interview prep       | link to `/interview?incident=<id>`      |
+| Follow               | email follow box                        |
 
-`interview` appears only on the Interview prep page: an incident page is about
-the incident. Trigger and mechanism sit side by side. Figures in the summary are red.
+The `interview` text appears only on the Interview prep page: an incident page is
+about the incident, and ends with a link to its talking point. Trigger and mechanism sit side by side. Figures in the summary are red.
 A new section with no data is left out, and one line under Sources names what is
 missing: "Not recorded yet: timeline, detection."
 
