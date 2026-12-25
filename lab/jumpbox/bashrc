@@ -1,0 +1,11 @@
+# Marks where each command starts and ends, so the run can be replayed.
+PS1='\[\e[1m\]oncall@jumpbox\[\e[0m\]:\w\$ '
+[ -n "$SF_NODE" ] && PS1='\[\e[1;33m\]root@'"$SF_NODE"'\[\e[0m\]:\w# '
+HISTCONTROL=
+PS0='$(printf "\e]7770;C;%s\a" "$(HISTTIMEFORMAT= history 1 | sed "s/^ *[0-9]* *//" | base64 | tr -d "\n")")'
+PROMPT_COMMAND='printf "\e]7770;D;%s\a" "$?"'
+alias k=kubectl
+if [ -z "$SF_NODE" ]; then
+  sf ticket
+  printf '\nType "sf" to see your commands.\n\n'
+fi

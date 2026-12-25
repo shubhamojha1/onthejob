@@ -1,0 +1,168 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: ci}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: redis, namespace: ci}
+spec:
+  selector: {app: redis}
+  ports: [{port: 6379}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: redis, namespace: ci}
+spec:
+  serviceName: redis
+  selector: {matchLabels: {app: redis}}
+  template:
+    metadata: {labels: {app: redis}}
+    spec:
+      containers:
+      - name: redis
+        image: public.ecr.aws/docker/library/redis:7.2-alpine
+        args: [redis-server, --appendonly, "yes", --dir, /data]
+        ports: [{containerPort: 6379}]
+        readinessProbe: {exec: {command: [redis-cli, ping]}, periodSeconds: 5}
+        volumeMounts: [{name: data, mountPath: /data}]
+  volumeClaimTemplates:
+  - metadata: {name: data}
+    spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: 256Mi}}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: web, namespace: ci}
+spec:
+  type: NodePort
+  selector: {app: web}
+  ports: [{port: 80, targetPort: 8080, nodePort: 30080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web, namespace: ci}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: web}}
+  template:
+    metadata: {labels: {app: web}}
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers:
+      - name: web
+        image: sf-app:1
+        imagePullPolicy: Never
+        args: [web]
+        ports: [{containerPort: 8080}]
+        readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 3}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: dispatcher, namespace: ci}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: dispatcher}}
+  template:
+    metadata: {labels: {app: dispatcher}}
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers:
+      - name: dispatcher
+        image: sf-app:1
+        imagePullPolicy: Never
+        args: [dispatcher]
+        ports: [{containerPort: 8080}]
+        readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 3}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: contexts, namespace: ci}
+spec:
+  selector: {app: contexts}
+  ports: [{port: 80, targetPort: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: contexts, namespace: ci}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: contexts}}
+  template:
+    metadata: {labels: {app: contexts}}
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers:
+      - name: contexts
+        image: sf-app:1
+        imagePullPolicy: Never
+        args: [contexts]
+        ports: [{containerPort: 8080}]
+        readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 3}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: runner, namespace: ci}
+spec:
+  selector: {app: runner}
+  ports: [{port: 80, targetPort: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: runner, namespace: ci}
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: runner}}
+  template:
+    metadata: {labels: {app: runner}}
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers:
+      - name: runner
+        image: sf-app:1
+        imagePullPolicy: Never
+        args: [runner]
+        ports: [{containerPort: 8080}]
+        readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 3}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: stats-export, namespace: ci}
+spec:
+  type: NodePort
+  selector: {app: stats-export}
+  ports: [{port: 80, targetPort: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: stats-export, namespace: ci}
+spec:
+  selector: {matchLabels: {app: stats-export}}
+  template:
+    metadata: {labels: {app: stats-export}}
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers:
+      - name: stats-export
+        image: sf-app:1
+        imagePullPolicy: Never
+        args: [web]
+        ports: [{containerPort: 8080}]
+---
+# Gives on-call engineers a root shell on any node, as many real clusters do.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: {name: node-shell, namespace: kube-system}
+spec:
+  selector: {matchLabels: {app: node-shell}}
+  template:
+    metadata: {labels: {app: node-shell}}
+    spec:
+      hostPID: true
+      hostNetwork: true
+      terminationGracePeriodSeconds: 1
+      tolerations: [{operator: Exists}]
+      containers:
+      - name: shell
+        image: sf-app:1
+        imagePullPolicy: Never
+        command: [sleep, "2147483647"]
+        securityContext: {privileged: true}
