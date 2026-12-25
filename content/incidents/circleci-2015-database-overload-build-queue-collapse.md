@@ -10,10 +10,10 @@ classes:
   - cascade
   - resource-exhaustion
 patterns:
-  - shared-database-contention
-  - missing-operational-tooling
-  - throttle-misfire
-  - manual-state-repair
+  - resource-contention
+  - slow-manual-recovery
+  - missing-safeguard
+  - slow-incident-communication
 summary: "CircleCI's Linux builds queued up or did not run at all for about 18 hours in October 2015. At the busiest time of the week, load on the database grew until builds could no longer leave the queue."
 affected:
   - "Linux builds"

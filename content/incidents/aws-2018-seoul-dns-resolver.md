@@ -10,10 +10,8 @@ classes:
   - config-change
   - dns-bgp
 patterns:
-  - missing-config-validation
-  - no-minimum-capacity-guardrail
-  - missing-removal-throttle
-  - regional-blast-radius
+  - missing-change-validation
+  - missing-safeguard
 summary: "EC2 instances in the AWS Seoul region could not reliably look up DNS names for 84 minutes in November 2018. A configuration update had removed the setting for the minimum number of healthy DNS servers, so too few were left to answer."
 affected:
   - "DNS lookups from EC2 instances in Seoul"

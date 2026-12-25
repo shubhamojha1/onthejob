@@ -28,13 +28,11 @@ production incident.
 ## Pattern discipline
 
 Do not create patterns such as `ai-failure`, `hallucination`, or `recommendation-incident`:
-they identify a technology or symptom, not a reusable control gap. Prefer causal terms such as
-`training-serving-skew`, `stale-retrieval-index`, `unbounded-feedback-loop`,
-`missing-online-evaluation`, `provider-fallback-mismatch`, `model-version-drift`,
-`prompt-tool-boundary-failure`, or `token-cost-runaway` when the evidence supports them.
+they identify a technology or symptom, not a reusable control gap. Patterns come from the fixed
+list in `content/patterns.ts`, which AI incidents share with every other incident.
 
-Before promoting a new pattern into the canonical vocabulary, check whether an existing
-generic pattern already describes the mechanism. Model-provider failure may simply be a
+Before adding a pattern to that list, check whether an existing generic one already describes
+the mechanism. Model-provider failure may simply be a
 dependency failure; an unsafe global model rollout may still be `no-staged-rollout`.
 
 ## Current catalog rule

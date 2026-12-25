@@ -39,7 +39,7 @@ year: 2022
 date: "2022-03-15"             # YYYY-MM-DD
 duration: "4 h 12 min"
 classes: [cascade, config-change]   # at least one; from content/taxonomy.ts
-patterns: [no-staged-rollout, global-blast-radius]
+patterns: [no-staged-rollout, unbounded-blast-radius]   # 1 to 5; from content/patterns.ts
 impact: "One sentence on blast radius — users affected, revenue, SLA."
 trigger: "The immediate cause that set off the incident."
 mechanism: "How the failure propagated through the system."

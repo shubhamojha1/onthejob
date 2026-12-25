@@ -9,9 +9,9 @@ duration_minutes: 290
 classes:
   - resource-exhaustion
 patterns:
-  - integer-overflow
-  - known-fix-not-applied-in-time
-  - single-hot-table
+  - latent-bug-at-threshold
+  - known-risk-not-actioned
+  - shared-failure-domain
 summary: "Basecamp 3 was read-only for almost five hours in November 2018, so people could see their work but not add or change anything. A busy database table had run out of ID numbers at 2,147,483,647."
 affected:
   - "Basecamp 3"

@@ -10,8 +10,7 @@ classes:
   - data-loss
 patterns:
   - operator-error
-  - untested-backups
-  - manual-step
+  - untested-recovery-path
 summary: "GitLab.com was down for about 18 hours from the end of January 2017, and six hours of database changes were lost for good. While repairing replication, an engineer deleted the database directory on the primary server, believing it was the secondary."
 affected:
   - "GitLab.com"

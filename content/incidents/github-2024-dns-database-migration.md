@@ -11,11 +11,9 @@ classes:
   - cascade
   - bad-deploy
 patterns:
-  - migration-breaks-dns
-  - mitigation-creates-new-failure
-  - single-site-blast-radius
-  - multi-phase-remediation
-  - partial-service-degradation
+  - hidden-dependency
+  - mitigation-made-it-worse
+  - slow-manual-recovery
 summary: "GitHub's code search failed completely for about four hours in October 2024, and some Copilot and Actions users had problems too. A database migration had stopped DNS from working at one GitHub site."
 affected:
   - "code search"

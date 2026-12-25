@@ -1,6 +1,7 @@
 /** How the on-site search reads words. The build writes the index and the browser reads it with these same rules. */
 import MiniSearch from 'minisearch'
 import type { Options } from 'minisearch'
+import { patternWords } from '../../content/patterns'
 import { FAILURE_CLASSES } from '../../content/taxonomy'
 import type { Incident } from '../schema/incident'
 
@@ -34,8 +35,10 @@ function month(date: string): string {
 const EXTRA_FIELDS: Record<string, (incident: Incident) => string> = {
   // The id holds plain names the title may leave out, such as "gke" or "splitbrain".
   names: incident => incident.id,
-  when: incident => `${month(incident.date)} ${incident.date}`,
+  // "outage" is a filler word, but a misspelled one is not, so it needs something to match.
+  when: incident => `${month(incident.date)} ${incident.date} ${incident.kind ?? 'outage'}`,
   affected: incident => (incident.affected ?? []).join(' '),
+  patterns: incident => incident.patterns.map(patternWords).join(' '),
   classes: incident => incident.classes.map(key => `${FAILURE_CLASSES[key].label} ${FAILURE_CLASSES[key].desc}`).join(' '),
 }
 

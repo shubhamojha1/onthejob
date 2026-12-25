@@ -10,11 +10,10 @@ classes:
   - cascade
   - resource-exhaustion
 patterns:
-  - thundering-herd
-  - runaway-query
-  - infrastructure-migration-surprise
-  - wrong-hypothesis-first
-  - node-level-noisy-neighbor
+  - wasteful-resource-use
+  - hidden-dependency
+  - missing-observability
+  - resource-contention
 summary: "Connections from incident.io's app to its database and cache timed out on and off in September 2023, after a move to Google Cloud. The app was opening hundreds of new connections a second, which likely overloaded a network agent."
 affected:
   - "connections to the database and cache"

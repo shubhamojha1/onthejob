@@ -11,7 +11,7 @@ classes:
   - cascade
   - thundering-herd
 patterns:
-  - slow-autoscaling
+  - capacity-too-slow-to-scale
   - retry-amplification
 summary: "GitHub had errors and delays across Issues, Pull Requests, Actions and Copilot for 7 hours 47 minutes in August 2026. A traffic peak filled a helper process that automatic scaling was not watching, and the failure spread."
 affected:

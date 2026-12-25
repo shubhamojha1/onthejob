@@ -11,11 +11,9 @@ classes:
   - thundering-herd
   - cascade
 patterns:
-  - cert-expiry-outage
-  - reconnect-storm
-  - cascading-latency-to-adjacent-services
-  - insufficient-expiry-alerting
-  - missing-retry-circuit-breaker
+  - expiry-not-tracked
+  - recovery-stampede
+  - retry-amplification
 summary: "GitHub's self-hosted and larger Actions runners could not connect for 4 hours 50 minutes in July 2026, so jobs were delayed or failed. An internal security certificate had expired."
 affected:
   - "Actions"

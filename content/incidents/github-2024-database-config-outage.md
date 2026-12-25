@@ -10,10 +10,9 @@ classes:
   - config-change
   - automation-misfire
 patterns:
-  - health-check-misconfiguration
-  - no-staged-config-rollout
-  - slow-manual-rollback
-  - routing-layer-over-trust
+  - health-check-misjudgment
+  - no-staged-rollout
+  - rollback-blocked
 summary: "Every GitHub.com service was unavailable to all users for 36 minutes in August 2024. A faulty configuration change had stopped GitHub's databases from answering health checks."
 affected:
   - "all GitHub.com services"

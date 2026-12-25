@@ -11,11 +11,10 @@ classes:
   - cascade
   - resource-exhaustion
 patterns:
-  - health-check-false-positive
-  - workload-profile-blind-spot
-  - control-plane-overload
-  - shared-internal-dependency
-  - load-shedding-as-mitigation
+  - health-check-misjudgment
+  - latent-bug-at-threshold
+  - resource-contention
+  - shared-failure-domain
 summary: "CloudWatch Logs, S3 events, ECS, Lambda and other AWS services in US-EAST-1 had errors and delays for 6 hours 52 minutes in July 2024. A Kinesis system that shares out work took healthy servers for unhealthy ones and moved their work elsewhere."
 affected:
   - "CloudWatch Logs"

@@ -10,11 +10,11 @@ classes:
   - thundering-herd
   - cascade
 patterns:
-  - react-dependency-array-bug
-  - authorization-service-shared-fate
-  - thundering-herd-on-restart
-  - bad-patch-during-incident
-  - missing-staged-rollout
+  - wasteful-resource-use
+  - shared-failure-domain
+  - recovery-stampede
+  - mitigation-made-it-worse
+  - no-staged-rollout
 summary: "Cloudflare's dashboard was badly disrupted for 1 hour 15 minutes in September 2025, and its API during two periods. A bug in a new dashboard version flooded a service that every API request depends on."
 affected:
   - "Cloudflare dashboard"

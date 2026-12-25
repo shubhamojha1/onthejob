@@ -10,11 +10,9 @@ duration_minutes: 20160
 classes:
   - resource-exhaustion
 patterns:
-  - connection-pool-starvation
-  - unnecessary-transaction-scope
-  - slow-investigation-without-observability
-  - whack-a-mole-debugging
-  - intermittent-hard-to-reproduce
+  - pool-exhaustion
+  - wasteful-resource-use
+  - missing-observability
 summary: "Some requests to incident.io's API timed out on and off for two weeks in 2023. The app opened a database transaction every time someone submitted a Slack form, usually without needing one, and together these used up the available connections."
 affected:
   - "incident.io API"

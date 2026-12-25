@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Head } from 'vite-react-ssg'
 import type MiniSearch from 'minisearch'
 import { Link, useSearchParams } from 'react-router-dom'
+import { findPattern } from '../../content/patterns'
 import { FAILURE_CLASSES, FAILURE_CLASS_KEYS, isFailureClassKey } from '../../content/taxonomy'
 import { Band } from '../components/Band'
 import { FeaturedIncidents } from '../components/FeaturedIncidents'
@@ -43,7 +44,7 @@ function readFilters(params: URLSearchParams): RowFilters {
     class: isFailureClassKey(failureClass) ? failureClass : undefined,
     company: company && companies.includes(company) ? company : undefined,
     year: years.includes(year) ? year : undefined,
-    pattern: params.get('pattern') || undefined,
+    pattern: findPattern(params.get('pattern')),
   }
 }
 

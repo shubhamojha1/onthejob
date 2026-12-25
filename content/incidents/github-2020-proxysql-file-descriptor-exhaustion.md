@@ -10,11 +10,10 @@ classes:
   - resource-exhaustion
   - config-change
 patterns:
-  - silent-config-downgrade
-  - connection-pool-overload
-  - master-database-hotspot
-  - read-replica-misrouting
-  - no-realistic-load-testing
+  - missing-change-validation
+  - pool-exhaustion
+  - resource-contention
+  - wasteful-resource-use
 summary: "GitHub was degraded in four separate events in February 2020, for 8 hours and 14 minutes in total. Spikes in database load overwhelmed ProxySQL, which had been given a far lower limit on open files than intended."
 affected:
   - "GitHub"

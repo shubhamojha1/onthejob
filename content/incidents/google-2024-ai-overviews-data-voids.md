@@ -10,9 +10,8 @@ duration_minutes: 23040
 classes:
   - bad-deploy
 patterns:
-  - data-void-grounding
-  - untrusted-content-grounding
-  - workload-profile-blind-spot
+  - unchecked-input
+  - missing-change-validation
 summary: "Some Google searches in the U.S. showed AI answers that were odd, wrong or unhelpful in May 2024, such as advice to use glue on pizza. The answers had relied on joke pages and forum posts when good sources were scarce."
 affected:
   - "AI Overviews in Google Search"

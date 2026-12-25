@@ -10,9 +10,8 @@ classes:
   - config-change
   - bad-deploy
 patterns:
-  - latent-bug
-  - customer-triggered
-  - global-blast-radius
+  - latent-bug-at-threshold
+  - unbounded-blast-radius
 summary: "85% of Fastly's network returned errors worldwide in June 2021. One customer had made a valid configuration change that set off a hidden software bug."
 affected:
   - "sites delivered by Fastly"

@@ -10,10 +10,10 @@ classes:
   - bad-deploy
   - cascade
 patterns:
-  - backwards-incompatible-migration
-  - rollback-makes-it-worse
-  - thundering-herd-on-recovery
-  - slow-node-provisioning
+  - rollback-blocked
+  - mitigation-made-it-worse
+  - recovery-stampede
+  - capacity-too-slow-to-scale
 summary: "No CircleCI customer jobs could run for about 53 minutes in November 2021, and queues stayed slow for another 36. A deployment had changed the type of a database field, so job data written before it could no longer be read."
 affected:
   - "customer jobs on every executor"

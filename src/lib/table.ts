@@ -1,3 +1,4 @@
+import type { PatternKey } from '../../content/patterns'
 import { FAILURE_CLASSES } from '../../content/taxonomy'
 import type { FailureClassKey } from '../../content/taxonomy'
 import type { Incident } from '../schema/incident'
@@ -25,7 +26,7 @@ export interface RowFilters {
   class?: FailureClassKey
   company?: string
   year?: number
-  pattern?: string
+  pattern?: PatternKey
 }
 
 function compareBy(key: Exclude<SortKey, 'duration'>, a: IncidentRow, b: IncidentRow): number {
