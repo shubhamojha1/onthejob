@@ -1,0 +1,5 @@
+Every pod is Ready, yet jobs fail. Read the dispatcher's logs and note which calls time out.
+Call one of those services by its service address, then call one of its pods directly. Compare the results.
+Service addresses are turned into pod addresses by rules on every node. Are those rules up to date?
+The program that writes those rules logs when it cannot. Find it in the kube-system namespace.
+Read the exact error, then the notes about yesterday. What would a newer version leave behind that an older one does not know about?

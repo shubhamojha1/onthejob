@@ -1,0 +1,10 @@
+#infra-changes, production cluster (times in UTC)
+
+yesterday 15:20  Upgrade to Kubernetes 1.24: control plane and nodes are done.
+yesterday 15:55  Updated kube-proxy to v1.24.17.
+yesterday 16:40  Some services are missing metrics. Not sure it is related, reverting the last change to be safe.
+yesterday 16:50  kube-proxy is back on v1.23.17. Metrics are back. Leaving it there overnight.
+today     17:40  Resuming the upgrade work with a smaller plan.
+today     17:46  Removed the old stats-export service. Nothing has used it since last month.
+today     17:52  Rolling restarts of contexts and runner to pick up the new base image.
+today     17:58  Restarts finished, all pods Ready. Moving on to other work.

@@ -1,0 +1,17 @@
+#!/bin/bash
+# node-shell NODE [COMMAND...]: a root shell, or one command, on a node.
+set -euo pipefail
+if [ $# -eq 0 ]; then
+  echo "usage: node-shell NODE [COMMAND...]" >&2
+  kubectl get nodes -o name | sed 's|node/|  |' >&2
+  exit 2
+fi
+node=$1; shift
+pod=$(kubectl -n kube-system get pod -l app=node-shell --field-selector "spec.nodeName=$node" -o jsonpath='{.items[0].metadata.name}' 2>/dev/null) || {
+  echo "node-shell: no node called $node" >&2; exit 2; }
+enter=(nsenter -t 1 -m -u -i -n -p --)
+if [ $# -gt 0 ]; then
+  exec kubectl -n kube-system exec "$pod" -- "${enter[@]}" sh -c "$*"
+fi
+rc=$(base64 </etc/sf/bashrc | tr -d '\n')
+exec kubectl -n kube-system exec -it "$pod" -- "${enter[@]}" env HOME=/root SF_NODE="$node" bash -c "exec bash --rcfile <(echo $rc | base64 -d)"

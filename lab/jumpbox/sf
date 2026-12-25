@@ -1,0 +1,22 @@
+#!/bin/bash
+# sf: talk to the incident runner.
+api() { curl -sSN -H "X-Actor: ${SF_ACTOR:-human}" "$@"; }
+u=http://systemsfailed:7070
+case "${1:-help}" in
+  ticket|status|reveal) api "$u/$1" ;;
+  hint|submit|giveup) api -X POST "$u/$1" ;;
+  diagnose) api -X POST -G --data-urlencode "component=${2:-}" --data-urlencode "class=${3:-}" "$u/diagnose" ;;
+  *) cat <<'H'
+sf ticket                       read the ticket again
+sf status                       time so far, and whether customers can run jobs
+sf hint                         get the next hint (counted in your result)
+sf diagnose COMPONENT CLASS     check your idea of the cause
+sf submit                       say it is fixed. You can do this once.
+sf giveup                       stop and see the answer
+sf reveal                       see the answer again, after submit or giveup
+
+Tools: kubectl, node-shell NODE, cloud reboot NODE, dash, curl, dig, jq
+Files: ~/changes.log, ~/src (the CI service's code)
+H
+  ;;
+esac

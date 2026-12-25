@@ -1,0 +1,7 @@
+#!/bin/bash
+# dash: the numbers from the service dashboard. Use "watch dash" to follow them.
+s=$(kubectl get --raw /api/v1/namespaces/ci/services/web:80/proxy/stats --request-timeout=5s 2>/dev/null)
+if [ -z "$s" ]; then echo "jobs      no data from web"; else
+  echo "$s" | jq -r '"jobs      accepted \(.accepted)   finished \(.finished)   queued \(.queued)   starting \(.starting)"'
+fi
+kubectl -n ci get deploy,statefulset --request-timeout=5s -o json | jq -r '.items[] | "\(.metadata.name)\t\(.status.readyReplicas // 0)/\(.spec.replicas) ready"' | column -t -s $'\t'

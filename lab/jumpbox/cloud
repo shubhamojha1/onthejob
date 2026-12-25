@@ -1,0 +1,4 @@
+#!/bin/bash
+# cloud reboot NODE: restart a machine, as you would from a cloud console.
+[ "${1:-}" = reboot ] && [ -n "${2:-}" ] || { echo "usage: cloud reboot NODE" >&2; exit 2; }
+exec curl -sS -X POST -H "X-Actor: ${SF_ACTOR:-human}" "http://systemsfailed:7070/reboot?node=$2"
