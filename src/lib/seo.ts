@@ -71,6 +71,13 @@ export function classData(key: FailureClassKey, incidents: { id: string; title: 
   }, breadcrumbs([['Incident archive', `${SITE_URL}/`], [label, classUrl(key)]]))
 }
 
+export const labUrl = `${SITE_URL}/lab`
+
+export function labData(name: string, description: string): string {
+  return jsonLd({ '@type': 'LearningResource', name, description, url: labUrl, learningResourceType: 'Hands-on lab', isAccessibleForFree: true, author: PUBLISHER },
+    breadcrumbs([['Incident archive', `${SITE_URL}/`], ['Outage lab', labUrl]]))
+}
+
 export function siteData(description: string): string {
   return jsonLd({ '@type': 'WebSite', name: 'Systems Failed', url: `${SITE_URL}/`, description, publisher: PUBLISHER })
 }

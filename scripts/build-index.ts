@@ -10,7 +10,7 @@ import MiniSearch from 'minisearch'
 import { FAILURE_CLASSES, FAILURE_CLASS_KEYS } from '../content/taxonomy.js'
 import { SITE_URL as SITE } from '../src/lib/site.js'
 import { SEARCH_OPTIONS } from '../src/lib/search-config.js'
-import { classUrl, incidentUrl, searchLine } from '../src/lib/seo.js'
+import { classUrl, incidentUrl, labUrl, searchLine } from '../src/lib/seo.js'
 import { buildRssFeed } from '../src/lib/rss.js'
 import { readEvidence, readIncidentCorpus } from './lib/incidents.js'
 import type { Incident, InterviewIndexEntry } from '../src/schema/incident.js'
@@ -98,6 +98,7 @@ writeFileSync(
 )
 
 // Sitemap. Each date is the last time the page's evidence was checked, never the build date.
+const LAB_UPDATED = '2026-12-23'
 const newest = (list: { checked: string }[]) => list.map(i => i.checked).sort().at(-1)!
 const sitemap =
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
@@ -105,6 +106,7 @@ const sitemap =
   [
     [`${SITE}/`, newest(checkedIncidents)],
     [`${SITE}/interview`, newest(checkedIncidents)],
+    [labUrl, LAB_UPDATED],
     ...FAILURE_CLASS_KEYS.map(key => [classUrl(key), newest(checkedIncidents.filter(i => i.classes.includes(key)))]),
     ...checkedIncidents.map(i => [incidentUrl(i.id), i.checked]),
   ]
@@ -120,6 +122,9 @@ writeFileSync(join(ROOT, 'public', 'llms.txt'), `# Systems Failed
 
 ## Failure classes
 ${FAILURE_CLASS_KEYS.map(key => `- [${FAILURE_CLASSES[key].label}](${classUrl(key)}): ${FAILURE_CLASSES[key].desc}`).join('\n')}
+
+## Hands-on
+- [Outage lab](${labUrl}): Fix a real Kubernetes outage yourself, or let Claude Code or Codex try. Runs in GitHub Codespaces or in Docker.
 
 ## Incidents
 ${incidents.map(i => `- [${searchLine(i)}: ${i.title}](${incidentUrl(i.id)}): ${i.impact}`).join('\n')}

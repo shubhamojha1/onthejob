@@ -19,3 +19,9 @@ declare module '*/interview-index.json' {
   const data: InterviewIndexEntry[]
   export default data
 }
+
+// Vite: import a file's text.
+declare module '*?raw' {
+  const text: string
+  export default text
+}

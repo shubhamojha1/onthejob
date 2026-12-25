@@ -6,6 +6,8 @@ const ICONS = {
   mark: '##..o\n###..\n###..\n####.\n#####',
   archive: '#.###\n.....\n#.###\n.....\n#.###',
   interview: '#####\n#ooo#\n#####\n##...\n#....',
+  // A terminal prompt: an arrow and a cursor.
+  lab: '#....\n.#...\n..#..\n.#...\n#..oo',
 } as const
 
 const SUN = '#.#.#\n.###.\n#####\n.###.\n#.#.#'

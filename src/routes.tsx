@@ -17,6 +17,10 @@ export const routes: RouteRecord[] = [
         lazy: () => import('./pages/interview'),
       },
       {
+        path: 'lab',
+        lazy: () => import('./pages/lab'),
+      },
+      {
         path: 'class/:key',
         lazy: () => import('./pages/class/[key]'),
         getStaticPaths: () => FAILURE_CLASS_KEYS.map(key => `class/${key}`),

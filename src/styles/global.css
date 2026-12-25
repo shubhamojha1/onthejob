@@ -86,7 +86,7 @@ body{background:var(--paper)}
 .oj-icon rect{transform-box:fill-box; transform-origin:center}
 .oj-icon-mark{fill:var(--cell-solid)}
 .oj-icon-mark .is-loose{fill:var(--cell-light)}
-.oj-icon-interview .is-loose{opacity:.35}
+.oj-icon-interview .is-loose,.oj-icon-lab .is-loose{opacity:.35}
 .oj-icon-theme rect{transform:scale(0)}
 html[data-theme=light] .oj-icon-theme .in-moon,html[data-theme=dark] .oj-icon-theme .in-sun{transform:none}
 .oj-slip{display:inline-block}
@@ -95,7 +95,7 @@ html[data-theme=light] .oj-icon-theme .in-moon,html[data-theme=dark] .oj-icon-th
   :is(a:hover,a:focus-visible) > .oj-icon-mark rect{animation:oj-tumble .9s calc((4 - var(--row)) * 45ms + var(--column) * 25ms) ease-in-out}
   :is(a:hover,a:focus-visible) .oj-slip{animation:oj-slip .9s calc(var(--i) * 45ms) ease-in-out}
   :is(a:hover,a:focus-visible) > .oj-icon-archive rect{animation:oj-sort .6s calc(var(--column) * 30ms) ease-in-out}
-  :is(a:hover,a:focus-visible) > .oj-icon-interview .is-loose{animation:oj-type .9s calc(var(--column) * 130ms) ease-in-out}
+  :is(a:hover,a:focus-visible) > :is(.oj-icon-interview,.oj-icon-lab) .is-loose{animation:oj-type .9s calc(var(--column) * 130ms) ease-in-out}
   .oj-icon-theme rect{transition:transform .35s calc((var(--column) + var(--row)) * 30ms) cubic-bezier(.3,1.4,.5,1)}
   :is(button:hover,button:focus-visible) > .oj-icon-theme{animation:oj-turn .5s ease-in-out}
 }
@@ -189,6 +189,13 @@ html[data-theme=light] .oj-icon-theme .in-moon,html[data-theme=dark] .oj-icon-th
 .oj-record{display:flex; flex-wrap:wrap; gap:2px 28px; margin-top:10px; color:var(--muted)}
 .oj-section .oj-record p{font-size:15px}
 .oj-list li + li{margin-top:6px}
+.oj-lab p + p,.oj-lab p + .oj-list{margin-top:12px}
+.oj-lab h3{margin-top:28px}
+.oj-lab code,.oj-ticket{font-family:var(--mono); font-size:.86em}
+.oj-ticket{margin-top:18px; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere}
+.oj-command{display:flex; align-items:flex-start; gap:16px; margin:12px 0 16px; padding:12px 14px; border:1px solid var(--rule); background:var(--panel)}
+.oj-command pre{flex:1; min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.55}
+.oj-command button{flex:none; font-size:15px}
 .oj-bullets{list-style:square; padding-left:1.1em}
 .oj-timeline li{display:grid; grid-template-columns:17ch minmax(0,1fr); column-gap:16px}
 .oj-timeline li + li{margin-top:8px}

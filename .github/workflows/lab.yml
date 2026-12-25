@@ -1,0 +1,25 @@
+name: Outage lab
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ['lab/**', '.github/workflows/lab.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        way: [forward, reboot, flush, recreate, nothing, purge]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image and run the unit tests
+        run: docker build -t lab lab
+      - name: Play the outage (${{ matrix.way }})
+        run: bash lab/selftest.sh lab ${{ matrix.way }}

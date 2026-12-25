@@ -93,6 +93,8 @@ await card('public/og-image.png', chart, 'Every tower is an outage.',
   'A sortable archive of public engineering postmortems.', total)
 await card('public/cards/interview.png', chart, 'Interview prep',
   'Talking points for system design interviews, taken from public postmortems.', total)
+await card('public/cards/lab.png', chart, 'Fix a real outage',
+  'A broken Kubernetes cluster you can debug yourself, or hand to an AI agent.', 'Outage lab')
 for (const key of FAILURE_CLASS_KEYS) {
   const { label, desc } = FAILURE_CLASSES[key]
   const count = rows.filter(row => row.classes.includes(key)).length
@@ -107,4 +109,4 @@ for (const row of rows) {
 writeFileSync('public/apple-touch-icon.png',
   new Resvg(readFileSync('public/favicon.svg', 'utf-8'), { fitTo: { mode: 'width', value: 180 } }).render().asPng())
 
-console.log(`✓ ${rows.length + FAILURE_CLASS_KEYS.length + 2} link preview images`)
+console.log(`✓ ${rows.length + FAILURE_CLASS_KEYS.length + 3} link preview images`)
