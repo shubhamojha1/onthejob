@@ -9,6 +9,7 @@ import satori from 'satori'
 import { FAILURE_CLASSES, FAILURE_CLASS_KEYS } from '../content/taxonomy.js'
 import { DRAWINGS, TOWER_PITCH, towers } from '../src/lib/cells.js'
 import { sortRows } from '../src/lib/table.js'
+import type { LearningIndex } from '../src/lib/learning.js'
 import type { IncidentRow } from '../src/lib/table.js'
 
 const WIDTH = 1200
@@ -90,9 +91,20 @@ const total = `${rows.length} incidents, ${rows[0].year} to ${rows[rows.length -
 mkdirSync('public/cards', { recursive: true })
 
 await card('public/og-image.png', chart, 'Every tower is an outage.',
-  'A sortable archive of public engineering postmortems.', total)
+  'Learn system design from real engineering failures.', total)
 await card('public/cards/interview.png', chart, 'Interview prep',
-  'Talking points for system design interviews, taken from public postmortems.', total)
+  'Practice cases and talking points, taken from public postmortems.', total)
+
+const { topics, cases } = JSON.parse(readFileSync('src/generated/learning-index.json', 'utf-8')) as LearningIndex
+const drawingFor = (incident: string) => DRAWINGS[rows.find(row => row.id === incident)!.classes[0]]()
+for (const topic of topics) {
+  await card(`public/cards/learn-${topic.key}.png`, drawingFor(topic.incidents[0]), topic.question, topic.label,
+    `${topic.incidents.length} incidents compared`)
+}
+for (const entry of cases) {
+  await card(`public/cards/case-${entry.key}.png`, drawingFor(entry.incident), entry.question,
+    'Decide what to do, then see what really happened.', 'Practice case')
+}
 for (const key of FAILURE_CLASS_KEYS) {
   const { label, desc } = FAILURE_CLASSES[key]
   const count = rows.filter(row => row.classes.includes(key)).length
@@ -107,4 +119,4 @@ for (const row of rows) {
 writeFileSync('public/apple-touch-icon.png',
   new Resvg(readFileSync('public/favicon.svg', 'utf-8'), { fitTo: { mode: 'width', value: 180 } }).render().asPng())
 
-console.log(`✓ ${rows.length + FAILURE_CLASS_KEYS.length + 2} link preview images`)
+console.log(`✓ ${rows.length + FAILURE_CLASS_KEYS.length + topics.length + cases.length + 2} link preview images`)

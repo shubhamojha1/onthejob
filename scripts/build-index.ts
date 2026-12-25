@@ -7,10 +7,13 @@ import { writeFileSync, mkdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import MiniSearch from 'minisearch'
+import { CASES } from '../content/cases.js'
 import { FAILURE_CLASSES, FAILURE_CLASS_KEYS } from '../content/taxonomy.js'
+import { TOPICS } from '../content/topics.js'
+import { learningIndex, learningProblems } from '../src/lib/learning.js'
 import { SITE_URL as SITE } from '../src/lib/site.js'
 import { SEARCH_OPTIONS } from '../src/lib/search-config.js'
-import { classUrl, incidentUrl, searchLine } from '../src/lib/seo.js'
+import { caseUrl, classUrl, incidentUrl, searchLine, topicUrl } from '../src/lib/seo.js'
 import { buildRssFeed } from '../src/lib/rss.js'
 import { readEvidence, readIncidentCorpus } from './lib/incidents.js'
 import type { Incident, InterviewIndexEntry } from '../src/schema/incident.js'
@@ -30,6 +33,12 @@ const { incidents, errors } = readIncidentCorpus(INCIDENTS_DIR)
 if (errors.length > 0) {
   console.error('\nSchema validation failed:\n')
   errors.forEach(e => console.error(e))
+  process.exit(1)
+}
+
+const problems = learningProblems(TOPICS, CASES, incidents.map(incident => incident.id))
+if (problems.length > 0) {
+  console.error(`\nTopics and cases:\n${problems.join('\n')}`)
   process.exit(1)
 }
 
@@ -81,6 +90,12 @@ writeFileSync(
   JSON.stringify(interviewEntries, null, 2),
 )
 
+// Topics and practice cases, without the answers — for lists, links and getStaticPaths.
+writeFileSync(
+  join(GENERATED_DIR, 'learning-index.json'),
+  JSON.stringify(learningIndex(TOPICS, CASES), null, 2),
+)
+
 // Public copy — served statically, usable for future client-side fetching
 writeFileSync(
   join(PUBLIC_DATA_DIR, 'incidents-index.json'),
@@ -97,7 +112,8 @@ writeFileSync(
   JSON.stringify(ms.toJSON()),
 )
 
-// Sitemap. Each date is the last time the page's evidence was checked, never the build date.
+// Sitemap. Each date is the last time the page's evidence was checked
+// or its text changed, never the build date.
 const newest = (list: { checked: string }[]) => list.map(i => i.checked).sort().at(-1)!
 const sitemap =
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
@@ -105,6 +121,8 @@ const sitemap =
   [
     [`${SITE}/`, newest(checkedIncidents)],
     [`${SITE}/interview`, newest(checkedIncidents)],
+    ...TOPICS.map(topic => [topicUrl(topic.key), topic.updated]),
+    ...CASES.map(entry => [caseUrl(entry.key), entry.updated]),
     ...FAILURE_CLASS_KEYS.map(key => [classUrl(key), newest(checkedIncidents.filter(i => i.classes.includes(key)))]),
     ...checkedIncidents.map(i => [incidentUrl(i.id), i.checked]),
   ]
@@ -117,6 +135,12 @@ writeFileSync(join(ROOT, 'public', 'sitemap.xml'), sitemap)
 writeFileSync(join(ROOT, 'public', 'llms.txt'), `# Systems Failed
 
 > An archive of ${incidents.length} real engineering incidents. Each page gives the cause, timeline and lessons, checked against the source it links to, usually the company's own postmortem.
+
+## Learn
+${TOPICS.map(topic => `- [${topic.label}](${topicUrl(topic.key)}): ${topic.question} ${topic.desc}`).join('\n')}
+
+## Practice cases
+${CASES.map(entry => `- [${entry.question}](${caseUrl(entry.key)}): ${entry.scene}`).join('\n')}
 
 ## Failure classes
 ${FAILURE_CLASS_KEYS.map(key => `- [${FAILURE_CLASSES[key].label}](${classUrl(key)}): ${FAILURE_CLASSES[key].desc}`).join('\n')}
@@ -132,6 +156,7 @@ console.log(`\n✓ Built index: ${incidents.length} incidents`)
 console.log(`  → src/generated/incidents-all.json`)
 console.log(`  → src/generated/incidents-table.json`)
 console.log(`  → src/generated/interview-index.json`)
+console.log(`  → src/generated/learning-index.json`)
 console.log(`  → public/data/incidents-index.json`)
 console.log(`  → public/data/search-index.json`)
 console.log(`  → public/sitemap.xml`)

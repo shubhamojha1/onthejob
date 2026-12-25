@@ -101,26 +101,13 @@ html[data-theme=light] .oj-icon-theme .in-moon,html[data-theme=dark] .oj-icon-th
 .oj-search-line{display:block; margin-bottom:10px; font-size:clamp(17px,1.6vw,21px); line-height:1.3; font-weight:600; letter-spacing:0}
 .oj-band-note{max-width:68ch; margin-top:14px}
 
-/* Homepage hero */
-.oj-hero{display:grid; padding:14px 0 10px}
-.oj-hero-slides{display:grid; grid-area:1/1}
-.oj-hero article{grid-area:1/1; display:flex; flex-direction:column; align-items:flex-start; opacity:0; visibility:hidden}
-.oj-hero article.is-current{opacity:1; visibility:visible}
-.oj-hero h2{margin-top:6px; font-size:clamp(34px,3.6vw,50px); line-height:1.02; letter-spacing:-.03em; text-wrap:balance}
-.oj-hero-cause{ margin:12px 0 18px; font-size:clamp(17px,1.5vw,20px); line-height:1.4}
-/* At the bottom, so the button stays put whatever the text above it. The controls share its row. */
-.oj-hero .oj-button{margin-top:auto}
-.oj-hero-controls{grid-area:1/1; place-self:end; display:flex; align-items:center; height:44px; font-size:15px}
-.oj-hero-controls .oj-text-button{width:4em; text-align:right}
-.oj-marker{padding:10px 4px}
-.oj-marker::before{content:''; display:block; width:16px; height:16px; background:var(--cell-light)}
-.oj-marker[aria-current=true]::before{background:var(--cell-solid)}
-.oj-marker:not([aria-current=true]):hover::before{background:var(--cell-dense)}
-@media (prefers-reduced-motion:no-preference){
-  /* The old one leaves before the new one arrives, so their text never overlaps. */
-  .oj-hero article{transition:opacity .3s, visibility 0s .3s}
-  .oj-hero article.is-current{transition:opacity .4s .3s, visibility 0s .3s}
-}
+/* Homepage hero: the current practice case */
+.oj-hero{padding:14px 0 10px}
+.oj-hero h2{max-width:22em; margin-top:6px; font-size:clamp(34px,3.6vw,50px); line-height:1.02; letter-spacing:-.03em; text-wrap:balance}
+.oj-hero-cause{max-width:46em; margin-top:12px; font-size:clamp(17px,1.5vw,20px); line-height:1.4}
+/* The first section under the band needs no rule above it. */
+.oj-home-learn{border-bottom:1px solid var(--rule)}
+.oj-home-learn .oj-section{border-top:0}
 .oj-button{margin-top:18px}
 .oj-button{display:inline-flex; align-items:center; justify-content:center; height:44px; padding:0 22px; background:var(--ink); color:var(--paper); font-weight:600}
 .oj-root a.oj-button{text-decoration:none}
@@ -219,6 +206,25 @@ html[data-theme=light] .oj-icon-theme .in-moon,html[data-theme=dark] .oj-icon-th
 .oj-class-nav ul{display:flex; flex-wrap:wrap; gap:6px 24px}
 .oj-class-nav li + li{margin-top:0}
 
+/* Topic page: one row per incident or option, read across */
+.oj-compare li{display:grid; grid-template-columns:1fr 1.6fr 1.6fr; gap:4px 32px; padding:16px 0; border-top:1px solid var(--rule)}
+.oj-section .oj-compare li{max-width:none}
+.oj-compare li:first-child{padding-top:0; border-top:0}
+.oj-section .oj-compare h3{margin:0; color:inherit; font-size:20px; line-height:1.3; letter-spacing:-.012em}
+
+/* Practice case */
+.oj-case-note{padding:20px 0; color:var(--muted); font-size:15px}
+.oj-root .oj-step:focus-visible{outline:none}
+.oj-section .oj-question{margin:20px 0 12px; color:inherit; font-size:24px; line-height:1.25; letter-spacing:-.018em}
+.oj-section .oj-question:first-child{margin-top:0}
+.oj-choices{display:grid; gap:10px; max-width:68ch}
+.oj-choices button{width:100%; min-height:44px; padding:10px 14px; border:1px solid var(--rule); background:var(--panel); text-align:left; font-size:17px; line-height:1.4}
+.oj-choices button:not([aria-disabled=true]):hover{border-color:var(--ink)}
+.oj-choices button[aria-disabled=true]{cursor:default}
+.oj-choices button[aria-pressed=true]{border-color:var(--ink); outline:1px solid var(--ink); font-weight:600}
+.oj-section .oj-choices p{padding:6px 14px 8px; font-size:16px; line-height:1.5}
+.oj-happened{margin-top:20px; padding-top:16px; border-top:1px solid var(--rule); max-width:68ch}
+
 /* Interview page */
 .oj-guide-filters{grid-template-columns:2fr 1fr}
 .oj-topic{padding:14px 0; border-top:1px solid var(--rule)}
@@ -261,6 +267,7 @@ html[data-theme=light] .oj-icon-theme .in-moon,html[data-theme=dark] .oj-icon-th
   .oj-years{display:none}
   .oj-facts{grid-template-columns:1fr 1fr; gap:16px; padding:20px 0 24px}
   .oj-section{grid-template-columns:minmax(0,1fr); row-gap:8px; padding:20px 0 24px}
+  .oj-compare li{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
   .oj-mast nav{gap:0 12px; font-size:14px}

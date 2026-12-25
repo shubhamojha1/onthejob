@@ -1,6 +1,8 @@
 /** Titles, addresses and structured data that search engines read. Rules: specs/search-visibility.md. */
+import type { PracticeCase } from '../../content/cases'
 import { FAILURE_CLASSES } from '../../content/taxonomy'
 import type { FailureClassKey } from '../../content/taxonomy'
+import type { Topic } from '../../content/topics'
 import type { Incident } from '../schema/incident'
 import { SITE_URL, cardUrl } from './site'
 
@@ -18,6 +20,8 @@ export function searchLine({ company, date, kind }: Pick<Incident, 'company' | '
 }
 
 export const incidentUrl = (id: string) => `${SITE_URL}/incident/${id}`
+export const topicUrl = (key: string) => `${SITE_URL}/learn/${key}`
+export const caseUrl = (key: string) => `${SITE_URL}/interview/${key}`
 export const classUrl = (key: FailureClassKey) => `${SITE_URL}/class/${key}`
 
 function breadcrumbs(steps: [name: string, url: string][]) {
@@ -69,6 +73,36 @@ export function classData(key: FailureClassKey, incidents: { id: string; title: 
       })),
     },
   }, breadcrumbs([['Incident archive', `${SITE_URL}/`], [label, classUrl(key)]]))
+}
+
+/** A topic or a practice case: this site's own writing, citing the incidents it uses. */
+function lessonData(headline: string, description: string, url: string, updated: string, incidents: string[], image: string) {
+  return {
+    '@type': 'LearningResource',
+    name: headline,
+    description,
+    url,
+    image: cardUrl(image),
+    dateModified: updated,
+    author: PUBLISHER,
+    citation: incidents.map(incidentUrl),
+  }
+}
+
+export function topicData(topic: Topic): string {
+  const url = topicUrl(topic.key)
+  return jsonLd(
+    lessonData(topic.label, topic.desc, url, topic.updated, topic.compare.map(entry => entry.incident), `cards/learn-${topic.key}.png`),
+    breadcrumbs([['Incident archive', `${SITE_URL}/`], [topic.label, url]]),
+  )
+}
+
+export function caseData(entry: PracticeCase): string {
+  const url = caseUrl(entry.key)
+  return jsonLd(
+    lessonData(entry.question, entry.scene, url, entry.updated, [entry.incident], `cards/case-${entry.key}.png`),
+    breadcrumbs([['Incident archive', `${SITE_URL}/`], ['Interview prep', `${SITE_URL}/interview`], [entry.question, url]]),
+  )
 }
 
 export function siteData(description: string): string {

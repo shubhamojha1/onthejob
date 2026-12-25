@@ -7,10 +7,14 @@ import { SITE_URL } from './site'
 
 /** Every custom event and the data it carries. */
 export interface AnalyticsEvents {
-  hero_click: { incident_id: string }
+  hero_click: { case_id: string }
   incident_click: { incident_id: string; placement: 'table' | 'chart' | 'related' }
   /** The form was sent. It does not mean the address was confirmed. */
-  follow_submit: { placement: 'home' | 'incident' }
+  follow_submit: { placement: 'home' | 'incident' | 'case' }
+  /** The first answer in a practice case. */
+  case_start: { case_id: string }
+  /** Every step answered. */
+  case_finish: { case_id: string; strong_answers: number }
   /** Not named "source": Google uses that word for where a visit came from. */
   interview_start: { failure_class: FailureClassKey; incident_id: string; started_from: 'topic' | 'incident_link' }
 }

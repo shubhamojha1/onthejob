@@ -21,17 +21,13 @@ Items marked [proposed] were Claude's calls, approved by the user with this spec
 - Pointing at a table row raises its tower. Towers outside the filters fade.
 - The chart is one tab stop with arrow keys. With reduced motion set, nothing
   moves. The canvas stops drawing when it is at rest.
-- The band shows one featured incident at a time: title, `cause` and a "Read it"
-  button. `FEATURED_INCIDENTS` in `src/lib/site.ts` lists them by hand, because the
-  newest five are often one company and repeat the first rows of the table.
-- They fade from one to the next every 5 seconds. Pointing at the text or tabbing
-  into it holds it; a marker or Pause stops it. With reduced motion set, only the
-  markers change it. The height never changes.
-- The chart supports it at full height, with one small caption. The featured
-  incident's tower turns solid white and stretches, and its year is marked, unless the reader points at another tower
+- The band leads with one practice case: its question, its scene and a "Decide what
+  to do" button. `CURRENT_CASE` in `src/lib/site.ts` chooses it by hand.
+- The chart supports it at full height, with one small caption. The tower of the case's
+  incident turns solid white and stretches, and its year is marked, unless the reader points at another tower
   or filters.
-- Below: filters, table, email follow box, failure classes, plain footer. No
-  other CTAs, stats, cards or intro.
+- Below: topics, filters, table, email follow box, failure classes, plain footer. No
+  other CTAs, stats or cards.
 - Every incident is in the prerendered HTML. No row cap, no virtualizer.
 - Columns: date, incident (title, then cause), failure class, company, duration
   (with a small bar on the same log scale). The slug is on the incident page.
@@ -63,13 +59,30 @@ puts its heading in a left column and its content beside it, in this order:
 | Patterns             | `patterns`                              |
 | Sources              | `source`, `archive_url`, date the evidence was checked, ID |
 | Failed the same way  | three most related incidents            |
-| Interview prep       | link to `/interview?incident=<id>`      |
+| Learn from it        | topics that compare this incident; left out when none do |
+| Interview prep       | its practice case, if any, and a link to `/interview?incident=<id>` |
 | Follow               | email follow box                        |
 
 The `interview` text appears only on the Interview prep page: an incident page is
 about the incident, and ends with a link to its talking point. Trigger and mechanism sit side by side. Figures in the summary are red.
 A new section with no data is left out, and one line under Sources names what is
 missing: "Not recorded yet: timeline, detection."
+
+## Learning pages
+Incidents are the evidence. Topics and practice cases teach from them.
+
+- `/learn/<topic>` (`content/topics.ts`) compares at least three incidents around one
+  design question: short answer, what real systems did, options with their costs,
+  practice, and two or three outside resources with a reason to read each.
+- `/interview/<case>` (`content/cases.ts`) takes one incident step by step. What
+  happened stays hidden until the reader has chosen. It ends with a redesign question,
+  the real incident, resources and the next case.
+- Topics can be about any kind of failure. There is no fixed list: a topic is added when
+  enough incidents, old or new, have something to say about the same question.
+- Facts match the incident's own record. Advice is this site's own, and the page says so.
+- The build fails on a link to a missing incident or topic, or a step with no strong answer.
+- Topics are linked from the homepage and incident pages. They join the header once
+  there are three.
 
 ## Data format
 All new fields start optional, so existing files stay valid.
@@ -143,6 +156,8 @@ All new fields start optional, so existing files stay valid.
 8. [edge] Backfill from sources in small batches; user reviews each batch.
 
 ## Decisions
+- 2026-12-25: the site teaches system design from real failures of any kind, not only
+  reliability. A practice case replaces the rotating featured incidents on the homepage.
 - 2026-12-25: patterns come from a fixed list, `content/patterns.ts`. The 137 free-form
   tags became 34, because most were used once and could not link similar incidents.
 - 2026-12-24: one brand colour. Cobalt replaces vermilion, so both themes, the link

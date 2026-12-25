@@ -17,7 +17,7 @@ export function FollowBox({ placement }: AnalyticsEvents['follow_submit']) {
         onSubmit={() => track('follow_submit', { placement })}
       >
         <label>
-          <span>Get new incidents by email</span>
+          <span>Get new cases and incidents by email</span>
           <input type="email" name="email" autoComplete="email" required />
         </label>
         <input type="hidden" name="embed" value="1" />

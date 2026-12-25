@@ -1,4 +1,5 @@
 import type { RouteRecord } from 'vite-react-ssg'
+import learning from './generated/learning-index.json'
 import tableRows from './generated/incidents-table.json'
 import { FAILURE_CLASS_KEYS } from '../content/taxonomy'
 import { AppShell } from './components/AppShell'
@@ -14,7 +15,17 @@ export const routes: RouteRecord[] = [
       },
       {
         path: 'interview',
-        lazy: () => import('./pages/interview'),
+        lazy: () => import('./pages/interview/index'),
+      },
+      {
+        path: 'interview/:key',
+        lazy: () => import('./pages/interview/[key]'),
+        getStaticPaths: () => learning.cases.map(entry => `interview/${entry.key}`),
+      },
+      {
+        path: 'learn/:key',
+        lazy: () => import('./pages/learn/[key]'),
+        getStaticPaths: () => learning.topics.map(topic => `learn/${topic.key}`),
       },
       {
         path: 'class/:key',

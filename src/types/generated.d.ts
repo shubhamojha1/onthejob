@@ -14,6 +14,12 @@ declare module '*/incidents-table.json' {
   export default data
 }
 
+declare module '*/learning-index.json' {
+  import type { LearningIndex } from '../lib/learning'
+  const data: LearningIndex
+  export default data
+}
+
 declare module '*/interview-index.json' {
   import type { InterviewIndexEntry } from '../schema/incident'
   const data: InterviewIndexEntry[]

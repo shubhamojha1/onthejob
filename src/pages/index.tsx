@@ -5,16 +5,19 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { findPattern } from '../../content/patterns'
 import { FAILURE_CLASSES, FAILURE_CLASS_KEYS, isFailureClassKey } from '../../content/taxonomy'
 import { Band } from '../components/Band'
-import { FeaturedIncidents } from '../components/FeaturedIncidents'
 import { FollowBox } from '../components/FollowBox'
 import { IncidentFilters } from '../components/IncidentFilters'
 import { IncidentTable } from '../components/IncidentTable'
+import { LessonLinks } from '../components/LessonLinks'
 import { OutageChart } from '../components/OutageChart'
+import { Section } from '../components/Section'
 import tableData from '../generated/incidents-table.json'
+import learning from '../generated/learning-index.json'
+import { track } from '../lib/analytics'
 import { getSearchIndex } from '../lib/search'
 import { searchIds } from '../lib/search-config'
 import { siteData } from '../lib/seo'
-import { FEATURED_INCIDENTS, SITE_URL, cardUrl } from '../lib/site'
+import { CURRENT_CASE, SITE_URL, cardUrl } from '../lib/site'
 import { filterRows } from '../lib/table'
 import type { IncidentRow, RowFilters } from '../lib/table'
 import type { Incident } from '../schema/incident'
@@ -25,15 +28,12 @@ const years = [...new Set(rows.map(row => row.year))].sort((a, b) => b - a)
 
 const longest = Math.max(...rows.map(row => row.duration_minutes ?? 0))
 
-const featured = FEATURED_INCIDENTS.map(id => {
-  const row = rows.find(row => row.id === id)
-  if (!row) throw new Error(`FEATURED_INCIDENTS in src/lib/site.ts: no incident "${id}"`)
-  return row
-})
+const current = learning.cases.find(entry => entry.key === CURRENT_CASE)!
+if (!current) throw new Error(`CURRENT_CASE in src/lib/site.ts: no case "${CURRENT_CASE}"`)
 
-const TITLE = 'Systems Failed: engineering incident archive'
+const TITLE = 'Systems Failed: learn system design from real failures'
 const DESC =
-  'A sortable archive of public engineering postmortems: date, company, failure class, duration and cause.'
+  'Practice cases and lessons built on real engineering incidents, with a sortable archive of public postmortems behind them.'
 
 /** Values the filters cannot offer are ignored, so a stale link still shows the archive. */
 function readFilters(params: URLSearchParams): RowFilters {
@@ -57,7 +57,6 @@ function matchesText(row: IncidentRow, query: string): boolean {
 export function Component() {
   const [params, setParams] = useSearchParams()
   const [query, setQuery] = useState('')
-  const [featuredIndex, setFeaturedIndex] = useState(0)
   const [pointedAt, setPointedAt] = useState<string | null>(null)
   const [searchIndex, setSearchIndex] = useState<MiniSearch<Incident> | null>(null)
   // The prerendered page has no query string, so URL filters wait until after mount.
@@ -144,17 +143,34 @@ export function Component() {
       </Head>
 
       <Band>
-        <FeaturedIncidents incidents={featured} current={featuredIndex} onChange={setFeaturedIndex} />
+        <section className="oj-hero" aria-labelledby="current-case">
+          <p className="oj-data">Practice case from a real incident</p>
+          <h2 id="current-case">{current.question}</h2>
+          <p className="oj-hero-cause">{current.scene}</p>
+          <Link
+            to={`/interview/${current.key}`}
+            className="oj-button"
+            aria-describedby="current-case"
+            onClick={() => track('hero_click', { case_id: current.key })}
+          >
+            Decide what to do
+          </Link>
+        </section>
         <OutageChart
           rows={rows}
           longest={longest}
           matching={matching}
-          featured={featured[featuredIndex].id}
+          featured={current.incident}
           pointedAt={pointedAt}
         />
       </Band>
 
       <main className="oj-wrap">
+        <div className="oj-home-learn">
+          <Section title="Learn from failures">
+            <LessonLinks topics={learning.topics} />
+          </Section>
+        </div>
 
         <IncidentFilters
           query={query}

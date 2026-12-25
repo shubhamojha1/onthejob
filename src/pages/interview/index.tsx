@@ -1,18 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
-import interviewEntries from '../generated/interview-index.json'
-import { buildInterviewGuide, findCase } from '../features/interview/guide'
-import type { InterviewGuideGroup } from '../features/interview/guide'
-import type { InterviewIndexEntry } from '../schema/incident'
-import { Band } from '../components/Band'
-import { track } from '../lib/analytics'
-import type { AnalyticsEvents } from '../lib/analytics'
-import { siteData } from '../lib/seo'
-import { SITE_URL as SITE, cardUrl } from '../lib/site'
+import learning from '../../generated/learning-index.json'
+import interviewEntries from '../../generated/interview-index.json'
+import { buildInterviewGuide, findCase } from '../../features/interview/guide'
+import type { InterviewGuideGroup } from '../../features/interview/guide'
+import type { InterviewIndexEntry } from '../../schema/incident'
+import { Band } from '../../components/Band'
+import { Section } from '../../components/Section'
+import { track } from '../../lib/analytics'
+import type { AnalyticsEvents } from '../../lib/analytics'
+import { siteData } from '../../lib/seo'
+import { SITE_URL as SITE, cardUrl } from '../../lib/site'
 const TITLE = 'Interview prep: system design lessons from real outages'
 const DESC =
-  'Browse concise system design talking points grounded in real engineering incidents, organized by failure mode.'
+  'Practice cases built on real engineering incidents, where you decide what to do, and talking points for system design interviews.'
 // Generated exclusively from schema-validated incidents in scripts/build-index.ts.
 const entries = interviewEntries as InterviewIndexEntry[]
 
@@ -106,12 +108,25 @@ export function Component() {
       <Band>
         <h1 className="oj-display">Interview prep</h1>
         <p className="oj-band-note">
-          Talking points for system design interviews, taken from public postmortems.
-          An incident appears under every failure class it belongs to.
+          Practise on real incidents: decide what to do at each step, then see what happened.
+          Below the cases are short talking points from every incident in the archive.
         </p>
       </Band>
 
       <main className="oj-wrap">
+        <div className="oj-home-learn">
+          <Section title="Practice cases">
+            <ul className="oj-columns oj-related">
+              {learning.cases.map(entry => (
+                <li key={entry.key}>
+                  <Link to={`/interview/${entry.key}`}>{entry.question}</Link>
+                  <p>{entry.scene}</p>
+                  <p className="oj-data">{learning.topics.find(topic => topic.key === entry.topic)?.label}</p>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        </div>
 
         <search className="oj-filters oj-guide-filters">
           <label>
