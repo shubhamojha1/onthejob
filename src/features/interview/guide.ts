@@ -1,3 +1,4 @@
+import { patternWords } from '../../../content/patterns'
 import { FAILURE_CLASSES } from '../../../content/taxonomy'
 import type { FailureClassKey } from '../../../content/taxonomy'
 import type { InterviewIndexEntry } from '../../schema/incident'
@@ -50,7 +51,7 @@ function entryMatches(entry: InterviewIndexEntry, tokens: string[][]) {
     entry.interview,
     entry.lesson,
     entry.mechanism,
-    ...entry.patterns,
+    ...entry.patterns.map(patternWords),
   ].join(' '), tokens)
 }
 

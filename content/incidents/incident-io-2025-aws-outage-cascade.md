@@ -10,11 +10,9 @@ classes:
   - dependency
   - cascade
 patterns:
-  - hidden-third-party-dependency
-  - shared-queue-capacity
-  - deployment-pipeline-dependency
-  - dead-tuple-index-bloat
-  - compounding-failures
+  - hidden-dependency
+  - resource-contention
+  - tooling-shared-fate
 summary: "Phone and text alerts from incident.io were delayed for about two hours in October 2025, some sign-ins failed, and its Scribe note taker could not join new calls. A major AWS outage had taken down the suppliers behind them."
 affected:
   - "phone and SMS alerts"

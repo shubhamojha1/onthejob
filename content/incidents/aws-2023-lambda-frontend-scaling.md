@@ -11,10 +11,7 @@ classes:
   - resource-exhaustion
   - dependency
 patterns:
-  - latent-bug-at-scale-threshold
-  - cellular-blast-radius-containment
-  - downstream-service-cascade
-  - async-event-backlog
+  - latent-bug-at-threshold
 summary: "Lambda functions in US-EAST-1 failed more often and ran slowly for 3 hours 48 minutes in June 2023, along with AWS services that depend on them. While scaling up for normal daily traffic, the Lambda Frontend passed a size it had never reached before and hit a hidden bug."
 affected:
   - "Lambda"

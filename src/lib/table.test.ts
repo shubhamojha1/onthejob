@@ -11,7 +11,7 @@ function row(id: string, extra: Partial<IncidentRow> = {}): IncidentRow {
     year: 2024,
     duration: 'hours',
     classes: ['cascade'],
-    patterns: ['retry-storm'],
+    patterns: ['retry-amplification'],
     trigger: 'Something broke.',
     ...extra,
   }
@@ -61,11 +61,11 @@ test('filters narrow together, and no filters return everything', () => {
   const rows = [
     row('slack-cascade', { company: 'Slack' }),
     row('slack-dns', { company: 'Slack', classes: ['dns-bgp'] }),
-    row('aws-cascade', { company: 'AWS', year: 2021, patterns: ['shared-fate'] }),
+    row('aws-cascade', { company: 'AWS', year: 2021, patterns: ['shared-failure-domain'] }),
   ]
   assert.deepEqual(ids(filterRows(rows, { company: 'Slack', class: 'cascade' })), ['slack-cascade'])
   assert.deepEqual(ids(filterRows(rows, { year: 2021 })), ['aws-cascade'])
-  assert.deepEqual(ids(filterRows(rows, { pattern: 'shared-fate' })), ['aws-cascade'])
+  assert.deepEqual(ids(filterRows(rows, { pattern: 'shared-failure-domain' })), ['aws-cascade'])
   assert.deepEqual(ids(filterRows(rows, { company: 'Slack', year: 2021 })), [])
   assert.deepEqual(filterRows(rows, {}), rows)
 })

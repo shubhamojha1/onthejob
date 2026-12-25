@@ -11,10 +11,9 @@ classes:
   - bad-deploy
   - automation-misfire
 patterns:
-  - partial-deploy
-  - reused-flag
-  - dead-code
-  - no-kill-switch
+  - incomplete-rollout
+  - dead-code-reactivated
+  - missing-safeguard
 summary: "Knight Capital sent millions of unintended stock orders into the market over 45 minutes in August 2012, and lost over $460 million. New code had not been copied to one of its eight servers, so an old trading function ran there instead."
 affected:
   - "stock orders sent to the market"

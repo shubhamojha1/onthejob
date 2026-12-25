@@ -11,11 +11,10 @@ classes:
   - cascade
   - bad-deploy
 patterns:
-  - config-management-partial-restart
-  - circular-dns-dependency
-  - unsanitized-api-output-to-zone-file
-  - resource-exhaustion-backpressure
-  - no-full-validation-between-deploys
+  - incomplete-rollout
+  - circular-dependency
+  - unchecked-input
+  - missing-change-validation
 summary: "GitHub was down for 42 minutes in January 2014, and some repositories for a further 1 hour and 35 minutes. After a change to its DNS servers, a bug restarted only one of the two types, so the other kept asking an address that no longer answered."
 affected:
   - "GitHub"

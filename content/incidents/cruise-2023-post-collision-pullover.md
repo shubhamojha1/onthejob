@@ -10,9 +10,7 @@ duration_minutes: 34560
 classes:
   - automation-misfire
 patterns:
-  - misclassification-to-action
   - unsafe-fallback-action
-  - rare-scenario-gap
 summary: "A driverless Cruise car hit a pedestrian in October 2023, then pulled the person forward as it tried to pull over. A car driven by a person had knocked the pedestrian into its path, and the software mistook the crash for a side impact."
 affected:
   - "driverless Cruise cars"

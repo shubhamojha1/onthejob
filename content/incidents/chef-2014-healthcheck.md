@@ -10,8 +10,7 @@ classes:
   - cascade
   - resource-exhaustion
 patterns:
-  - health-check-flapping
-  - aggressive-timeout
+  - health-check-misjudgment
 summary: "Chef's Supermarket community site became slow and intermittently unresponsive about two hours after it launched in July 2014. Health checks kept removing slow servers from a pool that was too small, which overloaded the rest."
 affected:
   - "Chef Supermarket"

@@ -38,7 +38,7 @@ Items marked [proposed] were Claude's calls, approved by the user with this spec
 - All five columns sort, using buttons in the headers with `aria-sort`.
   Default: date, newest first.
 - Filters: search, class, company, year. Different filters combine with AND.
-- `?class=`, `?company=` and `?pattern=` links keep working. An active pattern
+- `?class=`, `?company=` and `?pattern=` links keep working, including old pattern names. An active pattern
   shows as a removable text filter.
 - At 900px and below each row is a stacked entry with a sort dropdown; table
   semantics are kept for screen readers.
@@ -143,6 +143,8 @@ All new fields start optional, so existing files stay valid.
 8. [edge] Backfill from sources in small batches; user reviews each batch.
 
 ## Decisions
+- 2026-12-25: patterns come from a fixed list, `content/patterns.ts`. The 137 free-form
+  tags became 34, because most were used once and could not link similar incidents.
 - 2026-12-24: one brand colour. Cobalt replaces vermilion, so both themes, the link
   previews and the icon match. The featured incident and the chart competed for
   attention, so the chart lost its own headline. Its towers keep their full height.

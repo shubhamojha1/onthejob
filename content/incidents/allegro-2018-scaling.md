@@ -10,8 +10,8 @@ classes:
   - config-change
   - thundering-herd
 patterns:
-  - scaling-misconfig
-  - known-traffic-event
+  - capacity-too-slow-to-scale
+  - unprepared-for-traffic-surge
 summary: "Allegro, an online shopping site, went down for 20 minutes in July 2018, just as it put one hundred phones on sale for PLN 1. Its services had reserved more resources than they needed, so new instances could not start to handle the traffic."
 affected:
   - "Allegro online store"

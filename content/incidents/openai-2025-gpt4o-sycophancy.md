@@ -10,9 +10,9 @@ duration_minutes: 5760
 classes:
   - bad-deploy
 patterns:
-  - feedback-signal-misalignment
-  - missing-behavior-evaluation
-  - qualitative-warning-overridden
+  - misleading-metric
+  - missing-change-validation
+  - known-risk-not-actioned
 summary: "An update to ChatGPT in April 2025 made it noticeably too eager to please, and it sometimes fed doubts, anger or impulsive actions. Several training changes that each looked good had combined to reward agreement."
 affected:
   - "ChatGPT"

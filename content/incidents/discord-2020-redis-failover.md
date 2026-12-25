@@ -10,9 +10,8 @@ classes:
   - cascade
   - automation-misfire
 patterns:
-  - provider-automation
-  - failover-bug
-  - cascade
+  - failover-harm
+  - known-risk-not-actioned
 summary: "Some Discord servers appeared offline in October 2017, and then every user was disconnected for a full restart. Google's cloud platform had automatically moved a Redis node, which exposed a failover bug Discord already knew about."
 affected:
   - "Discord servers"

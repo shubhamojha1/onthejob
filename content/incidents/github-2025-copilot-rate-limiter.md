@@ -10,9 +10,9 @@ classes:
   - config-change
   - bad-deploy
 patterns:
-  - partial-deploy
-  - missing-config-validation
-  - global-blast-radius
+  - incomplete-rollout
+  - missing-change-validation
+  - unbounded-blast-radius
 summary: "Most GitHub Copilot features were degraded for 25 minutes in September 2025. A partly released feature flag put a global rate limiter into an invalid state, and it refused every request with a 403 error."
 affected:
   - "GitHub Copilot"

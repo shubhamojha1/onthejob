@@ -60,9 +60,43 @@ fences, no explanation — the response must be parseable by `JSON.parse()` with
 - `dependency` — An upstream or downstream service (internal or third-party) gives out.
 - `automation-misfire` — A failover, autoscaler, or cleanup job does the wrong thing, confidently.
 
-**patterns[]** — 1 to 5 lowercase kebab-case strings naming preventable, recurring mechanisms.
-Reuse the established vocabulary where it fits; do not restate a failure class, domain, impact,
-trigger, or remedy as a pattern. Introduce a new pattern only when no existing term is accurate.
+**patterns[]** — 1 to 5 values naming what went wrong that could have been prevented. MUST be
+chosen ONLY from this exact list. Use only those the source supports, most important first:
+
+- `missing-change-validation` — Nothing checked the change against reality before it shipped.
+- `no-staged-rollout` — A change reached everywhere that mattered before anyone could see it was bad.
+- `incomplete-rollout` — A change reached only some of the places it had to, and the mix broke.
+- `rollback-blocked` — Undoing the change was slow, impossible, or one-way.
+- `missing-safeguard` — A limit, floor or off switch that would have contained the damage was missing, removed or wrong.
+- `unbounded-blast-radius` — One fault was allowed to reach every customer at once.
+- `shared-failure-domain` — Independent-looking systems sat on one thing that could fail.
+- `circular-dependency` — Recovery required the very system that was down.
+- `hidden-dependency` — A dependency or assumption nobody had noticed until it broke.
+- `tooling-shared-fate` — The tools needed to diagnose, fix, deploy or communicate went down too.
+- `retry-amplification` — Clients asking again turned a small fault into a load problem.
+- `recovery-stampede` — Everything came back at once and overloaded the system again.
+- `resource-contention` — One busy resource (a database, node, queue or lock) starved everything sharing it.
+- `wasteful-resource-use` — Ordinary code used far more of a shared resource than it needed.
+- `capacity-too-slow-to-scale` — More capacity was needed and could not arrive in time.
+- `unprepared-for-traffic-surge` — A surge from outside, friendly or hostile, met no plan for it.
+- `pool-exhaustion` — A bounded pool of connections ran out.
+- `health-check-misjudgment` — The health signal was wrong, and the system believed it.
+- `misleading-metric` — A number looked fine while the thing it stood for got worse.
+- `failover-harm` — The failover mechanism caused or deepened the outage.
+- `quorum-loss` — Too few members of a cluster could agree, so it stopped.
+- `state-divergence` — Copies of the data disagreed, and the disagreement escaped.
+- `latent-bug-at-threshold` — A bug already in place met the size or input that exposed it.
+- `unchecked-input` — Content from an unreliable source was used as if it were correct.
+- `unsafe-fallback-action` — When the system misread the situation, its default action did harm.
+- `dead-code-reactivated` — Retired code or a reused flag came back to life in production.
+- `expiry-not-tracked` — Something with an expiry date expired unnoticed.
+- `known-risk-not-actioned` — The team had the warning, and the fix did not land in time.
+- `operator-error` — A human action with no guardrail between it and production.
+- `untested-recovery-path` — The way back had not been tried recently, and it did not work as expected.
+- `missing-observability` — The data needed to see or diagnose the problem was not there.
+- `mitigation-made-it-worse` — The action taken during the incident caused new damage.
+- `slow-manual-recovery` — Coming back needed slow human work that no tool or runbook covered.
+- `slow-incident-communication` — Users learned what was happening far later than they should have.
 
 **Never infer.** Leave out any fact the source does not state. An empty optional field is
 correct; a guessed one is a failure. The checks below run by script, and any failure rejects

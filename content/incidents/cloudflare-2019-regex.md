@@ -11,8 +11,8 @@ classes:
   - resource-exhaustion
 patterns:
   - no-staged-rollout
-  - removed-safeguard
-  - global-blast-radius
+  - missing-safeguard
+  - unbounded-blast-radius
 summary: "Sites behind Cloudflare returned 502 errors worldwide for 27 minutes in July 2019, and its traffic fell by 80%. A new firewall rule, sent to every edge server at once, contained a regular expression that used up their CPU."
 affected:
   - "sites behind Cloudflare"

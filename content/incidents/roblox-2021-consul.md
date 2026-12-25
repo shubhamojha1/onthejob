@@ -10,9 +10,10 @@ classes:
   - resource-exhaustion
   - cascade
 patterns:
-  - single-point-of-failure
-  - contention
-  - recovery-blocked
+  - shared-failure-domain
+  - resource-contention
+  - slow-manual-recovery
+  - tooling-shared-fate
 summary: "Roblox was completely down for 73 hours in October 2021. A new feature in Consul, the system its services use to find each other, slowed badly under unusually heavy load."
 affected:
   - "the whole Roblox platform"

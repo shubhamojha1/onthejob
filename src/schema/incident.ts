@@ -1,4 +1,6 @@
 import { z } from 'zod'
+import { PATTERN_KEYS } from '../../content/patterns'
+import type { PatternKey } from '../../content/patterns'
 import { FAILURE_CLASSES } from '../../content/taxonomy'
 
 const failureClassKeys = Object.keys(FAILURE_CLASSES) as [
@@ -56,6 +58,10 @@ function uniqueValues<T extends z.ZodTypeAny>(schema: T, label: string, maximum:
   )
 }
 
+const pattern = z.enum(PATTERN_KEYS as [PatternKey, ...PatternKey[]], {
+  errorMap: (_issue, { data }) => ({ message: `"${data}" is not one of the patterns in content/patterns.ts` }),
+})
+
 // These become links, and url() alone would accept "javascript:".
 const httpsUrl = z.string().url().refine(url => url.startsWith('https://'), 'must start with https://')
 
@@ -69,7 +75,7 @@ export const IncidentSchema = z.object({
   // What the search line calls it. Left out for an outage; "incident" when nothing was down.
   kind:        z.literal('incident').optional(),
   classes:     uniqueValues(z.enum(failureClassKeys), 'classes', 3),
-  patterns:    uniqueValues(z.string().regex(/^[a-z0-9-]+$/, 'patterns must be kebab-case'), 'patterns', 5),
+  patterns:    uniqueValues(pattern, 'patterns', 5),
   impact:      z.string().min(1),
   trigger:     z.string().min(1),
   mechanism:   z.string().min(1),

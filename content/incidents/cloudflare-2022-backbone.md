@@ -11,7 +11,7 @@ classes:
   - bad-deploy
   - dns-bgp
 patterns:
-  - routing-change
+  - no-staged-rollout
 summary: "19 of Cloudflare's busiest data centers went offline for 1 hour 15 minutes in June 2022, affecting 50% of all requests. A change to its routing policy had withdrawn the routes that lead to them."
 affected:
   - "traffic through Cloudflare's network"

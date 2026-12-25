@@ -12,7 +12,7 @@ Read the file `content/queue/.pending-extract.md` in full.
 Using the schema and rules in the prompt you just read, extract a single JSON object for this incident. Output nothing except the raw JSON — no markdown fences, no explanation.
 
 Rules (non-negotiable):
-- `classes[]` must only contain values from the exact list in the prompt — no invented values
+- `classes[]` and `patterns[]` must only contain values from the exact lists in the prompt — no invented values
 - Every field except `source`, `sourceLabel`, and `source_quote` must be in your own words
 - `source_quote` is one verbatim sentence from the postmortem only
 - Every fact needs a word-for-word quote in `claims`; leave out what the source does not state

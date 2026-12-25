@@ -10,9 +10,7 @@ classes:
   - thundering-herd
   - resource-exhaustion
 patterns:
-  - recovery-surge
-  - queue-collapse
-  - upstream-recovery
+  - recovery-stampede
 summary: "CircleCI's build queue slowed to about one build per minute in July 2015 and then stopped, and all queued jobs were cancelled. GitHub's webhooks had stopped for about an hour, then returned at several times the normal peak rate and locked up the database behind the queue."
 affected:
   - "builds"

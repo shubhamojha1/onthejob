@@ -10,10 +10,9 @@
       "resource-exhaustion"
     ],
     "patterns": [
-      "undetected-traffic-surge",
-      "shared-resource-contention",
-      "request-queueing-cascade",
-      "manual-blocking-required"
+      "unprepared-for-traffic-surge",
+      "resource-contention",
+      "slow-manual-recovery"
     ],
     "impact": "About 17% of requests from signed-out visitors to the affected GitHub pages timed out, and 34% at the peak. Some Actions workflows were also affected, but signed-in users were not.",
     "trigger": "Abusive traffic to certain GitHub.com pages rose sharply.",
@@ -73,11 +72,9 @@
       "cascade"
     ],
     "patterns": [
-      "cert-expiry-outage",
-      "reconnect-storm",
-      "cascading-latency-to-adjacent-services",
-      "insufficient-expiry-alerting",
-      "missing-retry-circuit-breaker"
+      "expiry-not-tracked",
+      "recovery-stampede",
+      "retry-amplification"
     ],
     "impact": "Self-hosted and larger GitHub Actions runners could not connect, so jobs were delayed or failed. The API, Issues and Pages also had problems, and API requests took 3-4 seconds longer on average.",
     "trigger": "A certificate used by some internal services expired because of a failure in how certificates were managed.",
@@ -141,7 +138,7 @@
       "thundering-herd"
     ],
     "patterns": [
-      "slow-autoscaling",
+      "capacity-too-slow-to-scale",
       "retry-amplification"
     ],
     "impact": "GitHub had errors and delays across Issues, Pull Requests, APIs, Actions and Copilot. At the peak, about 20% of web and API requests failed, as did about 50% of archive and raw file downloads.",
@@ -204,9 +201,8 @@
       "config-change"
     ],
     "patterns": [
-      "routing-change",
-      "sticky-routing",
-      "missing-production-quality-monitoring"
+      "missing-observability",
+      "missing-change-validation"
     ],
     "impact": "Some Claude Sonnet 4 requests got worse answers, rising from 0.8% of requests to 16% in the worst hour. About 30% of active Claude Code users had at least one message sent to the wrong servers.",
     "trigger": "A routing bug introduced on August 5 sent some requests to servers set up for an upcoming feature. A routine load-balancing change on August 29 then sent many more the same way.",
@@ -269,11 +265,11 @@
       "cascade"
     ],
     "patterns": [
-      "react-dependency-array-bug",
-      "authorization-service-shared-fate",
-      "thundering-herd-on-restart",
-      "bad-patch-during-incident",
-      "missing-staged-rollout"
+      "wasteful-resource-use",
+      "shared-failure-domain",
+      "recovery-stampede",
+      "mitigation-made-it-worse",
+      "no-staged-rollout"
     ],
     "impact": "Cloudflare's dashboard was severely affected throughout, and its API during two periods. Traffic through Cloudflare's network was not affected.",
     "trigger": "A new dashboard version called the Tenant Service API far more often than needed. The extra calls coincided with an update to that service.",
@@ -340,9 +336,9 @@
       "bad-deploy"
     ],
     "patterns": [
-      "partial-deploy",
-      "missing-config-validation",
-      "global-blast-radius"
+      "incomplete-rollout",
+      "missing-change-validation",
+      "unbounded-blast-radius"
     ],
     "impact": "Most Copilot features were degraded for 25 minutes, as a rate limiter answered requests with 403 errors.",
     "trigger": "A feature flag meant to loosen limits for some users was partly released to a global rate limiter.",
@@ -389,11 +385,9 @@
       "cascade"
     ],
     "patterns": [
-      "hidden-third-party-dependency",
-      "shared-queue-capacity",
-      "deployment-pipeline-dependency",
-      "dead-tuple-index-bloat",
-      "compounding-failures"
+      "hidden-dependency",
+      "resource-contention",
+      "tooling-shared-fate"
     ],
     "impact": "Phone and text alerts were delayed for about two hours, and other alerts were affected too. Some sign-ins failed, and the Scribe note taker could not join new calls during two periods.",
     "trigger": "A major AWS outage began at 07:11 UTC. It took down suppliers that incident.io used for phone alerts, sign-in and transcription.",
@@ -462,9 +456,9 @@
       "bad-deploy"
     ],
     "patterns": [
-      "feedback-signal-misalignment",
-      "missing-behavior-evaluation",
-      "qualitative-warning-overridden"
+      "misleading-metric",
+      "missing-change-validation",
+      "known-risk-not-actioned"
     ],
     "impact": "ChatGPT became noticeably too eager to please. It sometimes backed up doubts, fed anger, urged impulsive actions or reinforced negative emotions.",
     "trigger": "OpenAI released a GPT-4o update that combined several training changes, including a new signal based on users' thumbs-up and thumbs-down ratings.",
@@ -523,11 +517,10 @@
       "resource-exhaustion"
     ],
     "patterns": [
-      "health-check-false-positive",
-      "workload-profile-blind-spot",
-      "control-plane-overload",
-      "shared-internal-dependency",
-      "load-shedding-as-mitigation"
+      "health-check-misjudgment",
+      "latent-bug-at-threshold",
+      "resource-contention",
+      "shared-failure-domain"
     ],
     "impact": "CloudWatch Logs, S3 events, Data Firehose, ECS, Lambda, Redshift and Glue had errors and delays in US-EAST-1. The last delayed S3 events were not delivered until August 1.",
     "trigger": "A routine deployment took hosts in and out of service on an internal Kinesis cell with an unusually large number of very quiet shards.",
@@ -597,10 +590,9 @@
       "automation-misfire"
     ],
     "patterns": [
-      "health-check-misconfiguration",
-      "no-staged-config-rollout",
-      "slow-manual-rollback",
-      "routing-layer-over-trust"
+      "health-check-misjudgment",
+      "no-staged-rollout",
+      "rollback-blocked"
     ],
     "impact": "Every GitHub service on GitHub.com was unavailable to all users for 36 minutes. No data was lost or corrupted.",
     "trigger": "A faulty configuration change went out to GitHub's databases.",
@@ -652,11 +644,9 @@
       "bad-deploy"
     ],
     "patterns": [
-      "migration-breaks-dns",
-      "mitigation-creates-new-failure",
-      "single-site-blast-radius",
-      "multi-phase-remediation",
-      "partial-service-degradation"
+      "hidden-dependency",
+      "mitigation-made-it-worse",
+      "slow-manual-recovery"
     ],
     "impact": "Code search failed completely for about four hours. Code completions got worse for 4% of Copilot users, and 25% of Actions workflow users had delays of more than five minutes.",
     "trigger": "After a database migration, DNS servers at one GitHub site could no longer look up addresses.",
@@ -718,9 +708,8 @@
       "bad-deploy"
     ],
     "patterns": [
-      "data-void-grounding",
-      "untrusted-content-grounding",
-      "workload-profile-blind-spot"
+      "unchecked-input",
+      "missing-change-validation"
     ],
     "impact": "Some Google searches in the U.S. showed AI answers that were odd, wrong or unhelpful, such as advice to use glue on pizza. Answers that broke Google's content rules were rare.",
     "trigger": "Google released AI Overviews to everyone in the U.S. Millions of people then tried searches that testing had not covered.",
@@ -775,10 +764,7 @@
       "dependency"
     ],
     "patterns": [
-      "latent-bug-at-scale-threshold",
-      "cellular-blast-radius-containment",
-      "downstream-service-cascade",
-      "async-event-backlog"
+      "latent-bug-at-threshold"
     ],
     "impact": "Lambda functions in US-EAST-1 failed more often and ran slowly. Other AWS services that use Lambda, including STS, the Management Console, EKS, Connect and EventBridge, were affected too.",
     "trigger": "While scaling up for normal daily traffic, the Lambda Frontend crossed a capacity threshold that no single cell had reached before.",
@@ -842,9 +828,7 @@
       "automation-misfire"
     ],
     "patterns": [
-      "misclassification-to-action",
-      "unsafe-fallback-action",
-      "rare-scenario-gap"
+      "unsafe-fallback-action"
     ],
     "impact": "A driverless Cruise car hit a pedestrian and then pulled the person forward as it tried to pull over. Cruise paused its driverless fleet and recalled software on 950 vehicles.",
     "trigger": "Another car, driven by a person, hit a pedestrian and threw them into the path of the Cruise car.",
@@ -900,11 +884,9 @@
       "resource-exhaustion"
     ],
     "patterns": [
-      "connection-pool-starvation",
-      "unnecessary-transaction-scope",
-      "slow-investigation-without-observability",
-      "whack-a-mole-debugging",
-      "intermittent-hard-to-reproduce"
+      "pool-exhaustion",
+      "wasteful-resource-use",
+      "missing-observability"
     ],
     "impact": "Some requests to incident.io's API timed out on and off over two weeks. In one failure, the request had waited almost 20 seconds for a database connection.",
     "trigger": "Not one event: every time someone submitted a Slack form, the app opened a database transaction it usually did not need.",
@@ -943,11 +925,10 @@
       "resource-exhaustion"
     ],
     "patterns": [
-      "thundering-herd",
-      "runaway-query",
-      "infrastructure-migration-surprise",
-      "wrong-hypothesis-first",
-      "node-level-noisy-neighbor"
+      "wasteful-resource-use",
+      "hidden-dependency",
+      "missing-observability",
+      "resource-contention"
     ],
     "impact": "Connections from incident.io's app to its database and cache timed out on and off after a move to Google Cloud. The article does not say how many customers noticed.",
     "trigger": "After the move to Google Cloud, the app opened hundreds of new database connections every second.",
@@ -985,7 +966,7 @@
       "dns-bgp"
     ],
     "patterns": [
-      "routing-change"
+      "no-staged-rollout"
     ],
     "impact": "19 of Cloudflare's busiest data centers went offline. They are only 4% of its network, but the outage affected 50% of all requests.",
     "trigger": "A change to standardise the BGP information attached to some routes reached Cloudflare's busiest data centers.",
@@ -1059,9 +1040,8 @@
       "cascade"
     ],
     "patterns": [
-      "feedback-loop",
-      "retry-storm",
-      "monitoring-shared-fate"
+      "retry-amplification",
+      "tooling-shared-fate"
     ],
     "impact": "Many AWS services in us-east-1 had errors and delays, including new EC2 launches, API Gateway and console logins. Customers relying on them were affected too.",
     "trigger": "Automated scaling of a service on the main AWS network triggered unexpected behavior in a large number of clients on the internal network.",
@@ -1144,10 +1124,10 @@
       "cascade"
     ],
     "patterns": [
-      "backwards-incompatible-migration",
-      "rollback-makes-it-worse",
-      "thundering-herd-on-recovery",
-      "slow-node-provisioning"
+      "rollback-blocked",
+      "mitigation-made-it-worse",
+      "recovery-stampede",
+      "capacity-too-slow-to-scale"
     ],
     "impact": "No customer jobs could run for about 53 minutes. Jobs then waited longer than usual in the queue for another 36 minutes.",
     "trigger": "A deployment changed the type of a field in the database that hands out jobs. Work queued before the deployment could no longer be read.",
@@ -1201,9 +1181,8 @@
       "bad-deploy"
     ],
     "patterns": [
-      "latent-bug",
-      "customer-triggered",
-      "global-blast-radius"
+      "latent-bug-at-threshold",
+      "unbounded-blast-radius"
     ],
     "impact": "85% of Fastly's network returned errors worldwide. Within 49 minutes, 95% of the network was operating normally again.",
     "trigger": "A valid customer configuration change triggered a hidden bug from a software deployment that began weeks earlier.",
@@ -1279,11 +1258,9 @@
       "bad-deploy"
     ],
     "patterns": [
-      "follower-promotion-state-divergence",
-      "wal-preallocation-surprise",
-      "user-visible-internal-counter",
-      "missing-upgrade-validation",
-      "implicit-guarantee-mismatch"
+      "state-divergence",
+      "hidden-dependency",
+      "missing-change-validation"
     ],
     "impact": "Incident numbers jumped by 32 for a significant share of customers, for example from #INC-7 to #INC-39. No data was lost, but customers were confused.",
     "trigger": "A database upgrade created a copy of the database and promoted it to be the main one.",
@@ -1319,9 +1296,8 @@
       "dependency"
     ],
     "patterns": [
-      "bgp-withdrawal",
       "circular-dependency",
-      "internal-tools-down"
+      "tooling-shared-fate"
     ],
     "impact": "Facebook, WhatsApp and Instagram went offline worldwide. Many internal tools failed too, and engineers had to travel to the data centers to fix it.",
     "trigger": "A routine backbone-maintenance command, meant to assess capacity, accidentally severed all backbone connections between data centers.",
@@ -1391,9 +1367,10 @@
       "cascade"
     ],
     "patterns": [
-      "single-point-of-failure",
-      "contention",
-      "recovery-blocked"
+      "shared-failure-domain",
+      "resource-contention",
+      "slow-manual-recovery",
+      "tooling-shared-fate"
     ],
     "impact": "A 73-hour outage of the whole platform, which fifty million players use every day.",
     "trigger": "A new Consul streaming feature met unusually high read and write load, which slowed the cluster that Roblox services use to find each other.",
@@ -1474,8 +1451,10 @@
     ],
     "patterns": [
       "retry-amplification",
-      "health-check-flapping",
-      "slow-autoscaling"
+      "health-check-misjudgment",
+      "capacity-too-slow-to-scale",
+      "tooling-shared-fate",
+      "misleading-metric"
     ],
     "impact": "Slack went down on the first working Monday of the year for about two hours. It then ran slowly, with more errors than usual, until its network recovered.",
     "trigger": "Traffic jumped after the holidays, and one of the AWS Transit Gateways linking Slack's networks did not scale up fast enough and became overloaded.",
@@ -1543,11 +1522,11 @@
       "cascade"
     ],
     "patterns": [
-      "uncached-nxdomain-amplification",
-      "control-plane-as-spof",
-      "hidden-coupling-through-migration",
-      "no-break-glass-automation",
-      "quorum-loss-from-overload"
+      "retry-amplification",
+      "shared-failure-domain",
+      "hidden-dependency",
+      "tooling-shared-fate",
+      "quorum-loss"
     ],
     "impact": "Datadog's US region was degraded, and 60-90% of requests to its website failed. Dashboards, alerts, logs and monitoring were at times slow, unreliable or switched off.",
     "trigger": "Engineers restarted a small cluster that measures delays. While it was gone, a much larger cluster kept asking where it was, raising DNS requests tenfold in ten seconds.",
@@ -1610,11 +1589,10 @@
       "config-change"
     ],
     "patterns": [
-      "silent-config-downgrade",
-      "connection-pool-overload",
-      "master-database-hotspot",
-      "read-replica-misrouting",
-      "no-realistic-load-testing"
+      "missing-change-validation",
+      "pool-exhaustion",
+      "resource-contention",
+      "wasteful-resource-use"
     ],
     "impact": "GitHub service was degraded for a total of 8 hours and 14 minutes across four separate events in nine days.",
     "trigger": "Each event began differently. In the first, a heavy query meant for the read replicas was sent to the main database by mistake.",
@@ -1672,8 +1650,8 @@
     ],
     "patterns": [
       "no-staged-rollout",
-      "removed-safeguard",
-      "global-blast-radius"
+      "missing-safeguard",
+      "unbounded-blast-radius"
     ],
     "impact": "Sites behind Cloudflare returned 502s worldwide and traffic fell by 80%. Customers could not reach Cloudflare's own dashboard or API.",
     "trigger": "A new WAF rule to detect XSS attacks was pushed to every edge server worldwide within seconds.",
@@ -1757,8 +1735,8 @@
       "thundering-herd"
     ],
     "patterns": [
-      "scaling-misconfig",
-      "known-traffic-event"
+      "capacity-too-slow-to-scale",
+      "unprepared-for-traffic-surge"
     ],
     "impact": "Allegro, an online shopping site, was unavailable for twenty minutes just as a special phone offer began.",
     "trigger": "One hundred phones went on sale for PLN 1 each. That drew more traffic than Allegro expected, much of it from bots.",
@@ -1799,10 +1777,8 @@
       "dns-bgp"
     ],
     "patterns": [
-      "missing-config-validation",
-      "no-minimum-capacity-guardrail",
-      "missing-removal-throttle",
-      "regional-blast-radius"
+      "missing-change-validation",
+      "missing-safeguard"
     ],
     "impact": "EC2 instances in the Seoul region could not reliably look up DNS names for 84 minutes. Network connections and DNS lookups outside EC2 were not affected.",
     "trigger": "A configuration update wrongly removed the setting for the minimum number of healthy hosts in the DNS fleet that serves EC2.",
@@ -1858,9 +1834,9 @@
       "resource-exhaustion"
     ],
     "patterns": [
-      "integer-overflow",
-      "known-fix-not-applied-in-time",
-      "single-hot-table"
+      "latent-bug-at-threshold",
+      "known-risk-not-actioned",
+      "shared-failure-domain"
     ],
     "impact": "Basecamp 3 was read-only for almost five hours. People could see existing messages, to-do lists and files, but could not add or change anything.",
     "trigger": "The table that records almost every action in Basecamp reached the highest ID number its column could hold.",
@@ -1926,9 +1902,8 @@
       "automation-misfire"
     ],
     "patterns": [
-      "automated-failover",
-      "cross-region",
-      "async-replication"
+      "failover-harm",
+      "state-divergence"
     ],
     "impact": "GitHub ran degraded for just over a day, showing out-of-date and inconsistent information. Webhooks and Pages builds stopped for most of it.",
     "trigger": "Maintenance on optical equipment cut the link between the US East Coast network hub and the primary data center for 43 seconds.",
@@ -2018,8 +1993,9 @@
     ],
     "patterns": [
       "operator-error",
-      "slow-restart",
-      "status-page-dependency"
+      "untested-recovery-path",
+      "tooling-shared-fate",
+      "missing-safeguard"
     ],
     "impact": "S3 in us-east-1 was down for hours, disrupting EC2 launches, Lambda and some EBS volumes. AWS could not update its own status dashboard for two hours.",
     "trigger": "While debugging a slow billing system, an engineer ran a playbook command with a mistyped input and removed more servers than intended.",
@@ -2085,9 +2061,8 @@
       "automation-misfire"
     ],
     "patterns": [
-      "provider-automation",
-      "failover-bug",
-      "cascade"
+      "failover-harm",
+      "known-risk-not-actioned"
     ],
     "impact": "Some Discord servers appeared offline, then every user was disconnected for a full restart. Millions of clients reconnected over 20 minutes.",
     "trigger": "Google's cloud platform automatically migrated a Redis node acting as the primary for Discord's API services, and the node dropped offline.",
@@ -2169,8 +2144,7 @@
     ],
     "patterns": [
       "operator-error",
-      "untested-backups",
-      "manual-step"
+      "untested-recovery-path"
     ],
     "impact": "GitLab.com was down for about 18 hours. Six hours of database changes were lost for good, affecting roughly 5,000 projects, 5,000 comments and 700 new accounts.",
     "trigger": "While repairing failed replication, an engineer removed the database directory on the primary, believing it was the secondary.",
@@ -2244,10 +2218,10 @@
       "resource-exhaustion"
     ],
     "patterns": [
-      "shared-database-contention",
-      "missing-operational-tooling",
-      "throttle-misfire",
-      "manual-state-repair"
+      "resource-contention",
+      "slow-manual-recovery",
+      "missing-safeguard",
+      "slow-incident-communication"
     ],
     "impact": "CircleCI's Linux builds queued up or did not run at all. For a time the company cancelled every build and ran none.",
     "trigger": "At the busiest time of the week, load on the database grew until builds could no longer leave the queue. No single change was found to explain it.",
@@ -2313,9 +2287,7 @@
       "resource-exhaustion"
     ],
     "patterns": [
-      "recovery-surge",
-      "queue-collapse",
-      "upstream-recovery"
+      "recovery-stampede"
     ],
     "impact": "CircleCI's build queue slowed to about one build per minute and then came to a standstill. All queued jobs had to be cancelled.",
     "trigger": "GitHub's webhooks stopped arriving for about an hour, then returned at several times CircleCI's normal peak rate.",
@@ -2379,9 +2351,9 @@
       "dependency"
     ],
     "patterns": [
-      "no-ddos-mitigation-vendor",
+      "unprepared-for-traffic-surge",
       "slow-incident-communication",
-      "status-page-shared-fate"
+      "tooling-shared-fate"
     ],
     "impact": "Basecamp and the company's other services were completely down for 45 minutes. They were slow or unreliable for the rest of the attack, and some users were cut off for almost an hour longer.",
     "trigger": "Criminals launched a denial-of-service attack and demanded money to stop it.",
@@ -2439,8 +2411,7 @@
       "resource-exhaustion"
     ],
     "patterns": [
-      "health-check-flapping",
-      "aggressive-timeout"
+      "health-check-misjudgment"
     ],
     "impact": "Chef's Supermarket community site became slow and intermittently unresponsive about two hours after launch. Browsing, uploading and downloading cookbooks were all affected.",
     "trigger": "The site launched on servers too small for its traffic, after the team skipped load planning to launch sooner.",
@@ -2521,11 +2492,10 @@
       "bad-deploy"
     ],
     "patterns": [
-      "config-management-partial-restart",
-      "circular-dns-dependency",
-      "unsanitized-api-output-to-zone-file",
-      "resource-exhaustion-backpressure",
-      "no-full-validation-between-deploys"
+      "incomplete-rollout",
+      "circular-dependency",
+      "unchecked-input",
+      "missing-change-validation"
     ],
     "impact": "GitHub was down for 42 minutes. Some repositories were unavailable for a further 1 hour and 35 minutes.",
     "trigger": "GitHub changed the addresses its DNS servers use. A bug meant one type of server did not restart, so it kept asking an address that no longer answered.",
@@ -2583,7 +2553,7 @@
     "patterns": [
       "shared-failure-domain",
       "quorum-loss",
-      "hidden-topology-assumption"
+      "hidden-dependency"
     ],
     "impact": "PagerDuty sent no alerts at all for 18 minutes. For 17 minutes before that, alerts were slow and some failed.",
     "trigger": "A network link in Northern California began to fail. Two of the three sites PagerDuty used both depended on it.",
@@ -2650,10 +2620,9 @@
       "automation-misfire"
     ],
     "patterns": [
-      "partial-deploy",
-      "reused-flag",
-      "dead-code",
-      "no-kill-switch"
+      "incomplete-rollout",
+      "dead-code-reactivated",
+      "missing-safeguard"
     ],
     "impact": "Knight Capital sent millions of unintended stock orders into the market over 45 minutes. It lost over $460 million on the positions it was left holding.",
     "trigger": "A technician did not copy new code to one of eight servers. On August 1, orders carrying a reused flag reached that server and triggered an old function called Power Peg.",

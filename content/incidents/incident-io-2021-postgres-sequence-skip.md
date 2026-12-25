@@ -9,11 +9,9 @@ kind: incident
 classes:
   - bad-deploy
 patterns:
-  - follower-promotion-state-divergence
-  - wal-preallocation-surprise
-  - user-visible-internal-counter
-  - missing-upgrade-validation
-  - implicit-guarantee-mismatch
+  - state-divergence
+  - hidden-dependency
+  - missing-change-validation
 summary: "Incident numbers jumped by 32 for a significant share of incident.io customers in July 2021, for example from #INC-7 to #INC-39. A database upgrade had promoted a copy whose counters were ahead of the original."
 affected:
   - "incident numbers"

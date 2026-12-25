@@ -10,11 +10,11 @@ classes:
   - thundering-herd
   - cascade
 patterns:
-  - uncached-nxdomain-amplification
-  - control-plane-as-spof
-  - hidden-coupling-through-migration
-  - no-break-glass-automation
-  - quorum-loss-from-overload
+  - retry-amplification
+  - shared-failure-domain
+  - hidden-dependency
+  - tooling-shared-fate
+  - quorum-loss
 summary: "Datadog's US region was degraded for 12 hours 33 minutes in September 2020, and 60-90% of requests to its website failed. A flood of DNS requests broke the system its services use to find each other."
 affected:
   - "Datadog website and API"

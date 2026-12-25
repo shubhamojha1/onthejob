@@ -6,7 +6,7 @@ import type { Evidence } from './lib/evidence'
 
 const incident = {
   id: 'acme-2026-x', company: 'Acme', title: 'A queue filled up', year: 2026, date: '2026-02-03',
-  duration: '1 h 15 min', duration_minutes: 75, classes: ['cascade'], patterns: ['x'],
+  duration: '1 h 15 min', duration_minutes: 75, classes: ['cascade'], patterns: ['missing-safeguard'],
   summary: 'Acme failed about 80% of requests in February 2026. A deploy had doubled the traffic.',
   affected: ['Checkout'], fix: 'Acme undid the deploy.',
   impact: 'About 80% of requests failed.', cause: 'Queue limit was too low',

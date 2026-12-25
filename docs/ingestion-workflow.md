@@ -187,7 +187,7 @@ All fields are defined in `src/schema/incident.ts`. The `classes[]` field must u
 | `timeline`, `detection`, `contributing_factors` | — | Only what the source states |
 | `second_source` | — | Added by hand, from an approved publisher |
 | `classes` | ✓ | 1–3 values from taxonomy |
-| `patterns` | ✓ | 1–5 kebab-case strings |
+| `patterns` | ✓ | 1–5, from `content/patterns.ts` |
 | `summary` | ✓ | Two or three sentences that restate the page |
 | `affected` | ✓ | Products or features, e.g. `Facebook`, `WhatsApp` |
 | `fix` | — | What ended the incident, if the source says |

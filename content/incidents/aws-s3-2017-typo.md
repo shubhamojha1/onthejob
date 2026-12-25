@@ -11,8 +11,9 @@ classes:
   - cascade
 patterns:
   - operator-error
-  - slow-restart
-  - status-page-dependency
+  - untested-recovery-path
+  - tooling-shared-fate
+  - missing-safeguard
 summary: "Amazon S3 in us-east-1 was down for 4 hours 17 minutes in February 2017, which also disrupted EC2 launches, Lambda and some EBS volumes. An engineer debugging a slow billing system mistyped a command and removed more servers than intended."
 affected:
   - "S3"

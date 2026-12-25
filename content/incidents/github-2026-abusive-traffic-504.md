@@ -9,10 +9,9 @@ duration_minutes: 126
 classes:
   - resource-exhaustion
 patterns:
-  - undetected-traffic-surge
-  - shared-resource-contention
-  - request-queueing-cascade
-  - manual-blocking-required
+  - unprepared-for-traffic-surge
+  - resource-contention
+  - slow-manual-recovery
 summary: "About 17% of requests from signed-out visitors to some GitHub pages timed out over about 2 hours 6 minutes in June 2026, with a peak of 34%. A surge of abusive traffic had hit those pages."
 affected:
   - "Pull Requests"

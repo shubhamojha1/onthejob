@@ -11,8 +11,10 @@ classes:
   - cascade
 patterns:
   - retry-amplification
-  - health-check-flapping
-  - slow-autoscaling
+  - health-check-misjudgment
+  - capacity-too-slow-to-scale
+  - tooling-shared-fate
+  - misleading-metric
 summary: "Slack went down for about two hours in January 2021, on the first working Monday of the year, and then ran slowly. Traffic jumped after the holidays, and part of its AWS network did not scale up fast enough."
 affected:
   - "Slack"

@@ -10,9 +10,8 @@ classes:
   - split-brain
   - automation-misfire
 patterns:
-  - automated-failover
-  - cross-region
-  - async-replication
+  - failover-harm
+  - state-divergence
 summary: "GitHub ran degraded for just over a day in October 2018, showing out-of-date and inconsistent information. A 43-second network cut during maintenance left its East Coast and West Coast databases each holding changes the other did not have."
 affected:
   - "GitHub"

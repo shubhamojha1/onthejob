@@ -11,9 +11,8 @@ classes:
   - bad-deploy
   - config-change
 patterns:
-  - routing-change
-  - sticky-routing
-  - missing-production-quality-monitoring
+  - missing-observability
+  - missing-change-validation
 summary: "From August 2025, a routing bug sent some Claude Sonnet 4 requests to servers set up for much longer inputs, and they gave worse answers. A routine load-balancing change later raised the share from 0.8% of requests to 16% in the worst hour."
 affected:
   - "Claude Sonnet 4"

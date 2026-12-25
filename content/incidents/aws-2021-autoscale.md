@@ -10,9 +10,8 @@ classes:
   - automation-misfire
   - cascade
 patterns:
-  - feedback-loop
-  - retry-storm
-  - monitoring-shared-fate
+  - retry-amplification
+  - tooling-shared-fate
 summary: "Many AWS services in us-east-1 had errors and delays for 11 hours 10 minutes in December 2021, including new EC2 launches, API Gateway and console logins. Automated scaling had set off a surge of connections that congested the link to AWS's internal network."
 affected:
   - "new EC2 launches"

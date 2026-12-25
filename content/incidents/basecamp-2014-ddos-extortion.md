@@ -10,9 +10,9 @@ classes:
   - resource-exhaustion
   - dependency
 patterns:
-  - no-ddos-mitigation-vendor
+  - unprepared-for-traffic-surge
   - slow-incident-communication
-  - status-page-shared-fate
+  - tooling-shared-fate
 summary: "Attackers flooded Basecamp's network with junk traffic in March 2014 and demanded money to stop. Basecamp and the company's other services were completely down for 45 minutes, and slow or unreliable for the rest of the attack."
 affected:
   - "Basecamp"

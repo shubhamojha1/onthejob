@@ -11,7 +11,7 @@ classes:
 patterns:
   - shared-failure-domain
   - quorum-loss
-  - hidden-topology-assumption
+  - hidden-dependency
 summary: "PagerDuty sent no alerts at all for 18 minutes in April 2013, after 17 minutes of slow and failed ones. A failing network link was shared by two of the three sites it used, so both went offline."
 affected:
   - "alert notifications"

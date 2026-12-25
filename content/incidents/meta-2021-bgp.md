@@ -10,9 +10,8 @@ classes:
   - dns-bgp
   - dependency
 patterns:
-  - bgp-withdrawal
   - circular-dependency
-  - internal-tools-down
+  - tooling-shared-fate
 summary: "Facebook, WhatsApp and Instagram went offline worldwide for about 5 hours 30 minutes in October 2021. A routine maintenance command had accidentally cut every connection between Meta's data centers."
 affected:
   - "Facebook"
