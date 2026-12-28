@@ -572,5 +572,12 @@
     "source_feed": "cloudflare-blog",
     "date_found": "2026-12-23",
     "status": "new"
+  },
+  {
+    "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+    "discovered_title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+    "source_feed": "github-engineering",
+    "date_found": "2026-12-28",
+    "status": "new"
   }
 ]
