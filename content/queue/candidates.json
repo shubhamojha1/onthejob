@@ -550,21 +550,21 @@
     "discovered_title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
     "source_feed": "openai-news",
     "date_found": "2026-12-19",
-    "status": "new"
+    "status": "rejected"
   },
   {
     "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
     "discovered_title": "Observing BGP during an RPKI outage",
     "source_feed": "cloudflare-blog",
     "date_found": "2026-12-19",
-    "status": "new"
+    "status": "rejected"
   },
   {
     "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
     "discovered_title": "How we built UDP flood protection for Cloudflare Realtime",
     "source_feed": "cloudflare-blog",
     "date_found": "2026-12-23",
-    "status": "new"
+    "status": "rejected"
   },
   {
     "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
